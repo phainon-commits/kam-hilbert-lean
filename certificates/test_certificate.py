@@ -102,7 +102,7 @@ class QuaternionCertificateTests(unittest.TestCase):
         with self.assertRaisesRegex(InvalidCertificate, "wrong order or radius"):
             verify(form_certificate(2, F(1, 10)), expected_radius=DEFAULT_RADIUS)
         with self.assertRaises(ValueError):
-            form_certificate(21)
+            form_certificate(29)
 
 
 if __name__ == "__main__":

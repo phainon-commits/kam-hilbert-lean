@@ -12,13 +12,13 @@ from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parent
-ORDERS = range(2, 21)
-RADII = tuple(map(F, ("1/25", "1/10", "1/8", "3/20")))
+ORDERS = range(2, 29)
+RADII = tuple(map(F, ("1/25", "1/10", "1/8", "3/20", "1/5")))
 WIDTHS = (F(11, 10), F(6, 5))
 DEFAULT_RADIUS = RADII[0]
 ROUND_SCALE = 10**28
 FINE_SCALE = 10**46
-MAX_BYTES = 128 * 1024**2
+MAX_BYTES = 256 * 1024**2
 MAX_DIGITS = 20000
 ZERO_MODE = (0, 0)
 F_MODES = ((-1, -1), (-1, 1), (1, -1), (1, 1))
@@ -259,7 +259,7 @@ def bounds(radius, state, tail):
 
 def parameter_check(order, radius):
     if type(order) is not int or order not in ORDERS or radius not in RADII:
-        raise ValueError("select order 2 to 20 and one of the four supported rational radii")
+        raise ValueError("select order 2 to 28 and one of the supported rational radii")
 
 
 def form_certificate(n, radius=DEFAULT_RADIUS):
@@ -288,7 +288,7 @@ def dump_line(value, stream):
 
 
 def write_certificate(path, n, radius):
-    """CLI path streams independent residual components to disk for N up to 20."""
+    """CLI path streams independent residual components to disk for N up to 28."""
     parameter_check(n, radius)
     kappa, fields = build(n)
     meta, state = certificate_metadata(n, radius, kappa, fields)

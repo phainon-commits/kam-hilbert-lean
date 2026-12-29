@@ -41,7 +41,7 @@ def check(data):
         nonconstant = 2*(r*r+t*t+q*(W*t+d*r))
         gap = max(gap, 1-(axis_mean+nonconstant*oscillation/(1-det_mean-oscillation))/(1-det_mean))
     require(gap > 0, "mean denominator")
-    margin = gap/10
+    margin = gap/10 if n<=20 else gap/5
     a,B = gap-margin,B0+margin
     M = 1+B/a
     h = 2*M*L*p
@@ -59,7 +59,8 @@ def check(data):
         require(F(data["kappa_upper"])+tail-F(11,14)*x*x < F(72,10000)*x*x, "quadratic law")
         require(p < F("1.475e-7") and ratio < F("7.35e-4") and tail < F("3.916e-7"), "published budget")
         require(gap > F("0.4188") and B0 < F("4.076") and delta < F("0.16345"), "published gap")
-    return dict(x=x,n=n,det_mean=det_mean,axis_mean=axis_mean,oscillation=oscillation,
+    require(all(F(b)==0 for _,b in data["kappa"]), "irrational mass component")
+    return dict(x=x,n=n,c=c,d=d,r=r,t=t,det_mean=det_mean,axis_mean=axis_mean,oscillation=oscillation,
                 delta=delta,defect=defect,p=p,B0=B0,gap=gap,a=a,B=B,
                 M=M,h=h,ratio=ratio,tail=tail,kappa=F(data["kappa_upper"])+tail)
 
@@ -87,11 +88,12 @@ def main(files):
         data = read_bounded(path)
         stats = check(data)
         print("VERIFIED",arg, " ".join(f"{k}={float(v):.12g}" for k,v in stats.items()),flush=True)
-        sample_points = sorted({F(1,400),F(1,100),F(1,25),F(1,10),stats["x"]})
+        sample_points = sorted({F(1,400),F(1,100),F(1,25),F(1,10),F(1,8),F(3,20),stats["x"]})
         samples = [enclose(data,stats,s) for s in sample_points if s<=stats["x"]]
         for row in samples:
             print(row["x"],row["kappa"],row["kappa_over_square"])
-        result = {"exact":{k:str(v) for k,v in stats.items()},"intervals":samples}
+        result = {"exact":{k:str(v) for k,v in stats.items()},"intervals":samples,
+                  "kernel_input":{k:data[k] for k in ("norm_upper","kappa_upper","kappa","n","radius")}}
         path.with_name("bounds-"+path.name).write_text(json.dumps(result,indent=2)+"\n")
 
 if __name__=="__main__":

@@ -11,13 +11,13 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parent
-ORDERS = range(2, 21)
-RADII = tuple(map(F, ("1/25", "1/10", "1/8", "3/20")))
+ORDERS = range(2, 29)
+RADII = tuple(map(F, ("1/25", "1/10", "1/8", "3/20", "1/5")))
 DEFAULT_RADIUS = RADII[0]
 WIDTHS = (F(11, 10), F(6, 5))
 PUBLISHED_SCALE = 10**28
 FINE_SCALE = 10**46
-MAX_BYTES = 128 * 1024**2
+MAX_BYTES = 256 * 1024**2
 MAX_DIGITS = 20000
 ZERO_MODE = (0, 0)
 ZERO = (0, 0, 0, 0, 1)

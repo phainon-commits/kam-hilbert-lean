@@ -31,9 +31,15 @@ jobs:
         run: |
           set -euo pipefail
           for r in 1/25 1/10 1/8 3/20; do
-            python3 -B generate.py 20 --radius "$r" | head -c 5000
+            python3 -B generate.py 20 --radius "$r"
           done
           python3 -B posterior.py order20.json order20-r1_10.json order20-r1_8.json order20-r3_20.json
+      - name: Test radius one fifth at order 28
+        run: |
+          set -euo pipefail
+          python3 -B generate.py 28 --radius 1/5
+          python3 -B posterior.py order28-r1_5.json
+          sha256sum order*.json > SHA256SUMS
       - name: Check positive and invalid examples
         if: ${{ ! cancelled() }}
         run: python3 -B test_certificate.py
@@ -45,11 +51,14 @@ jobs:
           python3 -B check_spin_a.py
           python3 -B check_spin_b.py
           python3 -B check_space_kam.py
-      - name: Save exact polynomials, residuals and bounds
+      - name: Save bounds, coefficient digests and the compact reference polynomials
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: certificates-${{ github.run_id }}-${{ github.run_attempt }}
-          path: certificates/*.json
+          path: |
+            certificates/bounds-*.json
+            certificates/order10*.json
+            certificates/SHA256SUMS
           retention-days: 14
 
