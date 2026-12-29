@@ -28,8 +28,10 @@ theorem boxWeight_nonneg {N : ℕ} (k : Fin N → ℤ) : 0 ≤ boxWeight k :=
 
 private theorem fin_reciprocal_bound (N q : ℕ) (hq : 0 < q) :
     (∑ j : Fin N, 1/(index j)^ (q+1)) ≤ 1+1/(q:ℝ) := by
-  rw [Fin.sum_univ_eq_sum_range]
-  exact finite_power_bound q hq (Finset.range N)
+  calc
+    _ = ∑ j ∈ Finset.range N, 1/(index j)^(q+1) :=
+      Fin.sum_univ_eq_sum_range (fun j : ℕ => 1/(index j)^(q+1)) N
+    _ ≤ _ := finite_power_bound q hq (Finset.range N)
 
 private theorem ordinary_box_product {N K : ℕ} (s : Finset (Fin N)) :
     (∏ j ∈ s, ∑ a ∈ symbolBox K, ordinaryWeight j a) ≤ Real.exp (48/11) := by
@@ -70,7 +72,9 @@ private theorem marked_box_product {N K : ℕ} (i : Fin N) :
     _ ≤ _ := by
       rw [hrem]
       apply mul_le_mul
-      · simpa only [f,rowWeight,if_pos rfl] using marked_axis_bound i K
+      · calc
+          f i = ∑ a ∈ symbolBox K, markedWeight i a := by simp [f,rowWeight]
+          _ ≤ _ := marked_axis_bound i K
       · exact ordinary_box_product _
       · exact Finset.prod_nonneg fun j _ => Finset.sum_nonneg fun a _ => ordinaryWeight_nonneg j a
       · exact div_nonneg (by norm_num) (pow_nonneg (index_pos i).le _)
@@ -82,10 +86,9 @@ theorem modeBox_weight_bound (N K : ℕ) :
       _ = 3 * ∑ i : Fin N, 1/(index i)^4 := by
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => by ring
-      _ ≤ _ := by
-        have h := fin_reciprocal_bound N 3 (by decide)
-        norm_num at h
-        linarith only [h]
+      _ ≤ 3 * (1+1/(3:ℝ)) :=
+        mul_le_mul_of_nonneg_left (fin_reciprocal_bound N 3 (by decide)) (by norm_num)
+      _ = 4 := by norm_num
   unfold boxWeight
   rw [Finset.sum_comm]
   calc
@@ -115,7 +118,9 @@ theorem finite_modes_in_box (S : Finset (ℕ →₀ ℤ)) :
     calc
       _ ≤ ∑ a ∈ Finset.range N, (k a).natAbs :=
         Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr j.isLt)
-      _ ≤ K := Finset.single_le_sum (fun _ _ => Nat.zero_le _) hk
+      _ ≤ K := Finset.single_le_sum
+        (f := fun x : ℕ →₀ ℤ => ∑ a ∈ Finset.range N, (x a).natAbs)
+        (fun _ _ => Nat.zero_le _) hk
   · intro a ha b hb he
     apply Finsupp.ext
     intro j
@@ -155,11 +160,14 @@ theorem finiteModeWeight_eq_latticeWeight {s : Finset ℕ} {k : ℕ →₀ ℤ} 
 theorem boxWeight_restrict_eq {N : ℕ} {k : ℕ →₀ ℤ} (hs : k.support ⊆ Finset.range N) :
     boxWeight (restrictMode N k) = latticeWeight k := by
   have h (i : Fin N) : (∏ j : Fin N, rowWeight i j (k j)) =
-      ∏ j ∈ Finset.range N, rowWeight i j (k j) := Fin.prod_univ_eq_prod_range _ _
-  unfold boxWeight restrictMode
-  simp only [h]
-  rw [Fin.sum_univ_eq_sum_range]
-  exact finiteModeWeight_eq_latticeWeight hs
+      ∏ j ∈ Finset.range N, rowWeight i j (k j) :=
+    Fin.prod_univ_eq_prod_range (fun j : ℕ => rowWeight i j (k j)) N
+  calc
+    _ = ∑ i ∈ Finset.range N, ∏ j ∈ Finset.range N, rowWeight i j (k j) := by
+      simp only [boxWeight,restrictMode,h]
+      exact Fin.sum_univ_eq_sum_range
+        (fun i : ℕ => ∏ j ∈ Finset.range N, rowWeight i j (k j)) N
+    _ = _ := finiteModeWeight_eq_latticeWeight hs
 
 theorem lattice_finset_weight_bound (S : Finset (ℕ →₀ ℤ)) :
     (∑ k ∈ S, latticeWeight k) ≤ 4 * Real.exp (48/11) := by

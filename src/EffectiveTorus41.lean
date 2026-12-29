@@ -147,15 +147,16 @@ theorem overlapTorus41_embedding (hh : 0 < h) (m : ℝ) {x : Pair25}
     exact mul_right_cancel hm
   refine Prod.ext ?_ ?_
   · exact he.1
-  · refine Prod.ext hrelative ?_
-    funext l
-    obtain ⟨j,hj⟩ := l.2
-    have hhj := he.2 j l.1 hj
-    change relativePhase41 p.2.1 j * extendSites41 x p.2.2 l.1 =
-      relativePhase41 q.2.1 j * extendSites41 x q.2.2 l.1 at hhj
-    rw [hrelative] at hhj
-    have hspace := mul_left_cancel hhj
-    simpa only [extendSites41_occupied] using hspace
+  · refine Prod.ext ?_ ?_
+    · exact hrelative
+    · funext l
+      obtain ⟨j,hj⟩ := l.2
+      have hhj := he.2 j l.1 hj
+      change relativePhase41 p.2.1 j * extendSites41 x p.2.2 l.1 =
+        relativePhase41 q.2.1 j * extendSites41 x q.2.2 l.1 at hhj
+      rw [hrelative] at hhj
+      have hspace := mul_left_cancel hhj
+      simpa only [extendSites41_occupied] using hspace
 
 theorem disjointTorus41_range (hh : 0 < h) (m : ℝ) {x : Pair25} (hdisj : HadDisjoint41 x) :
     Set.range (c.disjointTorus41 m x) = Set.range (c.fullTorusEmbed41 m x) := by
@@ -196,6 +197,11 @@ theorem overlapTorus41_range (hh : 0 < h) (m : ℝ) (x : Pair25) :
         _ = p.1.2 1 * (((p.1.2 0)⁻¹ * p.1.2 0) * p.2 k) := by ac_rfl
         _ = _ := by simp
 
+private theorem circlePhase_add_rate41 (u v t : ℝ) :
+    Circle.exp (u*t) * Circle.exp (v*t) = Circle.exp ((v+u)*t) := by
+  rw [← Circle.exp_add]
+  exact congrArg Circle.exp (by ring)
+
 set_option maxHeartbeats 2000000 in
 theorem disjointTorus41_equivariant (hh : 0 < h) (hm : 0 < m)
     {b : Frequency d} {x : Pair25} (hz : Shell40 m (b,x)) (hdisj : HadDisjoint41 x)
@@ -216,9 +222,7 @@ theorem disjointTorus41_equivariant (hh : 0 < h) (hm : 0 < m)
   rw [hsite,hsite',one_mul,mul_one]
   change Circle.exp (phaseRate41 δ j*t) * (Circle.exp ((w-a k)*t) * p.2 i) =
     Circle.exp ((w-a k+phaseRate41 δ (siteRow41 x k))*t) * p.2 i
-  rw [siteRow41_eq hdisj hk, ← mul_assoc, ← Circle.exp_add]
-  congr 2
-  ring
+  rw [siteRow41_eq hdisj hk, ← mul_assoc, circlePhase_add_rate41]
 
 set_option maxHeartbeats 2000000 in
 theorem overlapTorus41_equivariant (hh : 0 < h) (hm : 0 < m)
@@ -240,19 +244,19 @@ theorem overlapTorus41_equivariant (hh : 0 < h) (hm : 0 < m)
       extendSites41 x (rotateOverlap41 x Ω δ a w t p).2.2 i.1
   rw [hsite,hsite']
   fin_cases j
-  · simp only [relativePhase41, Matrix.cons_val_zero, mul_one, one_mul, rotateOverlap41]
-    change Circle.exp (phaseRate41 δ 0*t) * (Circle.exp ((w-a k)*t) * p.2.2 i) =
-      Circle.exp ((w-a k+phaseRate41 δ 0)*t) * p.2.2 i
-    rw [← mul_assoc, ← Circle.exp_add]
-    congr 2
-    ring
-  · simp only [relativePhase41, Matrix.cons_val_one, Matrix.cons_val_zero, rotateOverlap41]
+  · change (Circle.exp (phaseRate41 δ 0*t) * (1 : Circle)) *
+        (Circle.exp ((w-a k)*t) * p.2.2 i) =
+      1 * (Circle.exp ((w-a k+phaseRate41 δ 0)*t) * p.2.2 i)
+    rw [mul_one, one_mul, ← mul_assoc, circlePhase_add_rate41]
+  · change (Circle.exp (phaseRate41 δ 1*t) * p.2.1) *
+        (Circle.exp ((w-a k)*t) * p.2.2 i) =
+      (Circle.exp ((phaseRate41 δ 1-phaseRate41 δ 0)*t) * p.2.1) *
+        (Circle.exp ((w-a k+phaseRate41 δ 0)*t) * p.2.2 i)
     have he : Circle.exp (phaseRate41 δ 1*t) * Circle.exp ((w-a k)*t) =
         Circle.exp ((phaseRate41 δ 1-phaseRate41 δ 0)*t) *
           Circle.exp ((w-a k+phaseRate41 δ 0)*t) := by
       rw [← Circle.exp_add, ← Circle.exp_add]
-      congr 1
-      ring
+      exact congrArg Circle.exp (by ring)
     calc
       _ = (Circle.exp (phaseRate41 δ 1*t) * Circle.exp ((w-a k)*t)) *
           (p.2.1 * p.2.2 i) := by ac_rfl

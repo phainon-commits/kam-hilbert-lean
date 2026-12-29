@@ -40,9 +40,15 @@ theorem Original40.return41 (o : Original40 c μ m ε f) {hh : 0 < h}
   have hp : 0 < 2*h := by positivity
   have hd : Differentiable ℝ f := (hf.smooth hp).differentiable (by simp)
   exact ⟨o,r,c.perturbed41_continuous hh m,
-    fun _ hz _ hy₀ hy => o.perturbed41_unique hh hd (hf.bound hp) hz hy₀ hy,
-    fun _ _ hz s => o.graph_equation41 hh hd hz s,
-    fun _ hz => c.invariantTorus41_through hh o.pos hz,
+    by
+      intro z hz y hy₀ hy
+      exact o.perturbed41_unique hh hd (hf.bound hp) hz hy₀ hy,
+    by
+      intro b x hz s
+      exact o.graph_equation41 hh hd hz s,
+    by
+      intro z hz
+      exact c.invariantTorus41_through hh o.pos hz,
     fun a w => r.fullSpatialFlows41 a w hd.continuous (hf.bound hp)⟩
 
 /-- The mass is selected before any common diagonal frequencies are specified. -/

@@ -133,6 +133,8 @@ def audit():
         'reserve_finite_series','Steps.simultaneous_bootstrap','Steps.correction_tail',
         'scheduled_coefficients','stripLoss_summable','weighted_inverse_loss']]
     targets+=['KAMSpin.'+name for name in [
+        'actionSpin_norm','spinEnergy_canonical','spinEnergy_zero_twist',
+        'oscillator_feedback','frame_one_form','spin_resonance_diameter',
         'reduced_rates','mean_normalComponent','automaticReduction_hamiltonian',
         'correction_residual','quadratic_bootstrap','resonance_no_crossing']]
     targets+=['KAMPosterior.'+name for name in [
