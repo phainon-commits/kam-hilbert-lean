@@ -1,0 +1,29 @@
+name: Higher-order enclosure
+on:
+  push:
+    paths: ['series/**', '.github/workflows/series.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  enclosure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        degree: [48, 80]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check every coefficient and test scalar inequalities
+        working-directory: series
+        run: python3 -B -u wide.py "${{ matrix.degree }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: series-${{ matrix.degree }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: series/wide-*.json
+          retention-days: 14
+
