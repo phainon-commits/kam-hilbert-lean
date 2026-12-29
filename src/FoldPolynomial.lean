@@ -63,7 +63,8 @@ theorem cast_grid (C : List ℕ) (n m : ℕ) :
       congr 1
       ring
     congr 1
-    · rw [pow_add (1000:ℝ) n, ← mul_assoc, mul_assoc (a:ℝ),h]
+    · rw [pow_add (1000:ℝ) n, ← h]
+      ring
     · rw [show n+2+2*as.length=n+2*(as.length+1) by omega]
 
 theorem denom_pos : (0:ℝ)<denom := by
@@ -141,9 +142,6 @@ theorem pointwise_certificate :
   have h₇ := lower_grid numerators 3 405 114600 (by decide +kernel)
   unfold velocity poly radius
   norm_num only [Nat.cast_ofNat] at h₁ h₂ h₃ h₄ h₅ h₆ h₇
-  rw [show (360:ℝ)/1000=9/25 by norm_num] at h₁ h₄
-  rw [show (370:ℝ)/1000=37/100 by norm_num] at h₃
-  rw [show (405:ℝ)/1000=81/200 by norm_num] at h₆ h₇
   exact ⟨by linarith only [h₁],by linarith only [h₂],by linarith only [h₃],
     by linarith only [h₄],by linarith only [h₅],by linarith only [h₆],by linarith only [h₇]⟩
 

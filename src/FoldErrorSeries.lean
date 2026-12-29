@@ -1,8 +1,12 @@
 import ScalarCoefficientBounds
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Tactic.Linarith
 
-/-! Turning the absolute Taylor tail budget into real fold error estimates. -/
+/-! Turning the absolute Taylor tail budget into real fold error estimates.
+The differentiated terms are dominated on the open radius 0.406 by the weights
+at radius 0.41. The second derivative retains the factor |u| before summation. -/
 noncomputable section
 open scoped BigOperators
 open Set
@@ -59,7 +63,7 @@ private theorem power_on_open_radius {u : ℝ} (hu : |u| ≤ openRadius) (n : �
   have hr : |u| ≤ tailRadius*tailDecay^2 := hu.trans (by norm_num [openRadius,tailRadius,tailDecay])
   calc
     _ ≤ (tailRadius*tailDecay^2)^n := pow_le_pow_left₀ (abs_nonneg u) hr n
-    _ = _ := by rw [mul_pow, ← pow_mul tailDecay 2 n, ← pow_mul tailDecay n 2, Nat.mul_comm 2 n]
+    _ = _ := by rw [mul_pow, ← pow_mul tailDecay 2 n, pow_mul' tailDecay 2 n]
 
 private theorem first_power_bound {u : ℝ} (hu : |u| ≤ openRadius) (n : ℕ) :
     ((n:ℝ)+3)*|u|^n ≤ 252*tailRadius^n := by
@@ -84,10 +88,11 @@ private theorem second_power_bound {u : ℝ} (hu : |u| ≤ openRadius) (n : ℕ)
     _ ≤ ((n:ℝ)+3)*((n:ℝ)+2)*(tailRadius^n*(tailDecay^n)^2) :=
       mul_le_mul_of_nonneg_left (power_on_open_radius hu n) (mul_nonneg hn₁ hn₂)
     _ = ((((n:ℝ)+3)*tailDecay^n)*(((n:ℝ)+2)*tailDecay^n))*tailRadius^n := by ring
-    _ ≤ _ := mul_le_mul_of_nonneg_right
+    _ ≤ 252*252*tailRadius^n := mul_le_mul_of_nonneg_right
       (mul_le_mul (cubic_factor n) (quadratic_factor n)
         (mul_nonneg hn₂ (pow_nonneg tailDecay_nonneg n)) (by norm_num))
       (pow_nonneg tailRadius_nonneg n)
+    _ = _ := by rw [pow_two]
 
 private theorem errTerm_bound (e : ℕ → ℝ) (n : ℕ) {u : ℝ} (hu : |u| ≤ openRadius) :
     |errTerm e n u| ≤ tailWeight e n := by
@@ -139,13 +144,15 @@ private theorem accTerm_bound (e : ℕ → ℝ) (n : ℕ) {u : ℝ} (hu : |u| �
 private theorem hasDerivAt_errTerm (e : ℕ → ℝ) (n : ℕ) (u : ℝ) :
     HasDerivAt (errTerm e n) (velTerm e n u) u := by
   have hn : n+3-1 = n+2 := by omega
-  simpa only [errTerm,velTerm,Nat.cast_add,Nat.cast_ofNat,hn,mul_assoc] using
+  change HasDerivAt (fun y => e n * y^(n+3)) (velTerm e n u) u
+  simpa only [velTerm,Nat.cast_add,Nat.cast_ofNat,hn,mul_assoc] using!
     (hasDerivAt_pow (n+3) u).const_mul (e n)
 
 private theorem hasDerivAt_velTerm (e : ℕ → ℝ) (n : ℕ) (u : ℝ) :
     HasDerivAt (velTerm e n) (accTerm e n u) u := by
   have hn : n+2-1 = n+1 := by omega
-  simpa only [velTerm,accTerm,Nat.cast_add,Nat.cast_ofNat,hn,mul_assoc] using
+  change HasDerivAt (fun y => (e n * ((n:ℝ)+3))*y^(n+2)) (accTerm e n u) u
+  simpa only [accTerm,Nat.cast_add,Nat.cast_ofNat,hn,mul_assoc] using!
     (hasDerivAt_pow (n+2) u).const_mul (e n * ((n:ℝ)+3))
 
 private theorem errTerm_zero (e : ℕ → ℝ) (n : ℕ) : errTerm e n 0 = 0 := by
@@ -204,10 +211,12 @@ theorem TailBudget.derivatives {e : ℕ → ℝ} (h : TailBudget e) :
       (tailWeight_nonneg e n))
   refine ⟨V,A,?_,?_,?_,?_,?_,?_,?_⟩
   · intro u hu
+    change HasDerivAt (fun y => ∑' n, errTerm e n y) (∑' n, velTerm e n u) u
     exact hasDerivAt_tsum_of_isPreconnected (g := errTerm e) (g' := velTerm e)
       (hW.mul_left 1000) Metric.isOpen_ball hpre
       (fun n y _ => hasDerivAt_errTerm e n y) hVelU h0 hErr0 (closedInterval_in_ball hu)
   · intro u hu
+    change HasDerivAt (fun y => ∑' n, velTerm e n y) (∑' n, accTerm e n u) u
     exact hasDerivAt_tsum_of_isPreconnected (g := velTerm e) (g' := accTerm e)
       (hW.mul_left 1000000) Metric.isOpen_ball hpre
       (fun n y _ => hasDerivAt_velTerm e n y) hAccU h0 hVel0 (closedInterval_in_ball hu)
