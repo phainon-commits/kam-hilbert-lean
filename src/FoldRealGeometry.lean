@@ -15,6 +15,7 @@ structure CurveDerivatives (X V A : ℝ → ℝ) (R : ℝ) : Prop where
 namespace CurveDerivatives
 
 variable {X V A : ℝ → ℝ} {R : ℝ} (D : CurveDerivatives X V A R)
+include D
 
 theorem continuous_curve : ContinuousOn X (Icc 0 R) :=
   fun u hu => (D.curveDeriv u hu).continuousAt.continuousWithinAt

@@ -33,6 +33,7 @@ theorem branchMass_hasDerivAt (p : ℝ) :
 namespace ShapeInputs
 
 variable {X V A : ℝ → ℝ} (H : ShapeInputs X V A)
+include H
 
 theorem incompatible_branch_derivative {p a b d dF : ℝ} {Y F : ℝ → ℝ}
     (P : CertifiedPeak X V A p) (hab : a < b) (hp : p ∈ Icc a b)

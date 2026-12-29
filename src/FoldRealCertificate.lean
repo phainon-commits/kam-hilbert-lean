@@ -57,6 +57,7 @@ theorem branchMass_strictAntiOn : StrictAntiOn branchMass (Icc 0 radius) := by
 namespace ShapeInputs
 
 variable {X V A : ℝ → ℝ} (H : ShapeInputs X V A)
+include H
 
 theorem certified_peak : ∃! p, CertifiedPeak X V A p := by
   obtain ⟨p,hbr,hinside,hzero,hcurv,huniq,hinc,hdec⟩ :=
