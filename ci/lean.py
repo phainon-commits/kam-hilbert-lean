@@ -146,6 +146,12 @@ def audit():
     targets+=['KAMRigidity.'+name for name in [
         'equal_parameters_of_tracking','reference_mass_observation_bound',
         'selected_mass_pos_and_below_reference','reference_mass_cannot_track']]
+    targets+=['KAMScalarCertificate.'+name for name in [
+        'approximate_division_bound','approximate_inverse_bound','average_inverse_bound',
+        'inverse_bound_in_tube','zero_mean_counterterm','shifted_derivative_coefficient_sum',
+        'high_order_derivative_budgets','drift_existsUnique_in_closedBall',
+        'high_order_drift_inverse','mass_strictAntiOn_squared_perturbation',
+        'mass_determines_absolute_perturbation','high_order_mean_square_separation']]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))
