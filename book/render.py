@@ -18,6 +18,8 @@ parts = [
         "spin", "linear-reducibility", "hamilton-and-boundaries", "spin-example"]),
     ("05", "可数个非线性作用量", [
         "infinite", "product-measure", "stretched-exponential", "logarithmic-kam"]),
+    ("06", "无界跨谱耦合", [
+        "half-order-reducibility", "flows-and-examples", "toeplitz"]),
 ]
 names = [n for _,_,group in parts for n in group]
 targets = {n+".md":f"chap{i:02d}" for i,n in enumerate(names,1)}
