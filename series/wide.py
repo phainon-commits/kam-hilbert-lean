@@ -261,13 +261,15 @@ def test(report,inv,x):
 
 def explore(n):
     from predictor import build
+    from matrix_check import verify as verify_matrix
     K,U=build(n)
     print("Predictor",n,"ready",flush=True)
     report=collect(K,U)
+    verify_matrix(K,U,report,residuals)
     inv=inverse_data(report)
     print("Digest",report["source"],report["residual"],report["counts"],flush=True)
     passes={}
-    for a in (200,220,240,250,260,270,275,280,290,300,310,320,330,340,350,360,375,400):
+    for a in (200,220,240,250,260,265,270,275,280,282,284,285,286,288,290,292,295,300,305,310,320,330):
         x=F(a,1000)
         try:
             data=test(report,inv,x)
