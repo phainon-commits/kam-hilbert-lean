@@ -26,7 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           for pass in 1 2; do
-            xelatex -no-shell-escape -interaction=nonstopmode -file-line-error -halt-on-error KAM-Return-v41.tex > "pass$pass.log" || { tail -80 "pass$pass.log"; exit 1; }
+            xelatex -no-shell-escape -interaction=nonstopmode -file-line-error KAM-Return-v41.tex > "pass$pass.log" || { grep -n -A4 '^\./KAM-Return-v41.tex:' "pass$pass.log" || true; tail -25 "pass$pass.log"; exit 1; }
           done
           pdfinfo KAM-Return-v41.pdf
           sha256sum KAM-Return-v41.pdf > SHA256SUMS

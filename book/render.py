@@ -41,7 +41,7 @@ def inline(s):
         if t.startswith("`"):
             return code(t[1:-1])
         if t.startswith("**"):
-            return r"\strong{"+inline(t[2:-2])+"}"
+            return r"\KText{"+inline(t[2:-2])+"}"
         if t.startswith("[") and "](" in t and t.endswith(")"):
             caption,link=t[1:-1].split("](",1)
             if link in targets:
@@ -63,7 +63,7 @@ def equation(content):
     body=re.sub(r"\n\s*\n","\n",body)
     assert body and "$" not in body
     label="("+tags[0]+")" if tags else ""
-    emit(r"\Equation{"+label+"}{%\n"+body+"\n}")
+    emit(r"\KDisplay{"+label+"}{%\n"+body+"\n}")
 def table(rows):
     data=[[c.strip() for c in row.strip()[1:-1].split("|")] for row in rows]
     assert len(data)>2 and all(len(r)==len(data[0]) for r in data),data
@@ -95,7 +95,7 @@ def body(lines):
             i+=1
         elif line.startswith("## "):
             close()
-            emit(r"\subhead{"+inline(line[3:])+"}")
+            emit(r"\KSubhead{"+inline(line[3:])+"}")
         elif line.startswith("| ") and line.endswith("|"):
             close()
             start=i-1
@@ -145,5 +145,5 @@ if (here/"closing.tex").exists():
     emit((here/"closing.tex").read_text())
 emit(r"\end{document}")
 (here/"KAM-Return-v41.tex").write_text("\n".join(tex)+"\n")
-print("Chapters",len(names),"displays",sum(t.startswith(r"\Equation{") for t in tex))
+print("Chapters",len(names),"displays",sum(t.startswith(r"\KDisplay{") for t in tex))
 

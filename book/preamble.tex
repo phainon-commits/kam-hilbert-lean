@@ -18,15 +18,15 @@
 \definecolor{muted}{HTML}{496676}
 \usepackage[unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
 \hypersetup{pdftitle={无穷维 KAM · 从固定频隙到不变环面},pdfsubject={KAM-Return v41},pdfauthor={KAM-Return}}
-\newcommand{\commit}{@@SHA@@}
-\newcommand{\project}{@@SOURCE@@}
-\newcommand{\strong}[1]{{\sffamily\bfseries\color{deep}#1}}
+\newcommand{\KCommit}{@@SHA@@}
+\newcommand{\KSource}{@@SOURCE@@}
+\newcommand{\KText}[1]{{\sffamily\bfseries\color{deep}#1}}
 \newcommand{\bandname}{研究导读}
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancyhead[L]{\sffamily\small\color{sea}\textbf{KAM}\;\;/\;\;41\qquad\textcolor{muted}{无穷维 Hamilton 系统}}
 \fancyhead[R]{\sffamily\small\textcolor{muted}{\bandname}}
-\fancyfoot[L]{\sffamily\footnotesize\href{\project}{KAM-Return\qquad\texttt{\commit}}}
+\fancyfoot[L]{\sffamily\footnotesize\href{\KSource}{KAM-Return\qquad\texttt{\KCommit}}}
 \fancyfoot[R]{\sffamily\textcolor{muted}{\hyperlink{contents}{目录}\quad / \quad}\textbf{\thepage}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3.25pt plus 1pt minus .8pt}
@@ -36,11 +36,11 @@
 \sloppy
 \clubpenalty=8000
 \widowpenalty=8000
-\newcommand{\subhead}[1]{\par\Needspace{4.5\baselineskip}\addvspace{9pt}
+\newcommand{\KSubhead}[1]{\par\Needspace{4.5\baselineskip}\addvspace{9pt}
    {\sffamily\bfseries\large\color{sea}#1\par}\nobreak\smallskip}
 \newsavebox{\displayBox}
 \newlength{\mathwidth}
-\newcommand{\Equation}[2]{%
+\newcommand{\KDisplay}[2]{%
  \par\nobreak\begin{center}\setlength{\mathwidth}{\linewidth}
  \if\relax\detokenize{#1}\relax\else\addtolength{\mathwidth}{-25mm}\fi
  \sbox{\displayBox}{$\displaystyle #2$}%
@@ -73,7 +73,7 @@
  \noindent\begin{minipage}{18mm}{\sffamily\bfseries\color{rust}\fontsize{27}{29}\selectfont #2}\end{minipage}%
  \begin{minipage}{\dimexpr\linewidth-18mm\relax}{\sffamily\bfseries\color{deep}\fontsize{18.5}{24}\selectfont #5\par}\end{minipage}\par
  \vspace{2mm}\textcolor{sea}{\rule{\linewidth}{.9pt}}\par\vspace{1mm}}
-\newcommand{\Panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}%
+\newcommand{\KPanel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}%
  \colorbox{fog}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{deep}#1\end{minipage}}%
  \endgroup\par\medskip}
 \begin{document}
