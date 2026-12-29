@@ -120,7 +120,7 @@ theorem complex_drift_remainder_lipschitz {f f' : ℂ → ℂ} {s : Set ℂ} {a 
       HasDerivAt (driftRemainder f a) (f' x-(a:ℂ)) x := by
     have he : driftRemainder f a = f - (fun y : ℂ => (a:ℂ)*y) := by
       funext y
-      exact congrArg (fun z : ℂ => f y-z) (Complex.real_smul a y)
+      exact congrArg (fun z : ℂ => f y-z) (@Complex.real_smul a y)
     rw [he]
     simpa only [id_eq,mul_one] using!
       (hf x hx).sub ((hasDerivAt_id x).const_mul (a:ℂ))

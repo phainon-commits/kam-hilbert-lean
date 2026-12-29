@@ -152,6 +152,13 @@ def audit():
         'high_order_derivative_budgets','drift_existsUnique_in_closedBall',
         'high_order_drift_inverse','mass_strictAntiOn_squared_perturbation',
         'mass_determines_absolute_perturbation','high_order_mean_square_separation']]
+    targets+=['KAMFoldReal.'+name for name in [
+        'CurveDerivatives.exists_simple_peak','CurveDerivatives.exactly_two_preimages',
+        'ShapeInputs.certified_peak','ShapeInputs.certified_peak_with_narrow_bracket',
+        'ShapeInputs.three_tenths_two_positive_masses',
+        'ShapeInputs.no_finite_inverse_derivative_at_peak',
+        'ShapeInputs.no_finite_correction_derivative_at_peak',
+        'ShapeInputs.no_finite_mass_derivative_at_peak']]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))
