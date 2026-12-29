@@ -1,0 +1,29 @@
+name: Mass parametrization
+on:
+  push:
+    paths: ['fold/**', 'series/wide.py', 'series/matrix_check.py', 'series/predictor.py', '.github/workflows/fold.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  branch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        degree: [48, 80, 128, 160]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check the complete mass-parametrized conjugacy residual
+        working-directory: fold
+        run: python3 -B -u curve.py "${{ matrix.degree }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mass-${{ matrix.degree }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: fold/curve-*.json
+          retention-days: 14
+
