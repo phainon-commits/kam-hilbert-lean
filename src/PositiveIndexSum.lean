@@ -34,19 +34,16 @@ private theorem reciprocal_power_step {x : ℝ} {q : ℕ} (hx : 0 < x) (hq : 0 <
       _ = _ := by
         have he : (1:ℝ)+1/x = (x+1)/x := by
           field_simp [hx.ne']
-          all_goals ring
         rw [he]
   have hs : 1/(x+1)^q + (q:ℝ)/(x+1)^(q+1) ≤ 1/x^q := by
     calc
       _ = (1+(q:ℝ)/(x+1))/(x+1)^q := by
         rw [pow_succ]
         field_simp [hx'.ne']
-        all_goals ring
       _ ≤ ((x+1)/x)^q/(x+1)^q := div_le_div_of_nonneg_right hrel (pow_nonneg hx'.le _)
       _ = _ := by
         rw [div_pow]
         field_simp [hx.ne',hx'.ne']
-        all_goals ring
   apply (le_div_iff₀ hq').2
   have he : 1/(x+1)^(q+1)*(q:ℝ) = (q:ℝ)/(x+1)^(q+1) := by ring
   rw [he]
@@ -92,7 +89,7 @@ theorem index_power_sum (q : ℕ) (hq : 0 < q) :
 theorem index_square_sum_le (s : Finset ℕ) : (∑ j ∈ s, (1/index j)^2) ≤ 2 := by
   calc
     _ = ∑ j ∈ s, 1/(index j)^2 := by simp only [div_pow,one_pow]
-    _ ≤ 1+1/(1:ℝ) := finite_power_bound 1 (by decide) s
+    _ ≤ 1+1/(1:ℝ) := by simpa only [Nat.cast_one] using finite_power_bound 1 (by decide) s
     _ = 2 := by norm_num
 
 end KAMModeSums

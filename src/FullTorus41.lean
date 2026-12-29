@@ -26,18 +26,21 @@ theorem rotateFullTorus41_add (Ω : Frequency d) (δ : ℝ) (a : ℕ → ℝ) (w
   exact Prod.ext (rotateTorus41_add Ω δ s t p.1)
     (by simp only [siteTimePhase41_add, mul_assoc])
 
-set_option maxHeartbeats 2000000 in
 private theorem hadPhase41_joint_continuous :
     Continuous (fun z : Pair25 × Ang25 2 => hadPhase41 z.1 z.2) := by
   change Continuous (had40L ∘ fun z : Pair25 × Ang25 2 => phaseState41 (had40 z.1) z.2)
   apply had40L.continuous.comp
   apply continuous_pi
   intro j
-  have hp : Continuous (fun z : Pair25 × Ang25 2 => (z.2 j : ℂ)) :=
-    (continuous_subtype_val.comp (continuous_apply j)).comp continuous_snd
-  have hx : Continuous (fun z : Pair25 × Ang25 2 => had40 z.1 j) :=
-    (continuous_apply j).comp (had40L.continuous.comp continuous_fst)
-  exact hp.smul hx
+  have hcoe : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtype_val
+  have hj : Continuous (fun p : Ang25 2 => p j) := continuous_apply j
+  have hsnd : Continuous (fun z : Pair25 × Ang25 2 => z.2) := continuous_snd
+  have hp := (hcoe.comp hj).comp hsnd
+  have hfst : Continuous (fun z : Pair25 × Ang25 2 => z.1) := continuous_fst
+  have heval : Continuous (fun y : Pair25 => y j) := continuous_apply j
+  have hx := heval.comp (had40L.continuous.comp hfst)
+  have hrow := hp.smul hx
+  simpa only [Function.comp_def, phaseState41] using! hrow
 
 variable {Ω : Frequency d} {δ γ γ₀ h e μ m ε : ℝ} {f : Frequency d → ℝ}
 
@@ -63,7 +66,6 @@ theorem fullTorusFlow41_projection (hh : 0 < h) (m : ℝ) (a : ℕ → ℝ) (w t
 def fullTorusEmbed41 (m : ℝ) (x : Pair25) (p : FullTorusAngles41 d) : State25 d :=
   c.torusEmbed41 m (sitePhasePair41 p.2 x) p.1
 
-set_option maxHeartbeats 2000000 in
 theorem fullTorusEmbed41_continuous (hh : 0 < h) (m : ℝ) (x : Pair25) :
     Continuous (c.fullTorusEmbed41 m x) := by
   have hangle : Continuous (fun p : FullTorusAngles41 d => p.1.1) :=
@@ -72,10 +74,12 @@ theorem fullTorusEmbed41_continuous (hh : 0 < h) (m : ℝ) (x : Pair25) :
     continuous_snd.comp continuous_fst
   have hsite : Continuous (fun p : FullTorusAngles41 d => sitePhasePair41 p.2 x) :=
     (sitePhasePair41_orbit_continuous x).comp continuous_snd
-  have hphase : Continuous (fun p : FullTorusAngles41 d =>
-      hadPhase41 (sitePhasePair41 p.2 x) p.1.2) :=
-    hadPhase41_joint_continuous.comp (hsite.prodMk hchannel)
-  exact hangle.prodMk ((c.torus41_continuous hh m).comp (hangle.prodMk hphase))
+  have hparam := hsite.prodMk hchannel
+  have hphase := hadPhase41_joint_continuous.comp hparam
+  have hinput := hangle.prodMk hphase
+  have hchart := (c.torus41_continuous hh m).comp hinput
+  have hout := hangle.prodMk hchart
+  simpa only [Function.comp_def, fullTorusEmbed41, torusEmbed41] using! hout
 
 theorem fullTorusEmbed41_shell (hh : 0 < h) {b : Frequency d} {x : Pair25}
     (hz : Shell40 m (b,x)) (q : Frequency d) (p : FullTorusAngles41 d) :

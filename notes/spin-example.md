@@ -37,6 +37,7 @@ y=T(\vartheta)z(\psi,\xi),\qquad
 x=\mathscr W(\theta)^{\oplus 2}y,\\
 A=\bar A+\mathcal A(\vartheta)-\eta(\theta,y)
  =\bar A+\mathcal A(\vartheta)-\eta(\theta,z(\psi,\xi)).
+\end{gathered}
 \tag{3}
 $$
 

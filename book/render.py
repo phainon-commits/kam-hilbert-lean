@@ -57,6 +57,13 @@ def inline(s):
     return "".join(token(t) for t in items if t)
 def equation(content):
     body=formula(content.strip())
+    stack=[]
+    for cmd,env in re.findall(r"\\(begin|end)\{([a-zA-Z*]+)\}",body):
+        if cmd=="begin":
+            stack.append(env)
+        else:
+            assert stack and stack.pop()==env,(n,body)
+    assert not stack,(n,stack,body)
     tags=re.findall(r"\\tag\{([^{}]+)\}",body)
     assert len(tags)<=1, (n,body)
     body=re.sub(r"\\tag\{[^{}]+\}","",body).strip()

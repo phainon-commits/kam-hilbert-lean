@@ -106,10 +106,8 @@ private theorem phaseRate_scaled41 {m : ℝ} (hm : 0 < m) (δ t : ℝ) (j : Fin 
   fin_cases j
   · change (-δ/(4*m)*t)*(4*(m/2)) = (-δ/2)*t
     field_simp [hm.ne']
-    all_goals ring
   · change (-δ/(4*m)*t)*((-4)*(m/2)) = (δ/2)*t
     field_simp [hm.ne']
-    all_goals ring
 
 theorem Shell40.free_hadPhase41 (hz : Shell40 m (b,x)) (hm : 0 < m) (δ t : ℝ) (p : Ang25 2) :
     free41 m δ (hadPhase41 x p) t = hadPhase41 x (rot25 (phaseRate41 δ) p t) := by

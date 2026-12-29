@@ -122,7 +122,7 @@ theorem finite_modes_in_box (S : Finset (ℕ →₀ ℤ)) :
     by_cases hj : j < N
     · exact congrFun he ⟨j,hj⟩
     · have hzero (k) (hk : k ∈ S) : k j = 0 := by
-        apply Finsupp.not_mem_support_iff.mp
+        apply Finsupp.notMem_support_iff.mp
         intro h
         exact hj (Finset.mem_range.mp (hsupport k hk h))
       rw [hzero a ha,hzero b hb]
@@ -139,7 +139,7 @@ theorem finiteModeWeight_eq_latticeWeight {s : Finset ℕ} {k : ℕ →₀ ℤ} 
     finiteModeWeight s k = latticeWeight k := by
   have hzero (i) (hi : i ∈ s) (hmissing : i ∉ k.support) :
       (∏ j ∈ s, rowWeight i j (k j)) = 0 := by
-    have hki := Finsupp.not_mem_support_iff.mp hmissing
+    have hki := Finsupp.notMem_support_iff.mp hmissing
     rw [← Finset.mul_prod_erase s _ hi]
     simp [rowWeight,hki]
   simp only [finiteModeWeight,latticeWeight]
@@ -150,7 +150,7 @@ theorem finiteModeWeight_eq_latticeWeight {s : Finset ℕ} {k : ℕ →₀ ℤ} 
   apply Finset.prod_subset hs
   intro j _ hj
   have hne : j ≠ i := fun he => hj (he.symm ▸ hi)
-  simp [rowWeight,hne,Finsupp.not_mem_support_iff.mp hj]
+  simp [rowWeight,hne,Finsupp.notMem_support_iff.mp hj]
 
 theorem boxWeight_restrict_eq {N : ℕ} {k : ℕ →₀ ℤ} (hs : k.support ⊆ Finset.range N) :
     boxWeight (restrictMode N k) = latticeWeight k := by

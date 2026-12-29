@@ -45,7 +45,8 @@ private theorem prefactor_le_exp {α : ℝ} (hα : 0 < α) (hα₁ : α ≤ 1) :
   have hu : 1 ≤ u := (le_div_iff₀ hα).mpr (by simpa only [one_mul] using hα₁)
   have hu₀ : 0 ≤ u := zero_le_one.trans hu
   have hup : u ≤ u^5 := le_self_pow₀ hu (by norm_num : (5:ℕ) ≠ 0)
-  have hexp := Real.pow_div_factorial_le_exp (mul_nonneg (by norm_num : (0:ℝ) ≤ 20) hu₀) 5
+  have hexp := Real.pow_div_factorial_le_exp (20*u)
+    (mul_nonneg (by norm_num : (0:ℝ) ≤ 20) hu₀) 5
   calc
     _ = 8192*u := by unfold u; ring
     _ ≤ 8192*u^5 := mul_le_mul_of_nonneg_left hup (by norm_num)
@@ -117,7 +118,6 @@ theorem scheduled_coefficients {h : ℝ} (hh : 0 < h) (n : ℕ) :
   have hscale : 420/stripLoss h n = scheduleC h*lossSize n := by
     unfold stripLoss scheduleC
     field_simp [(initialLoss_pos hh).ne',hn.ne']
-    all_goals ring
   rw [← hscale]
   exact exponential_coefficients (stripLoss_pos hh n) hloss
 

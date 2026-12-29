@@ -31,7 +31,7 @@ theorem modeMass_nonneg (s : Finset ℕ) (k : ℕ → ℤ) : 0 ≤ modeMass s k 
     mul_nonneg (pow_nonneg (index_pos j).le _) (abs_nonneg _)
 
 theorem modeDivisor_one_le (s : Finset ℕ) (k : ℕ → ℤ) : 1 ≤ modeDivisor s k :=
-  Finset.one_le_prod' fun j _ => factor_one_le j (k j)
+  Finset.one_le_prod fun j _ => factor_one_le j (k j)
 
 theorem modeDivisor_pos (s : Finset ℕ) (k : ℕ → ℤ) : 0 < modeDivisor s k :=
   zero_lt_one.trans_le (modeDivisor_one_le s k)
@@ -73,8 +73,10 @@ theorem mode_factor_log_bound (j : ℕ) (a : ℤ) :
     Real.log (factor j a) ≤
       4 * ((1/index j) * Real.sqrt ((index j)^10 * |(a:ℝ)|)) := by
   have he : factor j a = 1+((index j)^6 * |(a:ℝ)|)^2 := by unfold factor; ring
+  have ha : 0 ≤ (index j)^6 * |(a:ℝ)| :=
+    mul_nonneg (pow_nonneg (index_pos j).le _) (abs_nonneg _)
   rw [he]
-  exact (log_one_add_sq_sqrt (mul_nonneg (pow_nonneg (index_pos j).le _) (abs_nonneg _))).trans
+  exact (log_one_add_sq_sqrt ha).trans
     (mul_le_mul_of_nonneg_left (mode_sqrt_le j a) (by norm_num))
 
 theorem modeDivisor_log (s : Finset ℕ) (k : ℕ → ℤ) :
@@ -111,6 +113,15 @@ theorem mode_exponential_growth (s : Finset ℕ) (k : ℕ → ℤ) :
   have h := Real.exp_le_exp.mpr (mode_log_growth s k)
   simpa only [Real.exp_log (modeDivisor_pos s k)] using h
 
+theorem mode_inverse_small_divisor (s : Finset ℕ) (k : ℕ → ℤ) {γ Ω : ℝ} (hγ : 0 < γ)
+    (hnr : γ/modeDivisor s k ≤ |Ω|) :
+    1 / |Ω| ≤ Real.exp (8 * Real.sqrt (modeMass s k))/γ := by
+  have hD := modeDivisor_pos s k
+  calc
+    _ ≤ 1/(γ/modeDivisor s k) := one_div_le_one_div_of_le (div_pos hγ hD) hnr
+    _ = modeDivisor s k/γ := by rw [div_div_eq_mul_div, one_mul]
+    _ ≤ _ := div_le_div_of_nonneg_right (mode_exponential_growth s k) hγ.le
+
 theorem mode_loss_growth (s : Finset ℕ) (k : ℕ → ℤ) :
     modeDivisor s k + modeMass s k * (modeDivisor s k)^2 ≤
       Real.exp (20 * Real.sqrt (modeMass s k)) := by
@@ -126,7 +137,6 @@ theorem mode_loss_growth (s : Finset ℕ) (k : ℕ → ℤ) :
     have he : Real.exp (8 * Real.sqrt M)^2 = Real.exp (16 * Real.sqrt M) := by
       rw [← Real.exp_nat_mul]
       congr 1
-      push_cast
       ring
     exact h.trans_eq he
   have hM₂ : 1+M ≤ Real.exp (2 * Real.sqrt M) := by

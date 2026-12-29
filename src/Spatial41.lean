@@ -380,7 +380,7 @@ theorem Train26.act_target41 (T : Train26 d) (p : Ang25 d) (m ε : ℝ)
     T.top p (target41 m ε f b x j) = target41 m ε f b (T.act p x) j := by
   have hpair (y : Pair25) : commonPair41 (T.top p).toLinearMap y = T.act p y := by
     funext l
-    simp only [commonPair41_apply, T.act_apply]
+    exact (T.act_apply p y l).symm
   have hc := congrFun (commonPair41_target (T.top p).toLinearMap m ε f b x) j
   simpa only [hpair, T.act_apply] using! hc
 
@@ -389,7 +389,7 @@ theorem Train26.undo_target41 (T : Train26 d) (p : Ang25 d) (m ε : ℝ)
     T.bottom p (target41 m ε f b x j) = target41 m ε f b (T.undo p x) j := by
   have hpair (y : Pair25) : commonPair41 (T.bottom p).toLinearMap y = T.undo p y := by
     funext l
-    simp only [commonPair41_apply, T.undo_apply]
+    exact (T.undo_apply p y l).symm
   have hc := congrFun (commonPair41_target (T.bottom p).toLinearMap m ε f b x) j
   simpa only [hpair, T.undo_apply] using! hc
 

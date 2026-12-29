@@ -39,11 +39,14 @@ theorem marked_term_eq_cutoff (s : Finset ℕ) (k : ℕ → ℤ) {i : ℕ} (hi :
   calc
     _ = rowWeight i i (k i) * ∏ j ∈ s.erase i, rowWeight i j (k j) :=
       (Finset.mul_prod_erase _ _ hi).symm
-    _ = ((index i)^8/|(k i:ℝ)|) * ∏ j ∈ s, ordinaryWeight j (k j) := by
+    _ = ((index i)^8 / |(k i:ℝ)|) * ∏ j ∈ s, ordinaryWeight j (k j) := by
       rw [hrow,← Finset.mul_prod_erase s (fun j => ordinaryWeight j (k j)) hi]
       simp only [rowWeight,if_pos rfl,markedWeight]
       ring
-    _ = _ := by rw [hord, div_mul_eq_mul_div, ← div_div]; ring
+    _ = _ := by
+      rw [hord]
+      rw [← div_div]
+      ring
 
 theorem resonance_slice_width (s : Finset ℕ) (k : ℕ → ℤ) (ξ : ℕ → ℝ)
     {i : ℕ} (hi : i ∈ s) (hnz : k i ≠ 0) {γ u v : ℝ}

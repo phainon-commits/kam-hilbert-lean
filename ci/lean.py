@@ -126,6 +126,8 @@ def audit():
         'Chain40.invariantTorus41_through','Original40.torus_orbit41']]
     targets+=['KAMModeSums.'+name for name in [
         'mode_log_growth','mode_exponential_growth','mode_loss_growth',
+        'mode_inverse_small_divisor','physical_parameter_bound','weighted_parameter_envelope_summable',
+        'mode_weighted_inverse_loss',
         'resonance_slice_width','lattice_finset_weight_bound','lattice_cutoff_sum']]
     targets+=['KAMCountable.'+name for name in [
         'reserve_finite_series','Steps.simultaneous_bootstrap','Steps.correction_tail',
