@@ -27,8 +27,9 @@ theorem correction_hasDerivAt (p : ℝ) :
 
 theorem branchMass_hasDerivAt (p : ℝ) :
     HasDerivAt branchMass (-((11/14)*(2*p))/Real.sqrt 2) p := by
-  simpa only [branchMass,KAMRigidity.physicalMass,zero_sub] using
-    ((hasDerivAt_const p (1/2:ℝ)).sub (correction_hasDerivAt p)).div_const (Real.sqrt 2)
+  have h := ((hasDerivAt_const p (1/2:ℝ)).sub (correction_hasDerivAt p)).div_const (Real.sqrt 2)
+  rw [zero_sub] at h
+  exact h
 
 namespace ShapeInputs
 
