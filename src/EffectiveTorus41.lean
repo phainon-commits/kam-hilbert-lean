@@ -5,7 +5,7 @@ possible support configurations give either no extra circle or one relative circ
 
 noncomputable section
 namespace KAMDrift.MatrixNF
-open KAMGeneral.Band KAMGeneral.Divisor KAMInfinite
+open KAMGeneral.Band KAMGeneral.Divisor KAMInfinite Topology
 
 abbrev OccupiedSites41 (x : Pair25) := {k : ℕ // ∃ j : Fin 2, had40 x j k ≠ 0}
 abbrev EffectiveSites41 (x : Pair25) := OccupiedSites41 x → Circle
@@ -39,10 +39,9 @@ theorem hadSupport_cases41 (x : Pair25) : HadDisjoint41 x ∨ HadOverlap41 x := 
   classical
   by_cases h : HadDisjoint41 x
   · exact Or.inl h
-  · right
-    unfold HadDisjoint41 at h
-    push Not at h
-    exact h
+  · unfold HadDisjoint41 at h
+    obtain ⟨k, hk⟩ := not_forall.mp h
+    exact Or.inr ⟨k, not_or.mp hk⟩
 
 def siteRow41 (x : Pair25) (k : ℕ) : Fin 2 := by
   classical
@@ -52,9 +51,13 @@ theorem siteRow41_eq {x : Pair25} (h : HadDisjoint41 x) {j : Fin 2} {k : ℕ}
     (hk : had40 x j k ≠ 0) : siteRow41 x k = j := by
   classical
   fin_cases j
-  · simp [siteRow41, hk]
-  · have h0 := (h k).resolve_right hk
-    simp [siteRow41, h0]
+  · change had40 x 0 k ≠ 0 at hk
+    change siteRow41 x k = 0
+    simp only [siteRow41, if_pos hk]
+  · change had40 x 1 k ≠ 0 at hk
+    change siteRow41 x k = 1
+    have h0 : ¬ (had40 x 0 k ≠ 0) := fun hn => hn ((h k).resolve_right hk)
+    simp only [siteRow41, if_neg h0]
 
 variable {d : ℕ} {Ω : Frequency d} {δ γ γ₀ h e : ℝ}
 
@@ -82,10 +85,14 @@ def overlapTorus41 (m : ℝ) (x : Pair25) (p : OverlapAngles41 d x) : State25 d 
   c.fullTorusEmbed41 m x ((p.1,relativePhase41 p.2.1),extendSites41 x p.2.2)
 
 theorem disjointTorus41_continuous (hh : 0 < h) (m : ℝ) (x : Pair25) :
-    Continuous (c.disjointTorus41 m x) :=
-  (c.fullTorusEmbed41_continuous hh m x).comp <|
-    (continuous_fst.prodMk continuous_const).prodMk
-      ((extendSites41_continuous x).comp continuous_snd)
+    Continuous (c.disjointTorus41 m x) := by
+  have ha : Continuous (fun p : DisjointAngles41 d x => p.1) := continuous_fst
+  have hp : Continuous (fun _ : DisjointAngles41 d x => (1 : Ang25 2)) := continuous_const
+  have hs : Continuous (fun p : DisjointAngles41 d x => p.2) := continuous_snd
+  have hsites := (extendSites41_continuous x).comp hs
+  have harg := (ha.prodMk hp).prodMk hsites
+  have hE := (c.fullTorusEmbed41_continuous hh m x).comp harg
+  simpa only [Function.comp_def, disjointTorus41] using! hE
 
 theorem overlapTorus41_continuous (hh : 0 < h) (m : ℝ) (x : Pair25) :
     Continuous (c.overlapTorus41 m x) := by
@@ -93,11 +100,18 @@ theorem overlapTorus41_continuous (hh : 0 < h) (m : ℝ) (x : Pair25) :
     apply continuous_pi
     intro j
     fin_cases j
-    · exact continuous_const
-    · exact continuous_id
-  exact (c.fullTorusEmbed41_continuous hh m x).comp
-    ((continuous_fst.prodMk (hc.comp (continuous_fst.comp continuous_snd))).prodMk
-      ((extendSites41_continuous x).comp (continuous_snd.comp continuous_snd)))
+    · change Continuous (fun _ : Circle => (1 : Circle))
+      exact continuous_const
+    · change Continuous (fun p : Circle => p)
+      exact continuous_id
+  have ha : Continuous (fun p : OverlapAngles41 d x => p.1) := continuous_fst
+  have hr : Continuous (fun p : OverlapAngles41 d x => p.2.1) :=
+    continuous_fst.comp continuous_snd
+  have hs : Continuous (fun p : OverlapAngles41 d x => p.2.2) :=
+    continuous_snd.comp continuous_snd
+  have harg := (ha.prodMk (hc.comp hr)).prodMk ((extendSites41_continuous x).comp hs)
+  have hE := (c.fullTorusEmbed41_continuous hh m x).comp harg
+  simpa only [Function.comp_def, overlapTorus41] using! hE
 
 theorem disjointTorus41_embedding (hh : 0 < h) (m : ℝ) (x : Pair25) :
     IsClosedEmbedding (c.disjointTorus41 m x) := by
@@ -105,10 +119,13 @@ theorem disjointTorus41_embedding (hh : 0 < h) (m : ℝ) (x : Pair25) :
   intro p q hpq
   have he := (c.fullTorusEmbed41_eq_iff hh m x
     ((p.1,1),extendSites41 x p.2) ((q.1,1),extendSites41 x q.2)).mp hpq
-  refine Prod.ext he.1 ?_
-  funext k
-  obtain ⟨j,hj⟩ := k.2
-  simpa only [Pi.one_apply, one_mul, extendSites41_occupied] using he.2 j k.1 hj
+  refine Prod.ext ?_ ?_
+  · exact he.1
+  · funext k
+    obtain ⟨j,hj⟩ := k.2
+    have hsite := he.2 j k.1 hj
+    change (1 : Circle) * extendSites41 x p.2 k.1 = (1 : Circle) * extendSites41 x q.2 k.1 at hsite
+    simpa only [one_mul, extendSites41_occupied] using hsite
 
 theorem overlapTorus41_embedding (hh : 0 < h) (m : ℝ) {x : Pair25}
     (hoverlap : HadOverlap41 x) :
@@ -120,18 +137,25 @@ theorem overlapTorus41_embedding (hh : 0 < h) (m : ℝ) {x : Pair25}
     ((q.1,relativePhase41 q.2.1),extendSites41 x q.2.2)).mp hpq
   obtain ⟨k,h0,h1⟩ := hoverlap
   have hsite : extendSites41 x p.2.2 k = extendSites41 x q.2.2 k := by
-    simpa only [relativePhase41, Matrix.cons_val_zero, one_mul] using he.2 0 k h0
+    have hp := he.2 0 k h0
+    change (1 : Circle) * extendSites41 x p.2.2 k = (1 : Circle) * extendSites41 x q.2.2 k at hp
+    simpa only [one_mul] using hp
   have hrelative : p.2.1 = q.2.1 := by
     have hm := he.2 1 k h1
-    simp only [relativePhase41, Matrix.cons_val_one, Matrix.cons_val_zero, hsite] at hm
+    change p.2.1 * extendSites41 x p.2.2 k = q.2.1 * extendSites41 x q.2.2 k at hm
+    rw [hsite] at hm
     exact mul_right_cancel hm
-  refine Prod.ext he.1 (Prod.ext hrelative ?_)
-  funext l
-  obtain ⟨j,hj⟩ := l.2
-  have hhj := he.2 j l.1 hj
-  rw [hrelative] at hhj
-  have hspace := mul_left_cancel hhj
-  simpa only [extendSites41_occupied] using hspace
+  refine Prod.ext ?_ ?_
+  · exact he.1
+  · refine Prod.ext hrelative ?_
+    funext l
+    obtain ⟨j,hj⟩ := l.2
+    have hhj := he.2 j l.1 hj
+    change relativePhase41 p.2.1 j * extendSites41 x p.2.2 l.1 =
+      relativePhase41 q.2.1 j * extendSites41 x q.2.2 l.1 at hhj
+    rw [hrelative] at hhj
+    have hspace := mul_left_cancel hhj
+    simpa only [extendSites41_occupied] using hspace
 
 theorem disjointTorus41_range (hh : 0 < h) (m : ℝ) {x : Pair25} (hdisj : HadDisjoint41 x) :
     Set.range (c.disjointTorus41 m x) = Set.range (c.fullTorusEmbed41 m x) := by
@@ -165,8 +189,12 @@ theorem overlapTorus41_range (hh : 0 < h) (m : ℝ) (x : Pair25) :
     change relativePhase41 r j * extendSites41 x z i.1 = p.1.2 j * p.2 i.1
     rw [extendSites41_occupied]
     fin_cases j
-    · simp only [relativePhase41, Matrix.cons_val_zero, one_mul, z]
-    · simp [relativePhase41, r, z, mul_assoc]
+    · change (1 : Circle) * (p.1.2 0 * p.2 k) = p.1.2 0 * p.2 k
+      exact one_mul _
+    · change (p.1.2 1 * (p.1.2 0)⁻¹) * (p.1.2 0 * p.2 k) = p.1.2 1 * p.2 k
+      calc
+        _ = p.1.2 1 * (((p.1.2 0)⁻¹ * p.1.2 0) * p.2 k) := by ac_rfl
+        _ = _ := by simp
 
 set_option maxHeartbeats 2000000 in
 theorem disjointTorus41_equivariant (hh : 0 < h) (hm : 0 < m)

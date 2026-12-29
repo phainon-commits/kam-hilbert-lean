@@ -33,7 +33,7 @@ private theorem negSymbol_neg (n : ℕ) : negativeSymbol n < 0 :=
 
 private theorem abs_cast_posSymbol (n : ℕ) : |(positiveSymbol n:ℝ)| = index n := by
   change |(((n+1:ℕ):ℤ):ℝ)| = index n
-  simp only [Int.cast_natCast, Nat.cast_add, Nat.cast_one, index]
+  rw [Int.cast_natCast, Nat.cast_add, Nat.cast_one]
   exact abs_of_pos (index_pos n)
 
 theorem mem_symbolBox_of_natAbs_le {K : ℕ} {a : ℤ} (ha : a.natAbs ≤ K) :
@@ -129,7 +129,6 @@ theorem markedWeight_posSymbol_bound (j n : ℕ) :
         (ordinaryWeight_posSymbol_bound j n) (pow_nonneg hj.le _)) hn.le
     _ = _ := by
       field_simp [hj.ne',hn.ne']
-      all_goals ring
 
 theorem ordinary_axis_bound (j K : ℕ) :
     (∑ a ∈ symbolBox K, ordinaryWeight j a) ≤ 1+4/(index j)^12 := by

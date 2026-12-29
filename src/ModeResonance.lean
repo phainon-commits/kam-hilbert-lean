@@ -78,7 +78,6 @@ theorem resonance_slice_width (s : Finset ℕ) (k : ℕ → ℤ) (ξ : ℕ → �
     _ = _ := by
       change ((2*γ/D)*J)/A = 2*γ * (J/(D*A))
       field_simp [hA.ne',hD.ne']
-      all_goals ring
 
 theorem lattice_cutoff_sum {γ : ℝ} (hγ : 0 ≤ γ) :
     (∑' k, 2*γ * latticeWeight k) ≤ (8 * Real.exp (48/11)) * γ := by

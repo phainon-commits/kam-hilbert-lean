@@ -7,7 +7,7 @@ its real-time evolution, the compact angle quotient and the spatial flows. -/
 
 noncomputable section
 namespace KAMDrift.MatrixNF
-open KAMGeneral.Band KAMGeneral.Divisor KAMInfinite
+open KAMGeneral.Band KAMGeneral.Divisor KAMInfinite Topology
 
 variable {d : ℕ} {Ω : Frequency d} {δ γ γ₀ h e μ m ε : ℝ} {f : Frequency d → ℝ}
 variable {c : Chain40 Ω δ γ γ₀ h e}

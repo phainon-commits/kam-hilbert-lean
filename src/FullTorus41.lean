@@ -17,14 +17,20 @@ def rotateFullTorus41 (Ω : Frequency d) (δ : ℝ) (a : ℕ → ℝ) (w t : ℝ
 
 theorem rotateFullTorus41_zero (Ω : Frequency d) (δ : ℝ) (a : ℕ → ℝ) (w : ℝ)
     (p : FullTorusAngles41 d) : rotateFullTorus41 Ω δ a w 0 p = p := by
-  exact Prod.ext (rotateTorus41_zero Ω δ p.1) (by simp only [siteTimePhase41_zero, one_mul])
+  refine Prod.ext ?_ ?_
+  · exact rotateTorus41_zero Ω δ p.1
+  · change siteTimePhase41 a w 0 * p.2 = p.2
+    rw [siteTimePhase41_zero, one_mul]
 
 theorem rotateFullTorus41_add (Ω : Frequency d) (δ : ℝ) (a : ℕ → ℝ) (w s t : ℝ)
     (p : FullTorusAngles41 d) :
     rotateFullTorus41 Ω δ a w (s+t) p =
       rotateFullTorus41 Ω δ a w s (rotateFullTorus41 Ω δ a w t p) := by
-  exact Prod.ext (rotateTorus41_add Ω δ s t p.1)
-    (by simp only [siteTimePhase41_add, mul_assoc])
+  refine Prod.ext ?_ ?_
+  · exact rotateTorus41_add Ω δ s t p.1
+  · change siteTimePhase41 a w (s+t) * p.2 =
+      siteTimePhase41 a w s * (siteTimePhase41 a w t * p.2)
+    rw [siteTimePhase41_add, mul_assoc]
 
 private theorem hadPhase41_joint_continuous :
     Continuous (fun z : Pair25 × Ang25 2 => hadPhase41 z.1 z.2) := by
@@ -90,10 +96,11 @@ private theorem fullTorusEmbed41_siteShift (hh : 0 < h) (m : ℝ) (x : Pair25)
     (p : FullTorusAngles41 d) (q : SiteAngles41) :
     c.fullTorusEmbed41 m x (p.1,q*p.2) =
       ((c.fullTorusEmbed41 m x p).1, sitePhasePair41 q (c.fullTorusEmbed41 m x p).2) := by
-  apply Prod.ext rfl
-  change c.torus41 m p.1.1 (hadPhase41 (sitePhasePair41 (q*p.2) x) p.1.2) =
-    sitePhasePair41 q (c.torus41 m p.1.1 (hadPhase41 (sitePhasePair41 p.2 x) p.1.2))
-  rw [sitePhasePair41_mul, sitePhasePair41_hadPhase, c.torus41_sitePhase41 hh]
+  refine Prod.ext ?_ ?_
+  · rfl
+  · change c.torus41 m p.1.1 (hadPhase41 (sitePhasePair41 (q*p.2) x) p.1.2) =
+      sitePhasePair41 q (c.torus41 m p.1.1 (hadPhase41 (sitePhasePair41 p.2 x) p.1.2))
+    rw [sitePhasePair41_mul, sitePhasePair41_hadPhase, c.torus41_sitePhase41 hh]
 
 set_option maxHeartbeats 2000000 in
 /-- The complete spatial dynamics on the compact image is the factor of
@@ -150,10 +157,11 @@ theorem fullTorusEmbed41_eq_iff (hh : 0 < h) (m : ℝ) (x : Pair25)
       · have hd := congrArg (fun z : Circle => (z : ℂ)) (hb j k hk)
         simp only [Circle.coe_mul] at hd
         rw [hd]
-    apply Prod.ext ha
-    change c.torus41 m p.1.1 (hadPhase41 (sitePhasePair41 p.2 x) p.1.2) =
-      c.torus41 m q.1.1 (hadPhase41 (sitePhasePair41 q.2 x) q.1.2)
-    rw [ha,hc]
+    refine Prod.ext ?_ ?_
+    · exact ha
+    · change c.torus41 m p.1.1 (hadPhase41 (sitePhasePair41 p.2 x) p.1.2) =
+        c.torus41 m q.1.1 (hadPhase41 (sitePhasePair41 q.2 x) q.1.2)
+      rw [ha,hc]
 
 theorem fullTorusEmbed41_invariant (hh : 0 < h) (hm : 0 < m)
     {b : Frequency d} {x : Pair25} (hz : Shell40 m (b,x))
@@ -171,7 +179,7 @@ theorem fullTorusEmbed41_invariant (hh : 0 < h) (hm : 0 < m)
 
 theorem fullTorusFlow41_zero (hh : 0 < h) (m : ℝ) (a : ℕ → ℝ) (w : ℝ)
     (q : State25 d) : c.fullTorusFlow41 hh m a w 0 q = q := by
-  unfold fullTorusFlow41
+  change ((c.torusFlow41 hh m 0 q).1, spatialRotate41 a w 0 (c.torusFlow41 hh m 0 q).2) = q
   rw [c.torusFlow41_zero, spatialRotate41_zero]
 
 theorem fullTorusFlow41_add_on_image (hh : 0 < h) (hm : 0 < m)
