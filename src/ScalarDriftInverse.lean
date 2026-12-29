@@ -118,7 +118,11 @@ theorem complex_drift_remainder_lipschitz {f f' : ℂ → ℂ} {s : Set ℂ} {a 
     ∀ x ∈ s, ∀ y ∈ s, ‖driftRemainder f a x-driftRemainder f a y‖ ≤ q*‖x-y‖ := by
   have hd (x : ℂ) (hx : x ∈ s) :
       HasDerivAt (driftRemainder f a) (f' x-(a:ℂ)) x := by
-    simpa only [driftRemainder,Complex.real_smul,id_eq,mul_one] using
+    have he : driftRemainder f a = f - (fun y : ℂ => (a:ℂ)*y) := by
+      funext y
+      exact congrArg (fun z : ℂ => f y-z) (Complex.real_smul a y)
+    rw [he]
+    simpa only [id_eq,mul_one] using!
       (hf x hx).sub ((hasDerivAt_id x).const_mul (a:ℂ))
   intro x hx y hy
   exact hs.norm_image_sub_le_of_norm_hasDerivWithin_le (fun z hz => (hd z hz).hasDerivWithinAt)
@@ -163,7 +167,11 @@ theorem real_drift_remainder_lipschitz {f f' : ℝ → ℝ} {s : Set ℝ} {a q :
     ∀ x ∈ s, ∀ y ∈ s, ‖driftRemainder f a x-driftRemainder f a y‖ ≤ q*‖x-y‖ := by
   have hd (x : ℝ) (hx : x ∈ s) :
       HasDerivAt (driftRemainder f a) (f' x-a) x := by
-    simpa only [driftRemainder,smul_eq_mul,id_eq,mul_one] using
+    have he : driftRemainder f a = f - (fun y : ℝ => a*y) := by
+      funext y
+      simp only [Pi.sub_apply,driftRemainder,smul_eq_mul]
+    rw [he]
+    simpa only [id_eq,mul_one] using!
       (hf x hx).sub ((hasDerivAt_id x).const_mul a)
   intro x hx y hy
   exact hs.norm_image_sub_le_of_norm_hasDerivWithin_le (fun z hz => (hd z hz).hasDerivWithinAt)

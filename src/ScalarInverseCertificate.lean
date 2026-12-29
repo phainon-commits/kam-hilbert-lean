@@ -81,6 +81,7 @@ theorem average_inverse_bound (g B error residual : R) {r X : ℝ}
   rw [show (1:ℝ)-r-‖B‖*X = 1-(r+‖B‖*X) by ring]
   exact approximate_inverse_bound g B hsmall hnorm
 
+omit [NormOneClass R] [CompleteSpace R] in
 /-- Solving the scalar average equation with the same bound used by the Newton budget. -/
 theorem zero_mean_counterterm (p g : R) {A P : ℝ}
     (hg : HasInverseBound g A) (hp : ‖p‖ ≤ P) :

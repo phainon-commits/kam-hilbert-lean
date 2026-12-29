@@ -34,6 +34,7 @@ theorem weighted_derivative_factor {S Z : ℝ} (hS : 0 ≤ S) (hSZ : S < Z) (n :
       rw [he,div_div_eq_mul_div,one_mul,pow_succ]
       ring
 
+set_option maxHeartbeats 800000 in
 /-- A nonnegative coefficient envelope on radius Z bounds differentiation on the
 smaller radius S. The shift m also accounts for dividing the remainder by b^m. -/
 theorem shifted_derivative_coefficient_sum {f : ℕ → ℝ} {S Z T : ℝ} (m : ℕ)
