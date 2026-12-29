@@ -19,10 +19,20 @@ jobs:
           set -euo pipefail
           python3 -B -u shape.py reference/curve-*.json
           for f in reference/geometry-*.json; do cmp "$f" "$(basename "$f")"; done
+      - name: Independently check the raw rational parametrization
+        working-directory: geometry
+        run: python3 -B verify_shape.py reference/curve-160.json | tee crosscheck.json
+        shell: bash
+      - name: Verify the finite blocks and the uniform large-index inequalities
+        working-directory: geometry
+        run: python3 -B -u positive.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: geometry-${{ github.run_id }}-${{ github.run_attempt }}
-          path: geometry/geometry-*.json
+          path: |
+            geometry/geometry-*.json
+            geometry/positive.json
+            geometry/crosscheck.json
           retention-days: 14
 
