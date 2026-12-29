@@ -27,6 +27,13 @@ jobs:
           done
       - name: Check rational a posteriori inequalities
         run: python3 -B posterior.py order10.json order10-r1_10.json
+      - name: Reconstruct and verify higher orders and larger discs
+        run: |
+          set -euo pipefail
+          for r in 1/25 1/10 1/8 3/20; do
+            python3 -B generate.py 20 --radius "$r" | head -c 5000
+          done
+          python3 -B posterior.py order20.json order20-r1_10.json order20-r1_8.json order20-r3_20.json
       - name: Check positive and invalid examples
         if: ${{ ! cancelled() }}
         run: python3 -B test_certificate.py
@@ -37,6 +44,7 @@ jobs:
           python3 -B verify_parameter.py
           python3 -B check_spin_a.py
           python3 -B check_spin_b.py
+          python3 -B check_space_kam.py
       - name: Save exact polynomials, residuals and bounds
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
