@@ -17,7 +17,7 @@ def extendSites41 (x : Pair25) (p : EffectiveSites41 x) : SiteAngles41 := by
 theorem extendSites41_occupied (x : Pair25) (p : EffectiveSites41 x) (k : OccupiedSites41 x) :
     extendSites41 x p k.1 = p k := by
   classical
-  simpa only [extendSites41, dif_pos k.2]
+  simp only [extendSites41, dif_pos k.2]
 
 theorem extendSites41_continuous (x : Pair25) : Continuous (extendSites41 x) := by
   classical

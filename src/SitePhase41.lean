@@ -80,8 +80,9 @@ theorem sitePhaseSpace41_orbit_continuous (x : Space25) :
     fun k q => ‖sitePhaseSpace41 q x k - sitePhaseSpace41 p x k‖ ^ (2 : ENNReal).toReal
   have hcoord (k : ℕ) : Continuous (fun q : SiteAngles41 => sitePhaseSpace41 q x k) := by
     simp only [sitePhaseSpace41_apply]
-    exact ((continuous_subtype_val : Continuous (fun z : Circle => (z : ℂ))).comp
-      (continuous_apply k)).mul continuous_const
+    have hc : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtype_val
+    have he : Continuous (fun q : SiteAngles41 => q k) := continuous_apply k
+    exact (hc.comp he).mul (continuous_const (y := x k))
   have hg (k : ℕ) : Continuous (g k) :=
     ((hcoord k).sub continuous_const).norm.rpow_const (fun _ => Or.inr hp.le)
   have hb := (lp.memℓp ((2 : ℝ) • x)).summable hp

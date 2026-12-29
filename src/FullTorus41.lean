@@ -123,7 +123,8 @@ theorem fullTorusEmbed41_eq_iff (hh : 0 < h) (m : ℝ) (x : Pair25)
         p.1.2 j * p.2 k = q.1.2 j * q.2 k := by
   constructor
   · intro he
-    have ha : p.1.1 = q.1.1 := congrArg Prod.fst he
+    have ha := congrArg Prod.fst he
+    change p.1.1 = q.1.1 at ha
     have hb : c.torus41 m p.1.1 (hadPhase41 (sitePhasePair41 p.2 x) p.1.2) =
         c.torus41 m q.1.1 (hadPhase41 (sitePhasePair41 q.2 x) q.1.2) :=
       congrArg Prod.snd he

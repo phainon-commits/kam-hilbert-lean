@@ -43,7 +43,7 @@ theorem log_one_add_sqrt {x : ℝ} (hx : 0 ≤ x) : Real.log (1+x) ≤ 2 * Real.
   calc
     _ ≤ Real.log ((1+Real.sqrt x)^2) :=
       Real.log_le_log hpos (by nlinarith only [hs, Real.sq_sqrt hx])
-    _ = 2 * Real.log (1+Real.sqrt x) := by simpa using Real.log_pow (1+Real.sqrt x) 2
+    _ = 2 * Real.log (1+Real.sqrt x) := by simp only [Real.log_pow, Nat.cast_ofNat]
     _ ≤ _ := by linarith only [Real.log_le_sub_one_of_pos hpos']
 
 private theorem log_one_add_sq_sqrt {x : ℝ} (hx : 0 ≤ x) :
@@ -51,7 +51,7 @@ private theorem log_one_add_sq_sqrt {x : ℝ} (hx : 0 ≤ x) :
   have hpos : 0 < 1+x^2 := by positivity
   calc
     _ ≤ Real.log ((1+x)^2) := Real.log_le_log hpos (by nlinarith only [hx])
-    _ = 2 * Real.log (1+x) := by simpa using Real.log_pow (1+x) 2
+    _ = 2 * Real.log (1+x) := by simp only [Real.log_pow, Nat.cast_ofNat]
     _ ≤ _ := by linarith only [log_one_add_sqrt hx]
 
 private theorem mode_sqrt_le (j : ℕ) (a : ℤ) :

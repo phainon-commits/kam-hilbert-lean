@@ -16,7 +16,6 @@ theorem angle_parameter_bound {γ c d w : ℝ} (hγ : 0 < γ) (hc : c < 1)
   have hc' : 0 < 1-c := sub_pos.mpr hc
   have he : (c/(γ*(1-c))) * d = (c*d/γ)/(1-c) := by
     field_simp [hγ.ne',hc'.ne']
-    all_goals ring
   rw [he]
   apply (le_div_iff₀ hc').2
   linarith only [hw]
@@ -32,7 +31,6 @@ theorem physical_displacement_bound {γ c v : ℝ} (hγ : 0 ≤ γ) (j : ℕ)
     _ = _ := by
       unfold displacementEnvelope
       field_simp [hj.ne']
-      all_goals ring
 
 theorem physical_parameter_bound {γ c d w v v' : ℝ} (hγ : 0 < γ) (hc₀ : 0 ≤ c) (hc : c < 1)
     (j : ℕ) (hw : w ≤ c*w+c*d/γ) (hv : |v-v'| ≤ (c/(index j)^10)*(d/γ+w)) :
@@ -54,12 +52,16 @@ theorem physical_parameter_bound {γ c d w v v' : ℝ} (hγ : 0 < γ) (hc₀ : 0
       all_goals ring
 
 theorem displacement_envelope_summable (γ c : ℝ) : Summable (displacementEnvelope γ c) := by
-  have h := (index_power_sum 1 (by decide)).1.mul_left (γ*c)
-  simpa only [displacementEnvelope,mul_one_div] using h
+  change Summable (fun j => γ*c/(index j)^2)
+  refine ((index_power_sum 1 (by decide)).1.mul_left (γ*c)).congr ?_
+  intro j
+  exact mul_one_div _ _
 
 theorem parameter_envelope_summable (c : ℝ) : Summable (parameterEnvelope c) := by
-  have h := (index_power_sum 1 (by decide)).1.mul_left (c/(1-c))
-  simpa only [parameterEnvelope,mul_one_div] using h
+  change Summable (fun j => (c/(1-c))/(index j)^2)
+  refine ((index_power_sum 1 (by decide)).1.mul_left (c/(1-c))).congr ?_
+  intro j
+  exact mul_one_div _ _
 
 theorem weighted_parameter_envelope_summable (c : ℝ) :
     Summable (fun j => (1/(index j)^2) * parameterEnvelope c j) := by
@@ -67,6 +69,5 @@ theorem weighted_parameter_envelope_summable (c : ℝ) :
   intro j
   unfold parameterEnvelope
   field_simp [(index_pos j).ne']
-  all_goals ring
 
 end KAMModeSums

@@ -24,14 +24,12 @@ theorem inverse_difference {γ D u v M d : ℝ} (hγ : 0 < γ) (hD : 0 < D)
     exact mul_le_mul hu hv hδ.le (abs_nonneg _)
   have he : u⁻¹-v⁻¹ = (v-u)/(u*v) := by
     field_simp [hu₀,hv₀]
-    all_goals ring
   rw [he,abs_div,abs_mul,abs_sub_comm v u]
   calc
     _ ≤ M*d/(|u| * |v|) := div_le_div_of_nonneg_right h (mul_nonneg (abs_nonneg _) (abs_nonneg _))
     _ ≤ M*d/(γ/D)^2 := div_le_div_of_nonneg_left hpos (pow_pos hδ _) hden
     _ = _ := by
       field_simp [hγ.ne',hD.ne']
-      all_goals ring
 
 theorem inverse_weighted_endpoint {γ D u v M d : ℝ} (hγ : 0 < γ) (hD : 0 < D) (hd : 0 < d)
     (hu : γ/D ≤ |u|) (hv : γ/D ≤ |v|) (h : |u-v| ≤ M*d) :
@@ -42,7 +40,6 @@ theorem inverse_weighted_endpoint {γ D u v M d : ℝ} (hγ : 0 < γ) (hD : 0 < 
         (mul_le_mul_of_nonneg_left (inverse_difference hγ hD hu hv h) hγ.le) hd.le
       _ = _ := by
         field_simp [hγ.ne',hd.ne']
-        all_goals ring
   exact (add_le_add (inverse_amplitude hγ hD hu) hs).trans_eq (by ring)
 
 /-- Complete the square against the exponential Fourier weight. -/

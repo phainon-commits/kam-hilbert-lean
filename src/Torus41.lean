@@ -104,7 +104,8 @@ theorem torusEmbed41_continuous (hh : 0 < h) (m : ℝ) (x : Pair25) :
 theorem torusEmbed41_injective (hh : 0 < h) (hm : 0 < m) {b : Frequency d} {x : Pair25}
     (hz : Shell40 m (b,x)) : Function.Injective (c.torusEmbed41 m x) := by
   intro p q hpq
-  have ha : p.1 = q.1 := congrArg Prod.fst hpq
+  have ha := congrArg Prod.fst hpq
+  change p.1 = q.1 at ha
   have hs : c.torus41 m p.1 (hadPhase41 x p.2) = c.torus41 m q.1 (hadPhase41 x q.2) :=
     congrArg Prod.snd hpq
   rw [← ha] at hs

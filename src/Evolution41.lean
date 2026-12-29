@@ -230,7 +230,7 @@ theorem CoordinateSolution41.decodeTrain {x : ℝ → Point40 d}
   intro t j k
   have hr := H.spatial_reverse41 w z.1 hf (continuous_snd.comp hx.continuous) hsite t j k
   have hpoint (s : ℝ) : angle41 Ω z.1 s = (x s).1 := (congrFun hangle s).symm
-  simpa only [hpoint, Train26.decodeSpatial41] using hr
+  simpa only [Function.comp_def,hpoint, Train26.decodeSpatial41] using! hr
 
 theorem ReducedFlow41.trainEvolution41_unique {hh : 0 < h}
     (r : ReducedFlow41 c hh m ε f) (H : Control28 T a Ω) (w : ℝ)
@@ -243,7 +243,7 @@ theorem ReducedFlow41.trainEvolution41_unique {hh : 0 < h}
     (congrArg T.decodeSpatial41 hx₀) (CoordinateSolution41.decodeTrain H w hf hx hx₀)
   funext t
   have h := congrArg T.encodeSpatial41 (congrFun he t)
-  simpa only [T.encodeSpatial41_decodeSpatial41] using h
+  simpa only [T.encodeSpatial41_decodeSpatial41] using! h
 
 /-- The full evolution in train coordinates, starting at any specified point
 of the selected shell in those coordinates. -/
