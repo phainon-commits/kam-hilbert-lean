@@ -14,9 +14,13 @@ theorem normalFlow41_continuous (Ω : Frequency d) (m δ : ℝ) :
     Continuous (fun p : ℝ × Point40 d => normalFlow41 Ω m δ p.1 p.2) := by
   have ha : Continuous (fun p : ℝ × Point40 d => angle41 Ω p.2.1 p.1) :=
     (continuous_fst.comp continuous_snd).add (continuous_fst.smul continuous_const)
-  have hb : Continuous (fun p : ℝ × Point40 d => free41 m δ p.2.2 p.1) :=
-    axisFlow40_smooth.continuous.comp
-      ((continuous_const.mul continuous_fst).prodMk (continuous_snd.comp continuous_snd))
+  have ht : Continuous (fun p : ℝ × Point40 d => -δ/(4*m)*p.1) :=
+    continuous_const.mul continuous_fst
+  have hx : Continuous (fun p : ℝ × Point40 d => p.2.2) :=
+    continuous_snd.comp continuous_snd
+  have hb : Continuous (fun p : ℝ × Point40 d => free41 m δ p.2.2 p.1) := by
+    have hcomp := axisFlow40_smooth.continuous.comp (ht.prodMk hx)
+    simpa only [Function.comp_def,free41] using! hcomp
   exact ha.prodMk hb
 
 namespace Chain40

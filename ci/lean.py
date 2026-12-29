@@ -95,7 +95,10 @@ def audit():
         'Wiener40.original_flow41','double40_original_flow41',
         'Original40.angular_deriv41','Original40.graph_equation41',
         'Original40.perturbed41_unique','Chain40.perturbed41_continuous',
-        'ReducedFlow41.spatialOrbit41_massPhase','ReducedFlow41.trainSpatialOrbit41_coord']]
+        'ReducedFlow41.spatialOrbit41_massPhase','ReducedFlow41.trainSpatialOrbit41_coord',
+        'Wiener40.fullSpatialFlows41','double40_fullSpatialFlows41',
+        'Chain40.torusEmbed41_closed','Chain40.torusEmbed41_invariant',
+        'Chain40.invariantTorus41_through','Original40.torus_orbit41']]
     targets+=['KAMSpin.'+name for name in [
         'reduced_rates','mean_normalComponent','automaticReduction_hamiltonian',
         'correction_residual','quadratic_bootstrap','resonance_no_crossing']]

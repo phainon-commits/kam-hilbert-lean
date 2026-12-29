@@ -91,13 +91,13 @@ theorem commonPair41_target (L : Space25 →ₗ[ℂ] Space25)
     commonPair41 L (target41 m ε f b x) = target41 m ε f b (commonPair41 L x) :=
   commonPair41_rowField L _ _ _ _ x
 
+set_option maxHeartbeats 2000000 in
 theorem target41_joint_continuous (m ε : ℝ) (hf : Continuous f) :
     Continuous (fun z : Point40 d => target41 m ε f z.1 z.2) := by
-  have hc : Continuous (fun z : Point40 d => (4*m*ε) * f z.1) :=
-    continuous_const.mul (hf.comp continuous_fst)
-  exact rowField41_continuous.comp
-    ((continuous_const.prodMk (continuous_const.prodMk (hc.prodMk continuous_const))).prodMk
-      continuous_snd)
+  have hd : Continuous (fun z : Point40 d => (speed39 m 0, (0 : ℝ), 4 * m * ε * f z.1, (0 : ℝ))) :=
+    continuous_const.prodMk (continuous_const.prodMk
+      ((continuous_const.mul (hf.comp continuous_fst)).prodMk continuous_const))
+  exact rowField41_continuous.comp (hd.prodMk continuous_snd)
 
 def rotateRIsometry41 (a : ℕ → ℝ) (t : ℝ) : Space25 →ₗᵢ[ℂ] Space25 where
   toLinearMap := {
@@ -107,7 +107,7 @@ def rotateRIsometry41 (a : ℕ → ℝ) (t : ℝ) : Space25 →ₗᵢ[ℂ] Space
       intro r x
       apply lp.ext
       funext k
-      simp only [rotateR_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+      simp only [RingHom.id_apply, rotateR_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
       ring }
   norm_map' := norm_rotateR a t
 
@@ -166,10 +166,11 @@ theorem Shell40.gram41 {b : Frequency d} {x : Pair25} (hx : Shell40 m (b,x))
     simpa only [beat38_real_torus, mass21] using hx.2.2.1
   have h0 : ‖x 0‖ ^ 2 = m/2 := by linarith only [hmass, hdiff]
   have h1 : ‖x 1‖ ^ 2 = m/2 := by linarith only [hmass, hdiff]
-  have hd0 : ⟪x 0, x 0⟫_ℂ = ((m/2 : ℝ) : ℂ) := by
-    rw [inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow, h0]
-  have hd1 : ⟪x 1, x 1⟫_ℂ = ((m/2 : ℝ) : ℂ) := by
-    rw [inner_self_eq_norm_sq_to_K, ← Complex.ofReal_pow, h1]
+  have diagonal (i : Fin 2) (hi : ‖x i‖ ^ 2 = m/2) :
+      ⟪x i, x i⟫_ℂ = ((m/2 : ℝ) : ℂ) := calc
+    _ = (Complex.ofReal ‖x i‖) ^ 2 := inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (x i)
+    _ = Complex.ofReal (‖x i‖ ^ 2) := (Complex.ofReal_pow ‖x i‖ 2).symm
+    _ = _ := congrArg Complex.ofReal hi
   have hc : ⟪x 0, x 1⟫_ℂ = 0 := by
     have hr : 2 * (⟪x 0, x 1⟫_ℂ).re = 0 := hx.2.1
     have hi : -2 * (⟪x 0, x 1⟫_ℂ).im = 0 := (beat39_im x).symm.trans hx.2.2.2
@@ -179,8 +180,12 @@ theorem Shell40.gram41 {b : Frequency d} {x : Pair25} (hx : Shell40 m (b,x))
     · rw [Complex.zero_im]
       linarith only [hi]
   have hc' : ⟪x 1, x 0⟫_ℂ = 0 := by
-    simpa only [hc, map_zero] using (inner_conj_symm (x 1) (x 0)).symm
-  fin_cases j <;> fin_cases l <;> simp [hd0, hd1, hc, hc']
+    rw [← inner_conj_symm (𝕜 := ℂ) (x 1) (x 0), hc, map_zero]
+  fin_cases j <;> fin_cases l
+  · exact diagonal 0 h0
+  · exact hc
+  · exact hc'
+  · exact diagonal 1 h1
 
 theorem spatialRotate41_target (a : ℕ → ℝ) (w t m ε : ℝ)
     (f : Frequency d → ℝ) (b : Frequency d) (x : Pair25) :
@@ -240,6 +245,7 @@ theorem restoreSpatial41_deriv (a : ℕ → ℝ) (w : ℝ) {y : ℝ → Point40 
   rw [spatialVelocity41_eq]
   exact unframe p (u := fun s => x s j) (v := fun s => r s j) hframe k
 
+set_option maxHeartbeats 2000000 in
 /-- Removing the diagonal phase recovers a strong Hilbert derivative from only
 coordinatewise derivatives of a continuous spatial orbit. -/
 theorem spatialToReduced41_deriv (a : ℕ → ℝ) (w : ℝ)
@@ -253,12 +259,15 @@ theorem spatialToReduced41_deriv (a : ℕ → ℝ) (w : ℝ)
   apply hasDerivAt_pi.mpr
   intro j
   let r : ℝ → Space25 := fun s => target41 m ε f (b s) (x s) j
-  have hr : Continuous r :=
-    (continuous_apply j).comp ((target41_joint_continuous m ε hf).comp (hb.prodMk hx))
+  have hpair : Continuous (fun s : ℝ => (b s,x s)) := hb.prodMk hx
+  have htarget : Continuous (fun s : ℝ => target41 m ε f (b s) (x s)) :=
+    (target41_joint_continuous (f := f) m ε hf).comp hpair
+  have heval : Continuous (fun y : Pair25 => y j) := continuous_apply j
+  have hr : Continuous r := heval.comp htarget
   have he (s : ℝ) (k : ℕ) : HasDerivAt (fun q => x q j k)
       (r s k - symbol (a k-w) * x s j k) s := by
     simpa only [spatialVelocity41_eq, r] using hsite s j k
-  exact movingFrame (fun k => a k-w) hr he t
+  exact movingFrame (fun k => a k-w) (u := fun s => x s j) (v := r) hr he t
 
 /-- Uniqueness in the class of continuous trajectories with site derivatives,
 on a fixed angular path. The reduced Lipschitz theorem supplies the uniqueness. -/
@@ -359,6 +368,7 @@ def trainSpatialVelocity41 (H : Control28 T a Ω) (w m ε : ℝ)
   spatialVelocity41 a w m ε f b x j k +
     T.top (base25 b) (H.total (base25 b) (T.bottom (base25 b) (x j))) k
 
+set_option maxHeartbeats 2000000 in
 theorem Control28.spatial_forward41 (H : Control28 T a Ω) (w : ℝ) (b : Frequency d)
     (hf : Continuous f) {x : ℝ → Pair25} (hx : Continuous x)
     (hsite : ∀ t j k, HasDerivAt (fun s => x s j k)
@@ -373,8 +383,13 @@ theorem Control28.spatial_forward41 (H : Control28 T a Ω) (w : ℝ) (b : Freque
   have hq : Continuous q :=
     continuous_iff_continuousAt.mpr fun s => (angle41_deriv Ω b s).continuousAt
   have hxj : Continuous (fun s => x s j) := (continuous_apply j).comp hx
-  have hv : Continuous v := (continuous_const.smul hxj).add
-    ((continuous_apply j).comp ((target41_joint_continuous m ε hf).comp (hq.prodMk hx)))
+  have hphase : Continuous (fun s : ℝ => symbol w • x s j) :=
+    (continuous_const (y := symbol w)).smul hxj
+  have hpair : Continuous (fun s : ℝ => (q s,x s)) := hq.prodMk hx
+  have htarget : Continuous (fun s : ℝ => target41 m ε f (q s) (x s)) :=
+    (target41_joint_continuous (f := f) m ε hf).comp hpair
+  have heval : Continuous (fun y : Pair25 => y j) := continuous_apply j
+  have hv : Continuous v := hphase.add (heval.comp htarget)
   have he (s : ℝ) (i : ℕ) : HasDerivAt (fun u => x u j i)
       (free27 a (x s j) i + v s i) s := by
     simpa only [v, q, spatialVelocity41, lp.coeFn_add, lp.coeFn_smul, Pi.add_apply,
@@ -417,15 +432,23 @@ theorem ReducedFlow41.trainSpatialOrbit41_gram {hh : 0 < h}
       ⟪z.2 j, z.2 l⟫_ℂ :=
   ((r.trainSpatialOrbit41_shell T a w hz t).gram41 j l).trans (hz.gram41 j l).symm
 
+set_option maxHeartbeats 2000000 in
 theorem ReducedFlow41.trainSpatialOrbit41_continuous {hh : 0 < h}
     (r : ReducedFlow41 c hh m ε f) (T : Train26 d) (a : ℕ → ℝ) (w : ℝ)
     {z : Point40 d} (hz : Shell40 m z) :
     Continuous (c.trainSpatialOrbit41 hh T a w m z) := by
   let x := c.spatialOrbit41 hh a w m z
   have hx : Continuous x := r.spatialOrbit41_continuous a w hz
-  have hp : Continuous (fun s => base25 (x s).1) := cont25_base Ω z.1
-  exact (continuous_fst.comp hx).prodMk
-    (T.act_cont.comp (hp.prodMk (continuous_snd.comp hx)))
+  have ha (s : ℝ) : (x s).1 = angle41 Ω z.1 s := c.spatialOrbit41_angle hh a w m z s
+  have hp : Continuous (fun s : ℝ => base25 (x s).1) := by
+    simp only [ha]
+    exact cont25_base Ω z.1
+  have hfst : Continuous (fun s : ℝ => (x s).1) := continuous_fst.comp hx
+  have hsnd : Continuous (fun s : ℝ => (x s).2) := continuous_snd.comp hx
+  have hpair : Continuous (fun s : ℝ => (base25 (x s).1,(x s).2)) := hp.prodMk hsnd
+  have hact : Continuous (fun s : ℝ => T.act (base25 (x s).1) (x s).2) :=
+    T.act_cont.comp hpair
+  exact hfst.prodMk hact
 
 theorem ReducedFlow41.trainSpatialOrbit41_coord {hh : 0 < h}
     (r : ReducedFlow41 c hh m ε f) (H : Control28 T a Ω) (w : ℝ) (hf : Continuous f)
