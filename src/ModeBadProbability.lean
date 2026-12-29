@@ -37,8 +37,15 @@ theorem measurable_resonanceEvent (γ : ℝ) (k : ℕ →₀ ℤ) :
   by_cases hk : k = 0
   · simp [resonanceEvent,hk]
   · have hconst : Measurable (fun _ : ℕ → ℝ => γ/modeDivisor k.support k) := measurable_const
-    simpa only [resonanceEvent,hk,true_and] using
-      measurableSet_lt (measurable_modeFrequency k.support k).abs hconst
+    have ha : Measurable (fun ξ => |modeFrequency k.support k ξ|) :=
+      (show Continuous (fun x : ℝ => |x|) from continuous_id.abs).measurable.comp
+        (measurable_modeFrequency k.support k)
+    have hs : resonanceEvent γ k =
+        {ξ | |modeFrequency k.support k ξ| < γ/modeDivisor k.support k} := by
+      ext ξ
+      exact and_iff_right hk
+    rw [hs]
+    exact measurableSet_lt ha hconst
 
 theorem measurable_badResonanceParameters (γ : ℝ) :
     MeasurableSet (badResonanceParameters γ) :=
