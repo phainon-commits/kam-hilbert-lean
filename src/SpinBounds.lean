@@ -99,7 +99,9 @@ theorem correction_prefix {W V K : ℝ} {e step : ℕ → ℝ}
         step i ≤ K*V^i*e i := hcorrection i
         _ ≤ K*V^i*(e 0/(2*W)^i) := mul_le_mul_of_nonneg_left
           (hdecay i hi) (mul_nonneg hK (pow_nonneg hV₀ i))
-        _ = _ := by simp only [div_pow,div_eq_mul_inv]; ring
+        _ = _ := by
+          rw [div_pow, ← mul_div_assoc, ← mul_div_assoc]
+          ring
     _ = (K*e 0)*(∑ i ∈ Finset.range n, (V/(2*W))^i) := by rw [Finset.mul_sum]
     _ ≤ (K*e 0)*2 := mul_le_mul_of_nonneg_left (geometric_prefix hq₀ hq₁ n) hKi
     _ = _ := by ring
@@ -145,7 +147,9 @@ theorem correction_budget_lt {L a W e₀ : ℝ} (hL : 1 ≤ L) (ha : 0 < a)
   have hfac : 1 ≤ L^2*W := by
     simpa only [one_mul] using mul_le_mul hL₂ hW (by norm_num : (0:ℝ) ≤ 1) (sq_nonneg L)
   have hscaled : 131072*(L^2*W)*X ≤ 1 := by
-    convert hinit using 1 <;> dsimp only [X] <;> ring
+    convert hinit using 1
+    dsimp only [X]
+    ring
   have hle : 131072*X ≤ 131072*(L^2*W)*X := by
     calc
       _ = (131072*X)*1 := by ring

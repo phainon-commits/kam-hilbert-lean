@@ -59,7 +59,8 @@ theorem mean_normalComponent {A : Type*} [CommRing A] {mean : A →+ ℝ}
     mean (normalComponent (D.d u) (D.d v) (L.d u) (L.d v) ν Hφ Hy) = 0 := by
   rw [normalComponent_expand hchain]
   simp only [mul_add,map_add,map_sub,map_neg,D.mean_zero,L.mean_zero,
-    D.mean_const_times hν,L.cross D hcomm u v] <;> ring
+    D.mean_const_times hν,L.cross D hcomm u v]
+  ring
 
 /-- The explicit external-angle force has zero average on an exact invariant
 graph. Here `K` is the composite Hamiltonian and `Kθ` freezes the state. -/
@@ -71,13 +72,15 @@ theorem mean_actionForce {A : Type*} [CommRing A] {mean : A →+ ℝ}
     rw [hchain]
     ring
   rw [hf,add_mul,mul_comm (L.d v) (D.d u),mul_comm ν (D.d v),mul_comm (L.d u) (D.d v)]
-  simp only [map_add,map_sub,D.mean_zero,D.mean_const_times hν,L.cross D hcomm u v] <;> ring
+  simp only [map_add,map_sub,D.mean_zero,D.mean_const_times hν,L.cross D hcomm u v]
+  ring
 
 def zeroMeanShift (source coefficient : ℝ) : ℝ := -source / coefficient
 
 theorem zeroMeanShift_spec (source coefficient : ℝ) (h : coefficient ≠ 0) :
     source + coefficient*zeroMeanShift source coefficient = 0 := by
   unfold zeroMeanShift
-  field_simp [h] <;> ring
+  field_simp [h]
+  ring
 
 end KAMSpin

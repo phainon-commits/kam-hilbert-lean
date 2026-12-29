@@ -28,7 +28,8 @@ theorem resonanceCenter_eq (m : ℝ) : resonanceCenter m = (Real.sqrt 2-1)*m := 
 theorem resonance_square (m ε D R : ℝ) :
     resonanceEnergy m ε D R = resonancePeak m - beta/2*(D-resonanceCenter m)^2 - 4*m*ε*R := by
   unfold resonanceEnergy resonancePeak resonanceCenter
-  field_simp [ne_of_gt beta_pos] <;> ring
+  field_simp [ne_of_gt beta_pos]
+  ring
 
 theorem resonance_section_le {m ε D R : ℝ} (hm : 0 ≤ m) (he : 0 ≤ ε) (hR : 0 ≤ R) :
     resonanceEnergy m ε D R ≤ resonancePeak m := by

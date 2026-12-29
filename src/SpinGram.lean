@@ -37,7 +37,9 @@ theorem gram_angleRate (g s : Spin) (hρ : 0 < transverseSq s) :
     angleRate s (gramRate g s) = -4*g.D + 4*s.D*(g.R*s.R + g.I*s.I) / transverseSq s := by
   have h := ne_of_gt hρ
   unfold angleRate gramRate
-  field_simp [h] <;> unfold transverseSq <;> ring
+  field_simp [h]
+  unfold transverseSq
+  ring
 
 /-- The two derivatives of the perturbation after taking the polar slice
 and multiplying the reduced Hamiltonian by `-4`. -/
@@ -59,7 +61,9 @@ theorem reduced_rates (η β ε : ℝ) (P s : Spin) (hρ : 0 < transverseSq s) :
     ring
   · rw [gram_angleRate _ _ hρ]
     unfold energyGradient perturbAction
-    field_simp [ne_of_gt hρ] <;> unfold transverseSq <;> ring
+    field_simp [ne_of_gt hρ]
+    unfold transverseSq
+    ring
 
 /-- The original v40 perturbation has derivative `m*f` in the `R` channel. -/
 theorem original_actionRate (η β ε m f : ℝ) (s : Spin) :
@@ -70,20 +74,17 @@ theorem original_actionRate (η β ε m f : ℝ) (s : Spin) :
 def beta : ℝ := 2 + Real.sqrt 2
 
 theorem beta_bounds : (3:ℝ) < beta ∧ beta < 4 := by
-  have hs : (Real.sqrt 2)^2 = (2:ℝ) := Real.sq_sqrt (by norm_num)
   have hn := Real.sqrt_nonneg (2:ℝ)
   have h₁ : (1:ℝ) < Real.sqrt 2 := by
     by_contra hh
     have h := le_of_not_gt hh
     have hsq := pow_le_pow_left₀ hn h 2
     norm_num at hsq
-    linarith only [hs,hsq]
   have h₂ : Real.sqrt 2 < (2:ℝ) := by
     by_contra hh
     have h := le_of_not_gt hh
     have hsq := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) h 2
     norm_num at hsq
-    linarith only [hs,hsq]
   unfold beta
   constructor <;> linarith only [h₁,h₂]
 
@@ -102,7 +103,8 @@ theorem twist_strong (η : ℝ) {D₁ D₂ : ℝ} (h : D₁ < D₂) :
 theorem twist_solve (η ν : ℝ) : unperturbedFrequency η ((η-ν)/beta) = ν := by
   have hb : beta ≠ 0 := ne_of_gt ((by norm_num : (0:ℝ) < 3).trans beta_bounds.1)
   unfold unperturbedFrequency
-  field_simp [hb] <;> ring
+  field_simp [hb]
+  ring
 
 /-- Determinant of `(m 1 + D S₁ + R S₂ + I S₃)/2` in the signed Gram coordinates. -/
 def gramDet (m : ℝ) (s : Spin) : ℝ :=

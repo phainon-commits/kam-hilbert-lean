@@ -92,10 +92,20 @@ def audit():
     targets=['KAMDrift.MatrixNF.'+name for name in [
         'Wiener40.original','Original40.velocity41','Original40.finite_follow41',
         'Original40.orbit41','Original40.perturbed41_deriv','ReducedFlow41',
-        'Wiener40.original_flow41','double40_original_flow41']]
+        'Wiener40.original_flow41','double40_original_flow41',
+        'Original40.angular_deriv41','Original40.graph_equation41',
+        'Original40.perturbed41_unique','Chain40.perturbed41_continuous',
+        'ReducedFlow41.spatialOrbit41_massPhase','ReducedFlow41.trainSpatialOrbit41_coord']]
     targets+=['KAMSpin.'+name for name in [
         'reduced_rates','mean_normalComponent','automaticReduction_hamiltonian',
         'correction_residual','quadratic_bootstrap','resonance_no_crossing']]
+    targets+=['KAMPosterior.'+name for name in [
+        'Budget.certify_table','Steps.simultaneous','Steps.correction_tail_identity',
+        'Steps.correction_le','Steps.generator_total_le','silver_inverse_bound',
+        'silver_shifted_inverse_bound']]
+    targets+=['KAMRigidity.'+name for name in [
+        'equal_parameters_of_tracking','reference_mass_observation_bound',
+        'selected_mass_pos_and_below_reference','reference_mass_cannot_track']]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))

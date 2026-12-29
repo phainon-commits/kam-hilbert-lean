@@ -36,7 +36,7 @@ theorem real41_diff (x : Pair25) :
   simp only [beat38_real_torus,mass21]
   convert! (projection41 x 0).norm_sq.sub (projection41 x 1).norm_sq using 1
   ext v
-  simp only [smul_apply,smul_eq_mul,add_apply,pairing21_apply,Fin.sum_univ_two,diag41_eval,
+  simp only [add_apply,pairing21_apply,Fin.sum_univ_two,diag41_eval,
     Matrix.cons_val_zero,Matrix.cons_val_one,ContinuousLinearMap.comp_apply,
     sub_apply,ContinuousLinearMap.proj_apply,innerSL_apply_apply,inner_neg_left,two_smul]
   ring
