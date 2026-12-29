@@ -59,7 +59,7 @@ private theorem unitParameterLaw_resonanceEvent_eq (γ : ℝ) (k : ℕ →₀ �
   have he : cylinder k.support (extendSupport k.support ⁻¹' resonanceEvent γ k) =
       resonanceEvent γ k := by
     ext ξ
-    simp only [cylinder,Set.mem_preimage,resonanceEvent,Set.mem_setOf_eq,
+    simp only [cylinder,Set.mem_preimage,resonanceEvent,Set.mem_ofPred_eq,
       modeFrequency_restrict_extend]
   calc
     _ = unitParameterLaw (cylinder k.support (extendSupport k.support ⁻¹' resonanceEvent γ k)) :=
@@ -81,9 +81,9 @@ private theorem insertSupport_measurePreserving {n : ℕ} {s : Finset ℕ}
 
 private theorem insertSupport_apply {n : ℕ} {s : Finset ℕ}
     (e : Fin (n+1) ≃ s) (p : Fin (n+1)) (u : ℝ) (r : Fin n → ℝ) (j : s) :
-    insertSupport e p (u,r) j = p.insertNth u r (e.symm j) := by
+    insertSupport e p (u,r) j = Fin.insertNth (α := fun _ : Fin (n+1) => ℝ) p u r (e.symm j) := by
   have h := MeasurableEquiv.piCongrLeft_apply_apply e (β := fun _ : s => ℝ)
-    (p.insertNth u r) (e.symm j)
+    (Fin.insertNth (α := fun _ : Fin (n+1) => ℝ) p u r) (e.symm j)
   rw [e.apply_symm_apply] at h
   exact h
 
@@ -130,7 +130,9 @@ theorem unitParameterLaw_resonance_coordinate (γ : ℝ) (k : ℕ →₀ ℤ)
       (fun u => Function.update (extendSupport k.support (insertSupport e p (0,r))) i u) ⁻¹'
         resonanceEvent γ k := by
     ext u
-    simp only [Set.mem_preimage,insertSupport_update,hp]
+    change extendSupport k.support (insertSupport e p (u,r)) ∈ resonanceEvent γ k ↔
+      Function.update (extendSupport k.support (insertSupport e p (0,r))) i u ∈ resonanceEvent γ k
+    rw [insertSupport_update e p u r,hp]
   rw [hset]
   exact resonance_section_measure γ k _ hi
 
