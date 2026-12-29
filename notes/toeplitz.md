@@ -103,7 +103,15 @@ $$
 
 
 具体地，固定 $q=2\tau+1$、$W=2^{q+2}$，按有界迭代取损失 $\sigma_n=2^{-n}\min(1,h/2)/8$。新的同调估计具有形式 $x_n\le M W^n p_n/\gamma$，这里 $M$ 为与 $\varepsilon,\gamma$ 无关的常数。余项式未变，故 $p_{n+1}\le16 x_n p_n$ 当 $x_n\le1/2$。取 $K$ 足够大使 $p_0/\gamma\le\min(1/16,1/(32MW))$，则
-$p_n\le p_0(2W)^{-n}$、$x_n\le M(p_0/\gamma)2^{-n}$。因此累计有界修正的上确界与 Lipschitz 半范数各至多为 $1/8$，上述归纳闭合。新对角与 $1+J^2$ 的图范数一致等价，且参数差商从 $H^2$ 到 $\mathfrak h$ 有界。逐步对易恒等式和图域极限仍可逐项使用。设得到的有界扰动换元为 $U_\infty$，则 $U_b=e^X U_\infty$。合并两次预处理即得 (3)。
+$p_n\le p_0(2W)^{-n}$、$x_n\le M(p_0/\gamma)2^{-n}$。因此累计有界修正的上确界与 Lipschitz 半范数各至多为 $1/8$，上述归纳闭合。新对角与 $1+J^2$ 的图范数一致等价，且参数差商从 $H^2$ 到 $\mathfrak h$ 有界。图域差商还需考察移动主谱。写 $\Lambda_{\rm st}(\alpha)=\alpha J^2+\varepsilon b_0(\alpha)J$ 和 $C_n(\alpha)=[\Lambda_{\rm st}(\alpha),X_n(\alpha)]$。同调方程给出 $C_n=-R_n-i\partial_\Omega X_n-[\operatorname{diag}\mu_n,X_n]$，其中 $R_n$ 是该步去掉平均对角的余项。在固定的更窄带上，这三项在算子 Wiener 参数范数中皆可求和。取 $Z=X_n(\alpha)-X_n(\alpha')$，则
+$$
+ [\Lambda_{\rm st}(\alpha),Z]=C_n(\alpha)-C_n(\alpha')
+       -[\Lambda_{\rm st}(\alpha)-\Lambda_{\rm st}(\alpha'),X_n(\alpha')] .
+$$
+先由共同域的闭性与一致等价的图范数得
+$\|X_n\|_{H^2\to H^2}\le C(\|X_n\|+\|C_n\|)$。上式末项作为 $H^2\to\mathfrak h$ 算子至多为 $C|\alpha-\alpha'|(\|X_n(\alpha')\|_{H^2\to H^2}+\|X_n(\alpha')\|)$。对 $Z$ 再用图范数等价，便得可和的图域参数差商。这些估计可以逐 Fourier 模求和。因此无穷乘积及逆在同一图域算子代数收敛。
+
+设得到的有界扰动换元为 $U_\infty$，则 $U_b=e^X U_\infty$。合并两次预处理即得 (3)。
 
 ## 5　相空间和原双通道模型
 
@@ -128,4 +136,6 @@ $$
  V^{\rm old}_{j+1,j}=(j+1/2)\cos\theta_1 .
 $$
 这里 $V^{\rm old}$ 是原来的反对易项去掉 $\varepsilon$ 后的算子。一般角上，它和 $(1+J)^{-1/2}$ 的乘积仍无界。式 (5) 利用的是空间结构。若丢掉结构，半阶的估计不能直接推广到这里。另一方面，$g$ 非常数时，$G$ 的算子范数近恒等估计确实会失败。对任意趋于零的非零相移 $\Delta g$，取最接近 $\pi/|\Delta g|$ 的整数 $j$，则 $|e^{ij\Delta g}-1|\to2$。这和每个给定向量的强连续性相容。
+
+形式域也有可见的边界。在 $\partial_\ell g(\theta_*)\ne0$ 处取 $u_j=(1+j)^{-5/4}$。则 $u\in H^{1/2}\setminus H^1$，但 $G(\theta)u$ 不能有 Hilbert 值的角导数，因为坐标导数的模为 $|\partial_\ell g|j|u_j|$，并不平方可和。改取 $u_j=(1+j)^{-3}$，则 $u\in H^2\setminus H^3$，第三阶角导数已因最高阶项 $j^3u_j$ 不可和而失败。因此 (7) 的连续延拓本身不提供整个物理嵌入的实解析性。[有理数校核脚本](../certificates/check_toeplitz.py) 核对边界符号、(4) 以及 (6) 的八阶展开。
 

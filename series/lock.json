@@ -1,0 +1,43 @@
+{
+  "48": {
+    "source": "849085ddb8204c525b2febd3af3544378e3382cdde2a43054785fb01beb8e3dc",
+    "residual": "e61bec24cc6bda5addf960177cad0b59f860cb0400dd6c6b6dd182e5528d4229",
+    "counts": [
+      69487,
+      244716,
+      70860
+    ],
+    "radius": "6/25"
+  },
+  "80": {
+    "source": "9f5f7ec2662e3e854560edca513d0b522eaaa7f0419e0aa4856df7c7f4c425a6",
+    "residual": "85e5fcce17165696dd899ff4842c0ee81e7735ba7caf78451ff8fc23f58f9742",
+    "counts": [
+      220261,
+      727600,
+      226692
+    ],
+    "radius": "53/200"
+  },
+  "128": {
+    "source": "739ed6b2e4f81834196d9d571f9b63623b19f545a1554bf61bfc469e5f229664",
+    "residual": "b662cc9e1bd6488648a06dfa0efa1ce61f1becb95f731bf50616260f2b8b11b4",
+    "counts": [
+      595437,
+      1903686,
+      615520
+    ],
+    "radius": "11/40"
+  },
+  "160": {
+    "source": "658cd1de399b002f528ebaab9cbe5b692a79b87ece073d313af2b2f999496d1c",
+    "residual": "adbca15de28407fc955fcc5df9f966ba23883e5764c9666509856ce47e4a4707",
+    "counts": [
+      944211,
+      3003796,
+      976350
+    ],
+    "radius": "141/500"
+  }
+}
+

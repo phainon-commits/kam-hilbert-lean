@@ -64,6 +64,7 @@ jobs:
           python3 -B check_product_estimates.py
           python3 -B check_half_order.py
           python3 -B check_toeplitz.py
+          python3 -B check_autonomous.py
       - name: Save bounds, coefficient digests and the compact reference polynomials
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

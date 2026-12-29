@@ -161,14 +161,17 @@ def collect(K,U):
     assert not any(totals[l][0] for l in range(4,8))
     polynomials=[(row,(S if j<4 else 8*S*S)*WIDTH.denominator**M)
                  for j,row in enumerate(totals)]
-    return dict(n=N,unit=S,width=str(WIDTH),kappa=K,
+    numerator=[0]*(N+1)
+    for j in range(1,N,2):
+        numerator[j+1]=sum(U[3][j].get(k,0) for k in FACES)
+    return dict(n=N,unit=S,width=str(WIDTH),kappa=K,numerator=numerator,
                 counts=[count,entries,low],source=source,residual=residue.hexdigest(),
                 data=polynomials,means=signed_means(U))
 
 
 def recips(P,stop):
     """An approximate inverse. Its full convolution defect is checked separately."""
-    assert P[0]==(S*S,0)
+    assert tuple(P[0])==(S*S,0)
     v=[S]
     root=isqrt(2*S**4)
     for n in range(1,stop+1):
@@ -266,10 +269,13 @@ def explore(n):
     print("Predictor",n,"ready",flush=True)
     report=collect(K,U)
     verify_matrix(K,U,report,residuals)
+    lock=json.loads(Path(__file__).with_name("lock.json").read_text())[str(n)]
+    for field in ("source","residual","counts"):
+        assert report[field]==lock[field],field
     inv=inverse_data(report)
     print("Digest",report["source"],report["residual"],report["counts"],flush=True)
     passes={}
-    for a in (200,220,240,250,260,265,270,275,280,282,284,285,286,288,290,292,295,300,305,310,320,330):
+    for a in (40,100,125,150,180,200,220,240,250,260,265,270,275,278,280,281,282,283,284,285,286,288,290,292,295,300,305,310,320,330):
         x=F(a,1000)
         try:
             data=test(report,inv,x)
@@ -281,7 +287,9 @@ def explore(n):
                   *(f"{k}={float(data[k]):.6g}" for k in ('p','J0','g0','B0','H','T','k')),flush=True)
     report['accepted']=passes
     Path(f'wide-{n}.json').write_text(json.dumps(report,separators=(',',':'))+'\n')
-    assert "1/5" in passes
+    assert "1/5" in passes and lock['radius'] in passes
+    from ranges import certify
+    certify(report)
 
 
 if __name__=='__main__':

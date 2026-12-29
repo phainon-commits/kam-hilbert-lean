@@ -102,7 +102,15 @@ def verify(K,channels,info,residue):
     U=matrices(channels)
     count=check_residuals(K,U,residue(K,channels))
     check_means(U,info["means"])
-    print("Independent integer checks:",count,"matrix entries and both full mean polynomials")
+    # Half the trace of (S_D + q S_R) U S_D is w + q (b-c)/2.
+    for j in range(1,len(U),2):
+        s=0
+        for p in ((1,1),(1,-1),(-1,1),(-1,-1)):
+            a,b,c,d=U[j].get(p,ZERO)
+            s+=c-b
+        assert s==2*info["numerator"][j+1],(j,"tracking mean")
+    assert not any(info["numerator"][1::2]) and info["numerator"][0]==0
+    print("Independent integer checks:",count,"matrix entries and three full mean polynomials")
     if len(K)<100:
         def fake():
             for n,j,r,s in residue(K,channels):
