@@ -1,0 +1,432 @@
+{
+  "archive_v37_sources": 734,
+  "archive_v37_aggregate_hashes": {
+    "Base32.lean": "0af2f447dea9953c335230c1c3cca691317b5aaf23cee0b18b4c978fe0262bfa",
+    "Wave32.lean": "05458143fa2ceccbdb2aba39fe106652e2aa6a4f5fad9c48eca4b0187e174f77",
+    "Fourier32.lean": "b078a04d63a347d5072fa3a6549f469198bf41d1905181da7e5323e894df097f",
+    "Series32.lean": "33100f25437b502c990a1c0c72d670290fcf155e4668cf6e1c7497df1f55d8f3",
+    "Energy33.lean": "e8c26404ac4ff00588514fb4988852ada108ae8bf2f6060bda3d9a11c19d02f6",
+    "Shared34.lean": "9bc724f26f7e644a4ef38a52da125c0a2c29f3b78ea6536e02f54a65c2cbff26",
+    "Cancel35.lean": "c945493cc175954973e8dfa8dc50fed8ddc4b12aed3bbeca969c524ba15c4b27",
+    "Reverse36.lean": "37ceb3ac07818411ff76b9fba851b31de70549a26813d62268aa86cfb811dc2d",
+    "Gauge37.lean": "95896e53a241862c799b2bff2b10b58d5ab6de5162869b3db0d23b7277ca1fc5",
+    "Audit.lean": "7e9403fc6061d23c3e93fbff086d08aa17b9718c075d22ac096ec267aeb9575b",
+    "Replay.lean": "d6c7917ed3c984d4abcd91eb7c673edafe5a33c297a18a3b6316d3b6a0b55205",
+    "Statements.lean": "9f7f529d64f8617bc4b9e9c13c7b78dd79080703e1f726b8c803d1ad678c92fd"
+  },
+  "archive_v38_v40_modules": {
+    "38": 26,
+    "39": 34,
+    "40": 58
+  },
+  "v37_partitions": {
+    "Base32": [
+      {
+        "module": "Base32.Part01",
+        "body_lines": 1790,
+        "first_file": "KAMGeneral.Divisor",
+        "last_file": "KAMGeneral.Shift",
+        "files": 19
+      },
+      {
+        "module": "Base32.Part02",
+        "body_lines": 1742,
+        "first_file": "KAMGeneral.SeriesPeriodic",
+        "last_file": "KAMDrift.RealFamily",
+        "files": 17
+      },
+      {
+        "module": "Base32.Part03",
+        "body_lines": 1714,
+        "first_file": "KAMDrift.Drift",
+        "last_file": "KAMDrift.SlabLocal",
+        "files": 16
+      },
+      {
+        "module": "Base32.Part04",
+        "body_lines": 1742,
+        "first_file": "KAMDrift.Measure",
+        "last_file": "KAMUnit.Gauge",
+        "files": 16
+      },
+      {
+        "module": "Base32.Part05",
+        "body_lines": 1741,
+        "first_file": "KAMBridge.Record",
+        "last_file": "KAMDrift.Dynamics",
+        "files": 16
+      },
+      {
+        "module": "Base32.Part06",
+        "body_lines": 1763,
+        "first_file": "KAMDrift.ConeSupport",
+        "last_file": "KAMGeneral.AngularSource",
+        "files": 19
+      },
+      {
+        "module": "Base32.Part07",
+        "body_lines": 1741,
+        "first_file": "KAMGeneral.TwistBound",
+        "last_file": "KAMBlocks.Stability",
+        "files": 18
+      },
+      {
+        "module": "Base32.Part08",
+        "body_lines": 1752,
+        "first_file": "KAMBlocks.Existence",
+        "last_file": "KAMBlocks.Parameters",
+        "files": 18
+      },
+      {
+        "module": "Base32.Part09",
+        "body_lines": 1747,
+        "first_file": "KAMBlocks.TailLip",
+        "last_file": "KAMIter.Limit",
+        "files": 14
+      },
+      {
+        "module": "Base32.Part10",
+        "body_lines": 1756,
+        "first_file": "KAMIter.Round",
+        "last_file": "KAMIter.SplitLoss",
+        "files": 14
+      },
+      {
+        "module": "Base32.Part11",
+        "body_lines": 1734,
+        "first_file": "KAMIter.Branches",
+        "last_file": "KAMIter.PatternInv",
+        "files": 15
+      },
+      {
+        "module": "Base32.Part12",
+        "body_lines": 1695,
+        "first_file": "KAMIter.PatternFixed",
+        "last_file": "KAMAuto.EdgeList",
+        "files": 12
+      },
+      {
+        "module": "Base32.Part13",
+        "body_lines": 1701,
+        "first_file": "KAMAuto.Edge",
+        "last_file": "KAMAuto.Lift",
+        "files": 19
+      },
+      {
+        "module": "Base32.Part14",
+        "body_lines": 1748,
+        "first_file": "KAMAuto.Step",
+        "last_file": "KAMLip.Budget",
+        "files": 19
+      },
+      {
+        "module": "Base32.Part15",
+        "body_lines": 1759,
+        "first_file": "KAMLip.Growth",
+        "last_file": "KAMLip.Action",
+        "files": 15
+      },
+      {
+        "module": "Base32.Part16",
+        "body_lines": 1693,
+        "first_file": "KAMLip.Section",
+        "last_file": "KAMTwist.Joint",
+        "files": 17
+      },
+      {
+        "module": "Base32.Part17",
+        "body_lines": 1739,
+        "first_file": "KAMTwist.Quotient",
+        "last_file": "KAMFixed.Root",
+        "files": 17
+      },
+      {
+        "module": "Base32.Part18",
+        "body_lines": 1744,
+        "first_file": "KAMFixed.Hamilton",
+        "last_file": "KAMDetune.Motion",
+        "files": 18
+      },
+      {
+        "module": "Base32.Part19",
+        "body_lines": 1678,
+        "first_file": "KAMDetune.Uniqueness",
+        "last_file": "KAMDetune.Conserve",
+        "files": 20
+      },
+      {
+        "module": "Base32.Part20",
+        "body_lines": 1768,
+        "first_file": "KAMDetune.Barrier",
+        "last_file": "KAMModal.EnergyDrift",
+        "files": 22
+      },
+      {
+        "module": "Base32.Part21",
+        "body_lines": 1751,
+        "first_file": "KAMModal.Balance",
+        "last_file": "KAMModal.Tori",
+        "files": 19
+      },
+      {
+        "module": "Base32.Part22",
+        "body_lines": 1695,
+        "first_file": "KAMModal.Continue",
+        "last_file": "KAMCross.Global",
+        "files": 22
+      },
+      {
+        "module": "Base32.Part23",
+        "body_lines": 1671,
+        "first_file": "KAMCross.Commutator",
+        "last_file": "KAMCross.Edge",
+        "files": 18
+      }
+    ],
+    "Wave32": [
+      {
+        "module": "Wave32.Part01",
+        "body_lines": 1724,
+        "first_file": "KAMWave.Core",
+        "last_file": "KAMWave.Entry",
+        "files": 19
+      },
+      {
+        "module": "Wave32.Part02",
+        "body_lines": 1700,
+        "first_file": "KAMWave.Matching",
+        "last_file": "KAMLimit.Hol",
+        "files": 21
+      },
+      {
+        "module": "Wave32.Part03",
+        "body_lines": 1733,
+        "first_file": "KAMLimit.Graphs",
+        "last_file": "KAMLimit.HolScale",
+        "files": 19
+      },
+      {
+        "module": "Wave32.Part04",
+        "body_lines": 1762,
+        "first_file": "KAMLimit.Stability",
+        "last_file": "KAMLive.Bundle",
+        "files": 20
+      },
+      {
+        "module": "Wave32.Part05",
+        "body_lines": 1723,
+        "first_file": "KAMLive.Example",
+        "last_file": "KAMLive.VariationSeed",
+        "files": 20
+      }
+    ],
+    "Fourier32": [
+      {
+        "module": "Fourier32.Part01",
+        "body_lines": 1884,
+        "first_file": "KAMSquare.Basic",
+        "last_file": "KAMSquare.Example",
+        "files": 11
+      },
+      {
+        "module": "Fourier32.Part02",
+        "body_lines": 1872,
+        "first_file": "KAMSquare.Main",
+        "last_file": "KAMMesh.Reverse",
+        "files": 16
+      },
+      {
+        "module": "Fourier32.Part03",
+        "body_lines": 1816,
+        "first_file": "KAMMesh.Ordered",
+        "last_file": "KAMMesh.ExamplesMore",
+        "files": 14
+      },
+      {
+        "module": "Fourier32.Part04",
+        "body_lines": 1910,
+        "first_file": "KAMMesh.Excursion",
+        "last_file": "KAMMulti.DiagonalDomain",
+        "files": 18
+      },
+      {
+        "module": "Fourier32.Part05",
+        "body_lines": 1841,
+        "first_file": "KAMMulti.DiagonalTime",
+        "last_file": "KAMFourier.Bundle",
+        "files": 20
+      },
+      {
+        "module": "Fourier32.Part06",
+        "body_lines": 1908,
+        "first_file": "KAMFourier.Example",
+        "last_file": "KAMFourier.Cancel",
+        "files": 18
+      }
+    ]
+  },
+  "input_archive_sha256": "0a90290c51c4b9cee883a234560da6ffc68ad03dade0cfe4afac702d7b0b1899",
+  "base_sha256": {
+    "base/Action40.lean": "0354ca672e97614e8616812d1443da990eece2927d94ae5a00304c4fbba5578d",
+    "base/Augment38.lean": "c436620839cfbddef5f64280134252894f745a1d7f67de0c884563dc225faf8d",
+    "base/AxialJet40.lean": "074afe182f8ef0895d790feeff5685a31dcf6ba42e2923cded18b1ce1d2b247a",
+    "base/Axis40.lean": "2643e2999fee6d6078db2604d1c7e24c01e51ad1ce75209f0a56274b527e14d3",
+    "base/AxisAtom40.lean": "ad455ace799399dcaa579a4123ea8bcfc8ff6046c376be37e320a37ae7a5e7b4",
+    "base/AxisBound40.lean": "fbc0aef5766521a4529337dc75bcb04da98167ba1f0e49b2fdb19465432c5f70",
+    "base/AxisChain40.lean": "f01d662ea02a7b24548afd110bfd615c8df02e99970b26480c9134f65aea1cda",
+    "base/AxisDiffeo40.lean": "2f10ddd5d3b89c132f913304f6b26c137313236c53bd1ece9655b2e8f4392078",
+    "base/AxisDomain40.lean": "c3c9da9493274de0c3604018d880ab523d59f20e35abd232b724dca2387e7052",
+    "base/AxisForm40.lean": "39052465435b3ed9396b7da0c443d659bf514e87f13d5d344704b9a47163ef70",
+    "base/AxisJet40.lean": "112b461f285619adb0d66ddeefc06a74413b9bbcc6f9f2e6fe5b968dc4cd97fe",
+    "base/AxisLift40.lean": "7eef6fc5f7b3357ba5ae840c8b46be7fc3759b0edd3661d872b1f06d0a7264a4",
+    "base/AxisLimit40.lean": "9bfdc2983e27c3bf2fc911554bc826f8901335a343c799e0fb120601b72eda06",
+    "base/AxisLiouville40.lean": "c3d408c415be8ec8d61b339ff2da1c13bda5703bc2782265372ab56a9465ee1a",
+    "base/AxisLip40.lean": "536aef5738a18ce696a51c7b8d0cefea62d3f17e5101c96e9738782b5b41fa1f",
+    "base/AxisProduct40.lean": "c1dedac13c6a38934eef751d6166def7a2d784b1d31aabd701a7135f347daa8a",
+    "base/AxisProgress40.lean": "b783e69c71ef653852854e4a2d589879284913dfc415178b4abf9e952fc9a0ce",
+    "base/AxisReverse40.lean": "acac3def270d1b7f08c64f48a907820eaa549104b1d245a33eca2ff120eefff0",
+    "base/AxisShell40.lean": "9f1d4cb1df09a0770aee6d889587e92223769e51c9aa9fdf1442faa1f208408e",
+    "base/AxisTriple40.lean": "2375d0d51b4ba10fee98267bed9c4fed9bd9f811be84327d93182419430f1ee6",
+    "base/AxisUniform40.lean": "0fdc188716b862a6edce6ce0f0474d71ba4ef822f1f57fe2f1f7bf5873d391f2",
+    "base/Back39.lean": "9b301eadcdbf2b7cbd589e5ef7e60fdf790d2521571be63dd089ac607a0488ae",
+    "base/Bare40.lean": "4b8c493dbc4a6d24af64e8ffa47fdf111ddfe50ede57ef1e4671fcd8f19a6998",
+    "base/Base32/Part01.lean": "8e5ca18b16ed157c0dc0b4a32a81f9ac70fb37348860e1881176f8c5d6db7b6b",
+    "base/Base32/Part02.lean": "80278e4081c74b8dc54b0ca3d05873823c927ae144a85bf4461eff4eb1de8b2c",
+    "base/Base32/Part03.lean": "4393938da089f76e39fdfc05adb545a6ea6cf36dc17b4bd39707bd973631debf",
+    "base/Base32/Part04.lean": "a15e4665fb0330fce60695fc1ec406d83a76bc5096df54d4ca9a31e0805087a1",
+    "base/Base32/Part05.lean": "cb3f201e9d34df172a992f8476afe06c7281298ac21cdc116c26b930944cdf4f",
+    "base/Base32/Part06.lean": "08968a397590e2acf43d242b4ab59843e65317c762abba5621b62eb0d571e58a",
+    "base/Base32/Part07.lean": "b9160fd708cc2a75579fed1650e8aa89816d84959dec8db989692f9920526775",
+    "base/Base32/Part08.lean": "d906768ae08203c2fc718e99ce68d52708959dcce4c606686a6ba0929ef0c10f",
+    "base/Base32/Part09.lean": "c290e5774fccc1f8cb9b9c25d158d496728d79cbe3b1d1823a6567e20e2718ea",
+    "base/Base32/Part10.lean": "6c1e99cbb72574f38d4d3970f893c5c3b6e838fbea53dc37700e88f4774935ab",
+    "base/Base32/Part11.lean": "7031f41c22de813d194a6501f22dfe4b9b4ca76da315dc7e7cf491ca5787b0a8",
+    "base/Base32/Part12.lean": "87552aa88ab16546492321a9f3682d8bc2ba565d4e7419dbeb19f28f23af983f",
+    "base/Base32/Part13.lean": "606e60791eea535ca564b2a713cb045d75a44ae463cc52716f94f8fb63e0bc5b",
+    "base/Base32/Part14.lean": "e9a3a2ddfefeb73c9d2968a615fda24e830fdcd0ab90346ae35f385d7b2a86f1",
+    "base/Base32/Part15.lean": "9553938b634f3588286decec8ee5b54500b53cdc430e6eea27e33843d39d3e3f",
+    "base/Base32/Part16.lean": "40676e6c7527108dbce1ad063d148bdb7147927892b6625a79e785a086abd55f",
+    "base/Base32/Part17.lean": "5147d32ff1fd568fd5d1830128b669b1ec22cc4e1b1d5ee5f26db88b0c7710d3",
+    "base/Base32/Part18.lean": "213eb2e9616f3533d3b6506f6d3d6e4f21883ea121ca7a3bbb57875b7073a139",
+    "base/Base32/Part19.lean": "b42f5ea69df8b9127ced19e246ec2568d46ebd936c0726ad116fa67bb0458245",
+    "base/Base32/Part20.lean": "a43adbc68c42469e8e74664263c3833d58aa53a524e5b48ead1cdd98c99b9993",
+    "base/Base32/Part21.lean": "dae082413e219be33bf44e2032075e2b72c9cd9c8b04129bdddb026f9205a88c",
+    "base/Base32/Part22.lean": "521bff2b54e57f21978fdb6f905d06f9d8e89a2e1868c962a7c505920e18da5d",
+    "base/Base32/Part23.lean": "59cb3fe66744a8ee9aa0d2d4828efa80c78a1faad5ead90427f116f6b217c432",
+    "base/Base32.lean": "2e34cba2b9a8b010fb48b26b9fcf2be69f863e121943c283622b0f83413ec9bf",
+    "base/Basis39.lean": "32e5974e47624f2852d640e1c505e6654b975736292d24a51f8d78c29326aefa",
+    "base/Bound39.lean": "593a64fdbb7440ac1d0d45f3a75486f477df606bf5f82dd3bf09310b85c10a61",
+    "base/Bridge38.lean": "28a14bd7fa8c1d247e2c4aa3ab08566dbff5238d5b91b917a29815c54aacbc41",
+    "base/Budget39.lean": "37a378fb6a6d8d7993067c71ee7fd54e2134c322536c3ad6382b327c0839d210",
+    "base/Budget40.lean": "b5435d709d46291457bd073ae722363df944349987b5185adaa5c9b73e28da61",
+    "base/Cancel35.lean": "c945493cc175954973e8dfa8dc50fed8ddc4b12aed3bbeca969c524ba15c4b27",
+    "base/Cancel39.lean": "c0621d63e3738cfc63493bcc5674faad118fa37676b5fda260fd6d437a1353f6",
+    "base/Canonical39.lean": "1a47a8bb1056ebecaed785a710a301eab30610ba648e37a04859e14d4bb7500b",
+    "base/Chain40.lean": "0d6a091bcfe2e74c5399aa97cc9c93bf9cd7bf71db0991ebc2a248be2639bb85",
+    "base/ChainDefs40.lean": "1d9f7e88d3927c9cc923469a0384decdeeefcfa54578968ee2a5f72a62010502",
+    "base/Closed38.lean": "6352328b98f11570e898911502571b7c4e3383f6ba54181892078a3761b3970f",
+    "base/Coeff39.lean": "9833d49ef76e7293ea1ebc7c9a6e6df3a23d0811447a9ca2020c54b2aad5a83b",
+    "base/Common38.lean": "2af721974ded0d82137990b8978652916e7fff7098d4dfc430d894aa05d1147c",
+    "base/Composition39.lean": "9e095072809cf044de9124b4e1fd094b55b113edd94d3ae82ffdacb70b3390b8",
+    "base/Control40.lean": "ef8c1b62f0babe178581095e224c6d95db0f59a7993cbca63396067f9e0cbecb",
+    "base/Cost38.lean": "5cf99a96543ee4019155cb3cccef0861fe4f48ecb8560c2ea38feaf7368d3483",
+    "base/Cost39.lean": "90996d9cb0bedfc0758854fc7992e322a41e7f07afcb1152043a9fb7f114d406",
+    "base/CounterDefs40.lean": "98687d165dda0fcfe83ec23c725bf683fb586f323f0c10b971b6fdfa66d2eef1",
+    "base/CounterSolve40.lean": "b86a70d08728e3376ef189c6b4f53641f0da62e87d4994a509a327569b35a78e",
+    "base/Coupled40.lean": "84ab8f0f4e68cfdc5df441706090f0762197c18e7761cf76ce1b972ed3667297",
+    "base/Dense40.lean": "0b9c6faf3cac875d6ac5d2a0571df8787d5e056b12551167378d1657051d316e",
+    "base/Derivative39.lean": "135f8757acfcce3987371eb4f9cfe2ddbec3188a3b224c1c11fd346d8734003c",
+    "base/Diffeo39.lean": "253211634cec252b3ad993d0ef21059e970f862ba04bab2591b63620de0a60a8",
+    "base/Differential40.lean": "0748c279e72a1d802f50287a1e77f0966132b85b5294ee2d76417c483bf8e5e2",
+    "base/Domain39.lean": "0bf408d03c53f4b293bfb782f77f019e7edea9b23985b27cc956748dbab82737",
+    "base/Double40.lean": "8f1c4517aa8797c753a286677b38b57a9899b8241d86a349878e667b422eb811",
+    "base/Drift40.lean": "044a1c4ee597d03b5cd57a872d489a898d4adb7c890d7e5305424cb20971524c",
+    "base/Drive38.lean": "5c8d2074d9665c1a1972fd94d1581a9b2fd21f753c103a335d1626a4cfb0b344",
+    "base/Effect39.lean": "7551c8dc3e1b6f5fa16671f539b763cfbe3b982dbea42a55b22e9ba352c01fa7",
+    "base/Energy33.lean": "e8c26404ac4ff00588514fb4988852ada108ae8bf2f6060bda3d9a11c19d02f6",
+    "base/Energy40.lean": "4159ffbfa4407f8f87e5731fe30aeaf8fd705e07a114fa44263ce20edd6c08b6",
+    "base/Equation38.lean": "de18c40132f3748b67f3cbe3949e55fc98c528a9547dfb339c8bc82644f7af52",
+    "base/Equivalence39.lean": "db038ce8705756139cf126e82213a4cd8dc7e66e3fba1bf1da28c9288c5c8432",
+    "base/Flat38.lean": "d9cecf88bc4ac82d99d92882fb567dfa265320791a63f8139fe53130a82e6b00",
+    "base/Flat40.lean": "2f1c5400717d4e9d87fdd655604e57558532cc685322666bd6293e56bedff5a9",
+    "base/Forced38.lean": "6b79c9aee19f5fa56ea8f663cf2a36ad3750f0369551ea035de233b564ba015b",
+    "base/Fourier32/Part01.lean": "020d257378bc83cdde73f8c535b46400ae4c5f0cd6d24d5831e7d46cfd00fa09",
+    "base/Fourier32/Part02.lean": "da2e599c35efe60fd28eb92be90883f8cb85979e289eecb6b0e6817e4e01b1c2",
+    "base/Fourier32/Part03.lean": "fe47a1c273f5065ec961d52984e4979e63f77989774717939dd123f5b9e553ce",
+    "base/Fourier32/Part04.lean": "193b0f49c4e0fca94157a67461d8b2ad3706327e418a0401fb9df32aba30fa8e",
+    "base/Fourier32/Part05.lean": "29f47e35082dbfa381d2baa6456e19f4da1f0a8aad013a629715ca53d5c6bbbc",
+    "base/Fourier32/Part06.lean": "1efd0c817457607d4a7319ca5dcbcf25bff8372545519cb2a4fc211fde01472b",
+    "base/Fourier32.lean": "97fd7964f5938da3bb8a203f131c74c0b230a3173c8fc97224a6db33d3b549be",
+    "base/Gauge37.lean": "95896e53a241862c799b2bff2b10b58d5ab6de5162869b3db0d23b7277ca1fc5",
+    "base/Gram38.lean": "6c7b7a45cdf778fbb944a3947d0ea9b87995dc38bf488a549c43b1efa75d340b",
+    "base/GramJet39.lean": "4fb620dcf869999392aebd2822c924d561fff6bde2ae85b20f79d922a6fcb852",
+    "base/Infinity39.lean": "87168d121b45e9c1a1be4f09a30115f293483b59c948b5b4afe7dc1727f95b74",
+    "base/Initial40.lean": "a536e0cbd12dcf0d58f436934b661616820dee48abbb240804cef06f0fd33adf",
+    "base/InverseJet39.lean": "2cb793b72575ee41ed6ac3f3ce54f86e2343b7439aa31e4bdc8507eb94079097",
+    "base/Isotropic39.lean": "46151bb4ed70c073b60d77e6091da32a812825747d37e36060d640c421fd4eb7",
+    "base/Iterate40.lean": "116d44d0cd687bd54a1b29c290045f93c01ece3e6970dabb4dcc1ee5d2dbb10a",
+    "base/Jet38.lean": "d972e17321996e8e46e7c1768ee0954ab1fc94c4e75f5e063bc62583f5d53ed7",
+    "base/KAMGauge.lean": "ef357df5f575784375dfebffb559fc5146474ab1d4fbfce9ee67f7390f72615d",
+    "base/KAMGram.lean": "774459090c9c6067e24eae26d774d3677211490919054b1b9c5c8a80bc339601",
+    "base/KAMReturn.lean": "a93be24d1bf493191b575056580dccafbbffc5be1bd08a3501f0feebf7e5ec4c",
+    "base/KAMSplit.lean": "99fc7e575bcf51052c400ba72015e87b52189e0312eccc946fe1f6d5d7b6b8b5",
+    "base/Leak38.lean": "224ea6a07df3f2340382e2fc2267a073f672f18130b2ac115c2d87cf088abc34",
+    "base/Lift39.lean": "91d34025cb4dc472231187e98c6eacdad084664b322e9165b570665124f08ed6",
+    "base/LiftSmooth39.lean": "f3a7172ceea9aa185e9eeafaee19ea56261e7335309f191c001b822ed6f21d6e",
+    "base/Limit39.lean": "8d020b3a1291884ee42230bb0875659028bad7937593a945c3faceb1354ffe39",
+    "base/Mass40.lean": "90ce7c89beab17133556b1877939b3214b0dc3bcb5f8b525cce4ca6b3cfd361f",
+    "base/MassChain40.lean": "9f967ca4ba73bea6b2f458f7dfe48bb169ed045a4c17e58be28bd260c3e6c7e2",
+    "base/Matrix38.lean": "0a91c2cded8ce675b5f094c46fbc0840c17207a28e1e5451d7d5d23ee77e9e9c",
+    "base/Obstruction38.lean": "f355299117b4d473e51325368a8b34dcdb6c0a837a93be98a9ea4bd33c9a93eb",
+    "base/Optimal38.lean": "7ed02e8502fba2f248cc069ca5dc40359971e66b37db2b3951e4ba6ee7883b8b",
+    "base/Optimize38.lean": "6be9c7e636dc7851e9ebfb54291d7bf3810a6b63beb4d2d966daed63cfa0495b",
+    "base/Orbit39.lean": "862a6a329e9796fc2604b674f765a673a2dfb6881b028f731dee2e9407a33e2a",
+    "base/Orbit40.lean": "0b0a4adc74a0684f82ef346ce0a85b4a9e2df08c1e4279c2aef485a7d8bd984f",
+    "base/Original40.lean": "fdaaaf6c8720ff9c6055e7ba098c9a43b6ea2b040e4a9234f25ab53bf49e932c",
+    "base/Products39.lean": "5cf085483e2356a297b0cc7d2e78679f4091d9581506028f2810711502447855",
+    "base/Pull40.lean": "3a8e30b55cdb3cec248837127d45bbf6567f678b4890d9f06f577a1460fbe911",
+    "base/Quadratic40.lean": "7266f5ea8a30e77f7f1559bf7b92dc938aacce969702266c31a7fda6035c5b6e",
+    "base/QuadraticTail40.lean": "6f3fec89058ab94b12cbf1ffc17d85cd45f8634c4bf6b8df1d1a9b03f0421ec1",
+    "base/Read38.lean": "35fc51e4814d2c5332db3fe04a9c1ca8a678dff3ceb2ee93f14100345bbf5fb8",
+    "base/Relative.lean": "8c2784409ce124fbeae0ce241825c4018a59d4006a14aa40362cb93f1b9f9cdd",
+    "base/Result38.lean": "fe7563de453697e2cb98e73c8fb952f427e05fe50e9895140fb2700330e4f04b",
+    "base/Result39.lean": "1223c15c95ecb275d15ff39293190649bfb42d3b3b5283dbc5a9a08a6fa45b22",
+    "base/Return40.lean": "4d5a39300e7fdf6d44de3c88fa90e2682e42cf68d0e3242453ab74cf74f5baa2",
+    "base/Reverse36.lean": "37ceb3ac07818411ff76b9fba851b31de70549a26813d62268aa86cfb811dc2d",
+    "base/Rotate40.lean": "8d432a3f6c2ae4b976288a63ea018dcb94fbd0dbac212765f8106afe7cb4be90",
+    "base/Row40.lean": "719598ceefe668c1e592b8dd95a6d4e8314b2f68574f4af20f2b0f5ed2f1f8f6",
+    "base/Scalar40.lean": "74f9a66a354c50946cc4d2e452329b004595e1bbedf495b923fd6a330b251bdd",
+    "base/Schedule40.lean": "45d0596666acbfdb3a37ede3560ad39046ca0c4f45e6880aebaf4e8a103d53ad",
+    "base/Seed39.lean": "433cecbc8021f64bc2727a454a3b9114d9819097d97ead58b850e2a4ea0da1e6",
+    "base/Seed40.lean": "01a3125b5378a4807eb40f67e8a35dae27aade7a415240315b6a3743538be3fd",
+    "base/Select38.lean": "0504080f2e558c55f376c5a79844dc46a5ced1231db9adf33a70f51511a7771a",
+    "base/Series32.lean": "33100f25437b502c990a1c0c72d670290fcf155e4668cf6e1c7497df1f55d8f3",
+    "base/Shared34.lean": "9bc724f26f7e644a4ef38a52da125c0a2c29f3b78ea6536e02f54a65c2cbff26",
+    "base/Shell40.lean": "e356353158b7c0588c05322a7c29bce8409b41409b3cd15b403545beac72326c",
+    "base/Shift38.lean": "92992575df47e16c42c8035750815a00fdc4602a249b65cf5acd975bc7a6cb29",
+    "base/Side38.lean": "491f3bde54aba5bac8421f1f866492407cc3fec820366b80c435652f9ee585c5",
+    "base/SilverChain40.lean": "fd68774c174d51d8ddd76db7ef677e4b84757b80d4eeb5766ad222d0ca49c126",
+    "base/Stable40.lean": "5fafbd0eb3201a979ee77fbe564293bf4a6ac84ee197882e7826879338ccdab0",
+    "base/State39.lean": "f7bd2ccc79610453931c413761bd3c0e3584b0ecd1886ee7e7d7bac9a5f97b48",
+    "base/Tail40.lean": "709899d7d82d2d2b4dac81df792a5465a9a4d7bf8ba537822084a62307516966",
+    "base/Thick39.lean": "62c9f41268a9af9e5d75e9b43ae633666ab694d85d57665fddbc7dc868204e6c",
+    "base/Torus38.lean": "e41b83896df0bf44ddbf994269aa1595158bb0869a67a57f06563454fc627f6f",
+    "base/Transport39.lean": "db42276183be25699cc73d5aeec6bdd4f409055bda7039b045cf820914d1858b",
+    "base/Trig40.lean": "e5e90e9557106b40e96ccb1a4ab61d13d4b2e39cb6849d52d157b501d437727b",
+    "base/Tube39.lean": "402e545ae1893247ac7769aad9aa50b10cb4bfb07fcf2f6296c219de7f9857dc",
+    "base/Twist39.lean": "3e968ffc832d20acb5a6be30892f66326cdfd2b52cdc59290e9da43ac9d72a1f",
+    "base/TwistForm39.lean": "eeb5d81689eab4299e0b3f20db48e76a6897e1188e3e3688eefdb8fb1847225d",
+    "base/Uniform39.lean": "01fed3552afb0abd9cf2f8226c7bcf23beaed8bd7f76fa47336cfedf17a94479",
+    "base/UniformJet39.lean": "bec05cf10a306d5b7f419bb6bfd81b285f6e6017a51a298c3e90d90db144d43b",
+    "base/Unique38.lean": "e5699a4e4e5b38fe95aedb19f39c398fd32ab3b7c077296902c16dc193aba917",
+    "base/Wave32/Part01.lean": "755e3cdf04576aad315c1fc3e3fcb8805d401565344f8157caf0a74260908655",
+    "base/Wave32/Part02.lean": "da9af2d717181534ab6d3a1a09eae59f6b94600e1101a0b8905f2ae3532200f0",
+    "base/Wave32/Part03.lean": "3582bd06ac6bd1be9dc5f97cd92b82883df3c91e49ce0b575040e3440fbb7917",
+    "base/Wave32/Part04.lean": "e830ce8eb61853999812ab308516525400e207d503eef4f2d3b48ff3cc763df2",
+    "base/Wave32/Part05.lean": "5aa8ca7efc00d6ee9fffaba01396f448165e5a32448c9eb820f79e36e5419dc5",
+    "base/Wave32.lean": "774b95d5a47e52a44c2608da42ad26f3d920f99f9c287fe5144b0f2d2491bc76",
+    "base/Wiener40.lean": "f8df44b187166164f1e09ed4cecbff5c59123ace4ccc7c3b028f92f3c5ac15e9",
+    "base/WienerBasic40.lean": "b2e200c07202e2a6c6e2da3bc68ddc98e5e78dfadc9bab6e8a1411d0c6dcb997",
+    "base/WienerSum40.lean": "6c97d1534ff98200d7921c45b4f0da0b8f41fed7b4c6fb7fa67ed7288f6191b8"
+  }
+}

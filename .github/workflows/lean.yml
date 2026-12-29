@@ -1,0 +1,79 @@
+name: Lean proofs
+on:
+  push:
+    paths: ['base/**', 'src/**', 'ci/**', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'origin.json', '.github/workflows/lean.yml']
+  workflow_dispatch:
+    inputs:
+      cold:
+        description: Ignore the project baseline cache
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  proofs:
+    name: Kernel check, axiom audit and replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: '2'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check source closure
+        run: |
+          set -euo pipefail
+          python3 ci/lean.py deps > modules.txt
+          cat modules.txt
+      - name: Set up pinned Lean
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+      - name: Load pinned Mathlib dependencies
+        run: |
+          set -euo pipefail
+          lean --version | tee evidence/toolchain.txt
+          read -ra modules < modules.txt
+          lake exe cache get "${modules[@]}"
+          git diff --exit-code -- lakefile.toml lake-manifest.json lean-toolchain
+          git -C .lake/packages/mathlib rev-parse HEAD | tee evidence/mathlib.txt
+          grep -qx 0df444a360eaa60ab8c11dca51a86af692955474 evidence/mathlib.txt
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ ! inputs.cold }}
+        id: baseline
+        with:
+          path: .build/base
+          key: v40-base-linux-01-${{ hashFiles('lean-toolchain','lakefile.toml','lake-manifest.json','origin.json','base/**/*.lean') }}
+      - name: Compile or recheck pinned upstream objects
+        run: |
+          ulimit -s 262144
+          lake env python3 ci/lean.py base
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ ! inputs.cold && steps.baseline.outputs.cache-hit != 'true' }}
+        with:
+          path: .build/base
+          key: ${{ steps.baseline.outputs.cache-primary-key }}
+      - name: Compile new modules without project extension cache
+        run: |
+          ulimit -s 262144
+          lake env python3 ci/lean.py src
+      - name: Check all project axioms and replay in a fresh baseline
+        run: |
+          ulimit -s 262144
+          lake env python3 ci/lean.py audit
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 14
+

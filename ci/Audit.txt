@@ -1,0 +1,30 @@
+import KAMReturn
+import Lean
+
+open Lean
+
+/- Audit every declaration by defining module, including private helpers.
+The header includes every imported project module, even an empty root. -/
+run_cmd do
+  let env ← getEnv
+  let allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
+  let mut count := 0
+  let mut mods := 0
+  let mut seen : NameSet := {}
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    unless mod ∈ [__MODULES__] do continue
+    mods := mods + 1
+    let mut localCount := 0
+    for name in data.constNames do
+      let axs ← collectAxioms name
+      for ax in axs do
+        unless allowed.contains ax do
+          throwError "rejected {name} in {mod}, depends on {ax}"
+        seen := seen.insert ax
+      localCount := localCount + 1
+    count := count + localCount
+    IO.println s!"AUDIT {mod} {localCount}"
+  unless count > 0 do throwError "empty declaration audit"
+  IO.println s!"TOTAL {mods} modules, {count} declarations including auxiliaries"
+  IO.println s!"AXIOMS {seen.toList}"
+

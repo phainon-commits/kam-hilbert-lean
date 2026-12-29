@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Deterministic Lean CI. Only read the sources under base/ and src/."""
+from pathlib import Path
+import hashlib, json, os, re, subprocess, sys, time
+sys.stdout.reconfigure(line_buffering=True)
+D=Path(__file__).resolve().parents[1]
+os.chdir(D)
+work=D/'.build'
+ev=D/'evidence'
+ev.mkdir(exist_ok=True)
+sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+files={}
+deps={}
+groups={}
+external=set()
+for g in ('base','src'):
+    for f in sorted(Path(g).rglob('*.lean')):
+        mod='.'.join(f.relative_to(g).with_suffix('').parts)
+        assert mod not in files and re.fullmatch(r'[A-Za-z0-9_.]+',mod)
+        text=f.read_text(encoding='utf8')
+        assert not re.search(r'\b(sorry|admit|axiom|sorryAx|unsafe|native_decide|run_cmd|implemented_by|extern|initialize|partial_fixpoint)\b|#eval',text), f
+        files[mod]=f
+        groups[mod]=g
+        deps[mod]=set(re.findall(r'^import[ \t]+(\S+)',text,re.M))
+        external.update(k for k in deps[mod] if k.startswith('Mathlib.'))
+base_hashes={f.as_posix():sha(f) for m,f in files.items() if groups[m]=='base'}
+assert base_hashes==json.loads(Path('origin.json').read_text())['base_sha256']
+order=[]
+active=set()
+def visit(m):
+    assert m not in active, m
+    if m in order: return
+    active.add(m)
+    for k in sorted(deps[m]-external): visit(k)
+    active.remove(m)
+    order.append(m)
+visit('KAMReturn')
+assert set(order)=={m for m in files if groups[m]=='base'}
+visit('KAMFlow')
+assert set(order)==set(files),set(files)-set(order)
+if sys.argv[1]=='deps':
+    print(' '.join(sorted(external)))
+    sys.exit(0)
+os.environ['LEAN_PATH']=os.pathsep.join([str(work/'src'),str(work/'base'),os.environ.get('LEAN_PATH','')])
+lean=['lean','-j2','-s262144','-DwarningAsError=true']
+def run(cmd,log):
+    print('>>',*map(str,cmd),flush=True)
+    with log.open('w',encoding='utf8') as out:
+        p=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf8')
+        for line in p.stdout:
+            out.write(line)
+            print(line,end='')
+        if p.wait():raise SystemExit(p.returncode)
+def obj(m):
+    return work/groups[m]/(m.replace('.','/')+'.olean')
+def object_map(g):
+    return {m:sha(obj(m)) for m in order if groups[m]==g}
+def build(g):
+    dest=work/g
+    dest.mkdir(exist_ok=True,parents=True)
+    manifest=dest/'objects.json'
+    if g=='base' and manifest.exists():
+        record=json.loads(manifest.read_text())
+        assert record['objects']==object_map(g) and record['sources']==base_hashes
+        print('REUSED under source hash',len(record['objects']),'base modules')
+    else:
+        failed,blocked=set(),set()
+        for m in order:
+            if groups[m]!=g: continue
+            if deps[m] & (failed|blocked):
+                blocked.add(m)
+                print('BLOCKED',m)
+                continue
+            target=obj(m)
+            target.parent.mkdir(exist_ok=True,parents=True)
+            try:
+                run(lean+['-R',g,'-o',target,files[m]],ev/(m+'.log'))
+            except SystemExit:
+                failed.add(m)
+                print('FAILED',m)
+                continue
+            assert target.stat().st_size>0
+            print('BUILT',m)
+        if failed or blocked:
+            sys.exit('failed: '+str(sorted(failed))+'; blocked: '+str(sorted(blocked)))
+        record={'sources':{f.as_posix():sha(f) for m,f in files.items() if groups[m]==g},'objects':object_map(g)}
+        manifest.write_text(json.dumps(record,indent=2))
+    (ev/(g+'-objects.json')).write_bytes(manifest.read_bytes())
+    print('COMPLETE',g,len(record['objects']))
+
+def audit():
+    targets=['KAMDrift.MatrixNF.'+name for name in [
+        'Wiener40.original','Original40.velocity41','Original40.finite_follow41',
+        'Original40.orbit41','Original40.perturbed41_deriv','ReducedFlow41',
+        'Wiener40.original_flow41','double40_original_flow41']]
+    targets+=['KAMSpin.'+name for name in [
+        'reduced_rates','mean_normalComponent','automaticReduction_hamiltonian',
+        'correction_residual','quadratic_bootstrap','resonance_no_crossing']]
+    tables=[]
+    for job in ('Audit','Replay'):
+        script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))
+        path=work/(job+'.lean')
+        log=ev/(job+'.log')
+        if job=='Audit':
+            script=script.replace('import KAMReturn','import KAMFlow')
+            script+='\n#print KAMDrift.MatrixNF.ReducedFlow41\n'
+            for t in targets: script+='#check '+t+'\n#print axioms '+t+'\n'
+            flags=[path]
+        else:
+            flags=['--run',path,'KAMFlow']
+        path.write_text(script)
+        run(lean+flags,log)
+        label='AUDIT' if job=='Audit' else 'MODULE'
+        result=log.read_text()
+        table={m:int(k) for m,k in re.findall('^'+label+r' (\S+) (\d+)$',result,re.M)}
+        assert set(table)==set(order), (set(table)^set(order))
+        assert 'sorryAx' not in result
+        tables.append(table)
+        if job=='Audit':
+            assert 'AXIOMS ' in result
+            for name in targets:
+                assert name in result
+        else:
+            match=re.findall(r'REPLAYED (\d+) distinct, (\d+) repeats, (\d+) compiler implementations',result)
+            assert len(match)==1
+            distinct,repeats,special=map(int,match[0])
+            assert distinct>0 and distinct+repeats+special==sum(table.values())
+    assert tables[0]==tables[1]
+    summary=dict(commit=os.getenv('GITHUB_SHA'),baseline=len(base_hashes),extension=len(order)-len(base_hashes),
+                 audit=sum(table.values()),replay=distinct,duplicates=repeats,compiler_only=special,
+                 fresh_declarations=sum(table[m] for m in table if groups[m]=='src'),
+                 declarations_by_module=table)
+    (ev/'summary.json').write_text(json.dumps(summary,indent=2))
+    print('AUDIT AND REPLAY PASS', {k:v for k,v in summary.items() if k!='declarations_by_module'})
+if sys.argv[1] in ('base','src'): build(sys.argv[1])
+elif sys.argv[1]=='audit': audit()
+else: raise SystemExit('usage: ci/lean.py deps|base|src|audit')
+
