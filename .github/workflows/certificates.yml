@@ -1,0 +1,47 @@
+name: Exact certificates
+on:
+  push:
+    paths: ['certificates/**', '.github/workflows/certificates.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: certificates
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reconstruct finite polynomials over Q(sqrt(2),i)
+        run: |
+          set -euo pipefail
+          python3 --version
+          for r in 1/25 1/10; do
+            python3 -B generate.py 10 --radius "$r"
+            python3 -B verify.py 10 --radius "$r"
+          done
+      - name: Check rational a posteriori inequalities
+        run: python3 -B posterior.py order10.json order10-r1_10.json
+      - name: Check positive and invalid examples
+        if: ${{ ! cancelled() }}
+        run: python3 -B test_certificate.py
+      - name: Check auxiliary identities and parameter estimates
+        if: ${{ ! cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 -B verify_parameter.py
+          python3 -B check_spin_a.py
+          python3 -B check_spin_b.py
+      - name: Save exact polynomials, residuals and bounds
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: certificates-${{ github.run_id }}-${{ github.run_attempt }}
+          path: certificates/*.json
+          retention-days: 14
+
