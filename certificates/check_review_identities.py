@@ -94,6 +94,15 @@ def check_axis_mean():
 def check_optimal_rotation():
     a_k = 0.25
     errors = []
+    wrong_basis = []
+    def largest(M):
+        a,b=M[0]
+        c,d=M[1]
+        assert abs(b-c.conjugate()) < 1e-14 and abs((a+d)-1) < 1e-14
+        return (a.real+d.real+math.hypot(a.real-d.real, 2*abs(b)))/2
+    def projection(row):
+        return tuple(tuple(row[a] * row[b].conjugate() for b in range(2))
+                     for a in range(2))
     for detuning in (-1.7, -0.5, -0.1, 0.0, 0.1, 0.5, 1.7):
         ell = math.hypot(a_k, detuning)
         sigma = -1 if detuning < 0 else 1
@@ -109,6 +118,7 @@ def check_optimal_rotation():
         reference = multiply(adjoint(unitary), first)
         count = 32
         average = ((0, 0), (0, 0))
+        wrong = ((0, 0), (0, 0))
         for index in range(count):
             angle = math.pi * index / count
             physical = combine((math.cos(angle), ONE), (1j * math.sin(angle), direction))
@@ -116,12 +126,15 @@ def check_optimal_rotation():
             actual = multiply(physical, first)
             free = multiply(axial, reference)
             errors.append(abs(size(combine((1, actual), (-1, free))) - predicted))
-            row = physical[0]
-            projector = tuple(tuple(row[a] * row[b].conjugate() for b in range(2))
-                              for a in range(2))
-            average = combine((1, average), (1 / count, projector))
-        largest = (1 + math.sqrt(max(0, 1 - 4 * determinant(average).real))) / 2
-        assert abs(largest - (1 + rho) / 2) < 1e-12
+            # D is X in these coordinates. The positive D row is (1,1)/sqrt(2).
+            row = tuple((physical[0][k]+physical[1][k])/math.sqrt(2) for k in range(2))
+            average = combine((1, average), (1 / count, projection(row)))
+            wrong = combine((1, wrong), (1 / count, projection(physical[0])))
+        assert abs(largest(average) - (1 + rho) / 2) < 1e-12
+        assert abs(largest(wrong) - (1 + a_k / ell) / 2) < 1e-12
+        wrong_basis.append(abs(largest(wrong)-(1+rho)/2))
+    assert max(wrong_basis)>0.49
+    print(f"Rejected standard-basis row; maximum discrepancy {max(wrong_basis):.3g}")
     assert max(errors) < 1e-12
     print(f"Seven detunings, 224 optimal reference comparisons; maximum error {max(errors):.3g}")
 
