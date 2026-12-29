@@ -60,6 +60,8 @@ jobs:
           python3 -B check_spin_b.py
           python3 -B check_space_kam.py
           python3 -B check_review_identities.py
+          python3 -B check_identities.py
+          python3 -B check_product_estimates.py
       - name: Save bounds, coefficient digests and the compact reference polynomials
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
