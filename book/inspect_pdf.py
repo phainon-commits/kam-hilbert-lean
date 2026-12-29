@@ -1,0 +1,48 @@
+"""Inspect the artifact and save selected previews on the same runner."""
+from pathlib import Path
+import subprocess as sp
+import re, unicodedata, hashlib, json, os
+
+pdf = Path("KAM-Return-v41.pdf")
+tex=pdf.with_suffix(".tex").read_text().splitlines()
+log=pdf.with_suffix(".log").read_text(errors="replace")
+pages=sp.check_output(["pdftotext","-layout",str(pdf),"-"]).decode().split("\f")
+if not pages[-1].strip():
+    pages.pop()
+pages=[unicodedata.normalize("NFKC",p) for p in pages]
+text="".join("".join(pages).split())
+required=["无穷维","同一个质量","反函数","Hamilton","非零","补概率","对数角权","0.82567650109940"]
+issues=[w for w in required if w not in text]
+previews=Path("pages")
+previews.mkdir(exist_ok=True)
+samples={1,2,3,4,5,6,len(pages),len(pages)//2}
+for s in ("高阶时收紧","无限作用量整图","自动约化。不预先","模型和适用条件"):
+    for j,p in enumerate(pages,1):
+        if s in "".join(p.split()):
+            samples.add(j)
+            break
+for j in sorted(samples):
+    sp.run(["pdftoppm","-f",str(j),"-l",str(j),"-scale-to","1170","-singlefile",
+            "-png",str(pdf),str(previews/f"p{j:03}")],check=True)
+boxes=[(float(w),int(i),int(j)) for w,i,j in re.findall(
+    r"Overfull \\hbox \(([\d.]+)pt too wide\).*?at lines (\d+)--(\d+)",log)]
+for w,i,j in sorted(boxes,reverse=True)[:35]:
+    print("Wide line",round(w,1),i,j,tex[i-1][:130])
+missing=[s for s in log.splitlines() if "Missing character:" in s]
+vertical=[s for s in log.splitlines() if "Overfull \\vbox" in s]
+scaled=[(int(i),round(float(w)/float(m),3)) for i,w,m in re.findall(
+    r"SCALED FORMULA (\d+) width ([\d.]+)pt max ([\d.]+)pt",log)]
+for i,q in sorted(scaled,key=lambda a:-a[1])[:36]:
+    print("Display",q,i,tex[i-2][:130])
+blank=[j for j,p in enumerate(pages,1) if len(p.strip())<40]
+sparse=[(j,len(p.strip())) for j,p in enumerate(pages,1) if len(p.strip())<250]
+report=dict(commit=os.environ.get("GITHUB_SHA"),sha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),
+            pages=len(pages),required_missing=issues,blank=blank,sparse=sparse,
+            missing_glyphs=missing,vertical=vertical,overfull=boxes,scaled=scaled,
+            unresolved="undefined references" in log)
+Path("inspection.json").write_text(json.dumps(report,indent=2,ensure_ascii=False))
+print("Text",issues,"short pages",sparse,"glyphs",missing[:8],"vertical",vertical[:6])
+print("Overfull boxes",len(boxes),"display reductions",len(scaled))
+assert len(pages)>25 and not issues and not blank and not missing and not report["unresolved"]
+assert not vertical and not any(w>2 for w,i,j in boxes)
+

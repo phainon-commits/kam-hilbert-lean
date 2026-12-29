@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23mm,bottom=23mm,left=23mm,right=23mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=0.88]{Latin Modern Mono}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+\usepackage{amsmath,amssymb,mathrsfs,booktabs,graphicx,needspace,fancyhdr,tikz}
+\definecolor{deep}{HTML}{102E3A}
+\definecolor{body}{HTML}{1B333E}
+\definecolor{sea}{HTML}{00695E}
+\definecolor{mint}{HTML}{76F5CD}
+\definecolor{highlight}{HTML}{FEC175}
+\definecolor{rust}{HTML}{AB501D}
+\definecolor{fog}{HTML}{E9F5F2}
+\definecolor{muted}{HTML}{496676}
+\usepackage[unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={无穷维 KAM · 从固定频隙到不变环面},pdfsubject={KAM-Return v41},pdfauthor={KAM-Return}}
+\newcommand{\commit}{@@SHA@@}
+\newcommand{\project}{@@SOURCE@@}
+\newcommand{\strong}[1]{{\sffamily\bfseries\color{deep}#1}}
+\newcommand{\bandname}{研究导读}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\sffamily\small\color{sea}\textbf{KAM}\;\;/\;\;41\qquad\textcolor{muted}{无穷维 Hamilton 系统}}
+\fancyhead[R]{\sffamily\small\textcolor{muted}{\bandname}}
+\fancyfoot[L]{\sffamily\footnotesize\href{\project}{KAM-Return\qquad\texttt{\commit}}}
+\fancyfoot[R]{\sffamily\textcolor{muted}{\hyperlink{contents}{目录}\quad / \quad}\textbf{\thepage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.25pt plus 1pt minus .8pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.24}
+\raggedbottom
+\sloppy
+\clubpenalty=8000
+\widowpenalty=8000
+\newcommand{\subhead}[1]{\par\Needspace{4.5\baselineskip}\addvspace{9pt}
+   {\sffamily\bfseries\large\color{sea}#1\par}\nobreak\smallskip}
+\newsavebox{\displayBox}
+\newlength{\mathwidth}
+\newcommand{\Equation}[2]{%
+ \par\nobreak\begin{center}\setlength{\mathwidth}{\linewidth}
+ \if\relax\detokenize{#1}\relax\else\addtolength{\mathwidth}{-25mm}\fi
+ \sbox{\displayBox}{$\displaystyle #2$}%
+ \ifdim\wd\displayBox>1.16\mathwidth
+   \typeout{SCALED FORMULA \the\inputlineno\space width \the\wd\displayBox\space max \the\mathwidth}%
+ \fi
+ \makebox[0pt][l]{\makebox[\linewidth][r]{\sffamily\small\color{muted}#1}}%
+ \makebox[\linewidth][c]{\ifdim\wd\displayBox>\mathwidth
+   \resizebox{\mathwidth}{!}{\usebox{\displayBox}}\else\usebox{\displayBox}\fi}%
+ \end{center}\vspace{-2pt}}
+\newcommand{\BigTitle}[2]{%
+ {\sffamily\small\bfseries\color{rust}#1\par}
+ \vspace{1.5mm}
+ {\sffamily\fontsize{24pt}{30pt}\selectfont\bfseries\color{deep}#2\par}
+ \vspace{4mm}}
+\newcommand{\ContentsPage}{%
+ \renewcommand{\bandname}{目录}\hypertarget{contents}{}\pdfbookmark[1]{目录}{index}
+ \BigTitle{READING GUIDE\quad / \quad 41}{证明目录}
+ {\small 页码和章节均可点击。每一章沿用该篇证明的公式编号与局部记号。\par}}
+\newcommand{\ContentsGroup}[2]{\par\addvspace{5pt}{\sffamily\bfseries\color{rust}#1\hspace{5mm}#2\par}}
+\newcommand{\ContentsLine}[3]{%
+ {\setlength{\parskip}{.4pt}\small\sffamily
+ \hyperlink{#1}{\hspace{9mm}\textcolor{muted}{#2}\hspace{4mm}#3}%
+ \hfill\pageref{pg:#1}\par}}
+\newcommand{\ProofChapter}[5]{%
+ \clearpage\renewcommand{\bandname}{#3\quad #4}
+ \phantomsection\hypertarget{#1}{}\label{pg:#1}\pdfbookmark[1]{#2\quad #5}{b:#1}
+ {\color{sea}\sffamily\bfseries #3\quad / \quad #4\par}
+ \vspace{1mm}
+ \noindent\begin{minipage}{18mm}{\sffamily\bfseries\color{rust}\fontsize{27}{29}\selectfont #2}\end{minipage}%
+ \begin{minipage}{\dimexpr\linewidth-18mm\relax}{\sffamily\bfseries\color{deep}\fontsize{18.5}{24}\selectfont #5\par}\end{minipage}\par
+ \vspace{2mm}\textcolor{sea}{\rule{\linewidth}{.9pt}}\par\vspace{1mm}}
+\newcommand{\Panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}%
+ \colorbox{fog}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{deep}#1\end{minipage}}%
+ \endgroup\par\medskip}
+\begin{document}
+\color{body}
+

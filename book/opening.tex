@@ -1,0 +1,79 @@
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[deep] (current page.south west) rectangle (current page.north east);
+\begin{scope}[shift={(current page.center)},x=1mm,y=1mm]
+\node[anchor=west,font=\sffamily\bfseries\large,text=mint] at (-82,122) {KAM\quad / \quad RETURN};
+\node[anchor=east,font=\sffamily\bfseries\large,text=white] at (82,122) {41};
+\draw[white!35!deep,line width=.5pt](-81,113)--(81,113);
+\node[anchor=west,font=\sffamily\bfseries\fontsize{38}{42}\selectfont,text=white] at (-82,90) {无穷维 KAM};
+\node[anchor=west,font=\sffamily\bfseries\fontsize{21}{29}\selectfont,text=mint] at (-82,67) {从固定频隙到不变环面};
+\begin{scope}[shift={(0,-10)}]
+@@COVER@@
+\end{scope}
+\draw[white!35!deep,line width=.5pt](-81,-90)--(81,-90);
+\node[anchor=west,font=\sffamily\large,text=white] at (-82,-105) {双通道 Hilbert 流\quad / \quad 共振窗口\quad / \quad 可数作用量};
+\node[anchor=west,font=\sffamily\small,text=mint] at (-82,-122) {分析证明\qquad 有理数证书\qquad Lean 4 源码};
+\node[anchor=east,font=\ttfamily\small,text=white] at (82,-122) {\commit};
+\end{scope}
+\end{tikzpicture}
+\null\clearpage
+\pdfbookmark[1]{主要结论}{summary}
+\BigTitle{01\qquad 回到第 40 版的问题}{同一个质量，所有初态，所有时间}
+给两支复 Hilbert 向量加上依赖外角的四次扰动。两支等范且正交时，扰动能量为零，扰动产生的速度却能非零。上一版找到了一个正质量，让一列变换后的能量微分收敛。这一版继续追问，极限变换能否把一条自由轨道变成原方程的真实解？
+\Panel{\strong{平衡壳上的答案是肯定的。}\quad 在第 1、2 章的小除数与小性条件下，先选出质量 $m$ 和酉矩阵函数 $\mathscr U$。对于这个壳上的任意初值，剥离公共项后的解恰为
+\[
+ x(t)=\mathscr U(\theta_0+t\Omega)
+     e^{-it\delta S_D/2}\mathscr U(\theta_0)^{-1}x_0,\qquad t\in\mathbb R.
+\]
+$\delta$ 是预先指定的频隙。选择质量时无需知道初态，也无需知道公共空间谱。}
+\subhead{从微分极限到流，缺哪一步}
+令 $V(\theta,y)$ 为剥离公共项后的状态速度，$F$ 为自由速度，$\Phi$ 为极限状态变换。关键等式是
+\[
+ \partial_\Omega\Phi(\theta,y)+D_y\Phi(\theta,y)\,F(y)=V(\theta,\Phi(\theta,y)).
+\]
+沿外角的导数和沿状态的导数缺一不可。第 1 章用矩阵乘积证明等式。Lean 证明把有限步误差沿轨道估计，再在紧邻域内传递导数。这两条路径分别给出直观计算与机器可检查的命题。
+\subhead{加回共同空间运动}
+若两支向量受到同一个空间酉演化，它与通道旋转交换。任意实对角谱都可逐坐标恢复。初值属于生成元定义域时能得到 Hilbert 强导数。域外初值仍有范数连续的轨道，第 3 章说明温和解的含义，并恢复外角的共轭作用量。
+\subhead{不变环面和稠密性要分别判断}
+对外角取商后，在约化系统中，每个正质量平衡壳初态都位于一个紧嵌入环面上。两行的相位速度为 $-\delta/2$ 和 $\delta/2$，它们本身存在整数关系。加入空间谱后须按非零支撑去除相位冗余。轨道是否稠密取决于剩余频率的整数关系。
+\clearpage
+\pdfbookmark[1]{双频例的定量结论}{drift}
+\BigTitle{02\qquad 双频例}{参考质量为什么必须移动}
+取 $\Omega=(1,\sqrt2)$、$\delta=1/2$、$\mu=1/(2\sqrt2)$ 和
+$f(\theta)=\cos\theta_1\cos\theta_2$。沿用同一条原方程，把漂移写成 $\kappa=\delta-\sqrt2m$。对这个具体例子，第 6、7 章给出后验构造。
+\Panel{\strong{一个有证书的复参数圆盘}\qquad $|\varepsilon|\le 1/5$\\[2mm]
+$\displaystyle \kappa(\varepsilon)=\frac{11}{14}\varepsilon^2+
+\frac{3537}{5488}\varepsilon^4+O(\varepsilon^6).$ \quad
+在实轴上，$\kappa$ 随 $\varepsilon^2$ 严格增加。因此每个非零实扰动对应的质量都严格小于 $\mu$。}
+\subhead{漂移除以扰动的平方}
+在同一角带 $e^\rho=11/10$ 上，以下区间把有限多项式和无穷尾项的误差合在一起。表中端点向外舍入。
+\begin{center}
+\renewcommand{\arraystretch}{1.4}\begin{tabular}{@{}rrr@{}}\toprule
+$|\varepsilon|$ & $\kappa/\varepsilon^2$ 下界 & $\kappa/\varepsilon^2$ 上界\\\midrule
+$0.04$ & $0.78676203055317796896$ & $0.78676203055317796898$\\
+$0.20$ & $0.82566750485189$ & $0.82567650109940$\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{怎样读出误差}
+从 28 阶近似出发，按完整的矩阵乘法重算到 57 阶残差，逐项保留对零 Fourier 模的符号信息。再由有理数不等式控制逆、带宽损失和无穷修正。这里用到了有限计算与纸面估计。Lean 中的双频存在定理采用上一版的先验小性界。
+\subhead{从参数差到可观察的距离}
+如果用另一质量的归一化平衡轨道去追踪同一频隙的自由单位轨道，总会有时刻两者相距超过 $1.1$。这个断言允许不同的初向量，比较前需按第 7、8 章的约定剥离共同运动。该结果排除了保持同一频隙的全时间近距跟踪。它仍允许在别的频隙上存在不变环面。
+\subhead{目标频隙可以改变时}
+取质量区间 $[1/4,2]$，允许误差 $\eta=\sqrt{|\varepsilon|}$。在实角上，无法按此精度跟踪的质量长度为 $\sqrt{2|\varepsilon|}+o(\sqrt{|\varepsilon|})$。第 11 章给出任意正紧区间的一阶式，以及端点的半权规则。
+\clearpage
+\pdfbookmark[1]{两类无穷维结论}{two}
+\BigTitle{03\qquad 两类无穷维结论}{从两支向量到可数个扭转方向}
+\subhead{离开平衡壳}
+用 $s=(D,R,I)$ 记录两支向量的 Gram 数据。$|s|=0$ 对应平衡壳。对 $|s|>0$，约化出的球面运动本身是非线性的。第 13 章对避开极点和共振的旋转图做 Newton 迭代，在给定的质量范围与外频条件下，估计物理高度方向的补长。该界按 $\sqrt{|\varepsilon|}$ 缩小。第 14 至 16 章研究两支共用的空间算子和作用量恢复。
+\subhead{让每个模都有自己的频率修正}
+换到一类具有独立扭转的 Hamilton 系统。以 $z_j=\sqrt{2I_j}e^{i\varphi_j}$ 表示第 $j$ 个复坐标。对
+\[
+ H=\sum_{j\ge1}(j^2I_j+I_j^2/2)+\varepsilon P(z,\bar z)
+\]
+取 $I_j^0=j^{-8}(1+\xi_j)$。在阶数和模权都满足第 17 章条件时，可以同时求出无穷多个角修正和无穷多个作用量修正。第 19、20 章给出不同的衰减要求。
+\Panel{\strong{物理初值上的结论}\quad 固定任意实际初相，独立均匀选取 $I_j\in[j^{-8},2j^{-8}]$。在上述模型的假设下，落在构造出的环面并集外的概率至多 $C\sqrt{|\varepsilon|}$。每个保留环面都是紧的，轨道在其上稠密，并且全时间都留在无界线性算子的强定义域。}
+\subhead{怎样从频率参数回到真实初值}
+在好参数集上构造图，只能直接回答哪些频率可以实现。为判断随机选出的初值是否落在某个图上，先反解物理角，再对每一坐标的作用量位移作 Lipschitz 延拓。第 18 章用有限维体积上界控制截断逆像，并证明这个上界可传到无穷乘积。
+\subhead{结论的适用范围}
+这里的概率取自指定的乘积盒。对数角权的推广允许某些模之间以多项式速度衰减的作用量耦合，也给出一个覆盖概率降为零的反例。独立扭转、谱结构、扰动的可和条件和采样分布都属于定理假设。一般 Hamilton 偏微分方程需要另行证明。
+
