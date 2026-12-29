@@ -1,7 +1,7 @@
 name: Lean proofs
 on:
   push:
-    paths: ['base/**', 'src/**', 'ci/**', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'origin.json', '.github/workflows/lean.yml']
+    paths: ['base/**', 'src/**', 'ci/**', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'origin.json', 'geometry/lean_bridge.py', 'geometry/reference/curve-160.json', '.github/workflows/lean.yml']
   workflow_dispatch:
     inputs:
       cold:
@@ -26,6 +26,7 @@ jobs:
       - name: Check source closure
         run: |
           set -euo pipefail
+          python3 -B geometry/lean_bridge.py --check
           python3 ci/lean.py deps > modules.txt
           cat modules.txt
       - name: Set up pinned Lean
