@@ -84,7 +84,11 @@ def build(n):
         print("Candidate",n,j,format(float(x),'.11f'),format(float(dx),'.8g'),summary,flush=True)
     report['accepted']=result
     Path(f'curve-{n}.json').write_text(json.dumps(report,separators=(',',':'))+'\n')
-    assert '1/10' in result
+    lock=json.loads(Path(__file__).with_name('lock.json').read_text())[str(n)]
+    assert '1/10' in result and lock['radius'] in result
+    for k in ('source','residual','counts'):
+        assert report[k]==lock[k],k
+    print("Locked coefficients, all residuals and radius",lock['radius'])
 
 
 if __name__=='__main__':

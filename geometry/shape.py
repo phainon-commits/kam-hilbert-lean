@@ -217,7 +217,11 @@ if __name__=="__main__":
         raw=json.loads(Path(name).read_text())
         record=project(raw)
         ref=HERE/'reference'/('curve-'+str(record['n'])+'.json')
-        assert record==project(json.loads(ref.read_text()))
+        if Path(name).resolve()!=ref.resolve():
+            assert Path(name).read_bytes()==ref.read_bytes(), "different full certificate"
+            print("Full raw certificate reproduced byte for byte")
+        else:
+            print("Using published scalar inputs. The mass workflow rebuilds them.")
         result=verify(record)
         Path(f"geometry-{record['n']}.json").write_text(json.dumps(result,indent=2)+'\n')
 

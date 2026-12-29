@@ -20,10 +20,20 @@ jobs:
       - name: Check the complete mass-parametrized conjugacy residual
         working-directory: fold
         run: python3 -B -u curve.py "${{ matrix.degree }}"
+      - name: Compare regenerated full coefficients and repeat the inverse proof
+        if: matrix.degree >= 128
+        working-directory: fold
+        run: |
+          set -euo pipefail
+          cmp "curve-${{ matrix.degree }}.json" "../geometry/reference/curve-${{ matrix.degree }}.json"
+          python3 -B ../geometry/shape.py "curve-${{ matrix.degree }}.json"
+          cmp "geometry-${{ matrix.degree }}.json" "../geometry/reference/geometry-${{ matrix.degree }}.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: mass-${{ matrix.degree }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: fold/curve-*.json
+          path: |
+            fold/curve-*.json
+            fold/geometry-*.json
           retention-days: 14
 

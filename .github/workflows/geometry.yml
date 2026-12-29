@@ -15,7 +15,10 @@ jobs:
           persist-credentials: false
       - name: Check the angular minimum, fold, inverse and separate physical masses
         working-directory: geometry
-        run: python3 -B -u shape.py reference/curve-*.json
+        run: |
+          set -euo pipefail
+          python3 -B -u shape.py reference/curve-*.json
+          for f in reference/geometry-*.json; do cmp "$f" "$(basename "$f")"; done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
