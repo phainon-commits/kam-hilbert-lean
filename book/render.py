@@ -1,6 +1,7 @@
 """Turn Markdown proofs into one Chinese XeLaTeX volume."""
 from pathlib import Path
 import os, re, math
+from chart import chart
 
 here = Path(__file__).resolve().parent
 source = here.parent / "notes"
@@ -20,6 +21,9 @@ parts = [
         "infinite", "product-measure", "stretched-exponential", "logarithmic-kam"]),
     ("06", "无界跨谱耦合", [
         "half-order-reducibility", "flows-and-examples", "toeplitz"]),
+    ("07", "自治反馈与临界角权", ["autonomous", "bruno"]),
+    ("08", "双频质量的临界点", [
+        "wide", "disc-checks", "fold", "critical", "positive", "edge", "stable", "branch-tori"]),
 ]
 names = [n for _,_,group in parts for n in group]
 targets = {n+".md":f"chap{i:02d}" for i,n in enumerate(names,1)}
@@ -132,9 +136,12 @@ def cover():
     return "\n".join(lines)
 header=(here/"preamble.tex").read_text().replace("@@SHA@@",sha[:12]).replace("@@SOURCE@@",repo+"/tree/"+sha)
 emit(header)
-emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()))
+intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
+emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
+    if pnum=="05":
+        emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:
         f=source/(n+".md")

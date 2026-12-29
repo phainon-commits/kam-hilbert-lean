@@ -50,9 +50,9 @@ $$
 \tag{3}
 $$
 
-四次齐次性给出 $\lambda_X(X_{F_J})=-dF_J(x)[x]/2=-2F_J$，故固定流时的 Lie 导数为 $-dF_J$。变量流时额外贡献 $-2F_Jd\tau$，故状态一形式的改变量为 $-\tau dF_J-2F_Jd\tau$。补上动作改变量 $F_Jd\tau$ 便得到 (3)。壳上 $F_J=0$，所以逐点保持整个 $A$。
+四次齐次性给出 $\lambda_X(X_{F_J})=-dF_J(x)[x]/2=-2F_J$，故固定流时的 Lie 导数为 $-dF_J$。变量流时额外贡献 $-2F_Jd\tau$，故状态一形式的改变量为 $-\tau dF_J-2F_Jd\tau$。补上作用量改变量 $F_Jd\tau$ 便得到 (3)。壳上 $F_J=0$，所以逐点保持整个 $A$。
 
-用迹零矩阵 $K=\sum_J u_JS_J$ 记录某轮四倍能量的壳微分 $dH=\sum_Ju_JdJ$。拉回能量为 $H\circ T_{J,v}-4F_J\partial_\Omega\tau$。在 $D,R,I$ 与 (2) 的复合中，可把指数的 $M/m$ 置为 1 以计算壳微分。系数差在壳上为零，又乘以壳上为零的轴量。动作项在壳上的微分是 $-(\partial_\Omega v)dJ$。于是单步更新为
+用迹零矩阵 $K=\sum_J u_JS_J$ 记录某轮四倍能量的壳微分 $dH=\sum_Ju_JdJ$。拉回能量为 $H\circ T_{J,v}-4F_J\partial_\Omega\tau$。在 $D,R,I$ 与 (2) 的复合中，可把指数的 $M/m$ 置为 1 以计算壳微分。系数差在壳上为零，又乘以壳上为零的轴量。作用量项在壳上的微分是 $-(\partial_\Omega v)dJ$。于是单步更新为
 
 $$
 K^{\rm new}=U_{J,v}^{-1}K U_{J,v}

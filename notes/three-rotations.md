@@ -14,7 +14,7 @@ $$
  S_\gamma=\{\delta\in I:\ |k\cdot\Omega\pm\delta|(1+\ell(k))^\tau\ge3\gamma
        \ \text{对所有 }k\in\mathbb Z^d\text{ 和两号成立}\}.
 $$
-设 $\Omega_j\ne0$；令差长 $\Delta=b-a$，并定以下常数：
+设 $\Omega_j\ne0$。令差长 $\Delta=b-a$，并令
 $$
  \begin{aligned}
  C_{\rm res}&=\frac{12\,5^{d-1}\bigl(\lfloor 2(b+3)/|\Omega_j|\rfloor+1\bigr)}
@@ -108,7 +108,7 @@ $$
   \gamma\!\!\sup_{\substack{\delta,\delta'\in S\\\delta\ne\delta'}}
        \frac{\|g(\delta)-g(\delta')\|_\rho}{|\delta-\delta'|}.
 $$
-单点集的第二项取零。向量范数逐分量取最大。由 Fourier 卷积与乘积差分公式，标量范数次乘；平均投影、逐参数取共轭与缩带都是压缩映射。常数函数同样服从该范数，且 $\|\delta\|_{\rho,\gamma}\le D_*$。该 Banach 代数的反演在距 $1$ 不超过 $1/2$ 时由 Neumann 级数给出，逆元范数至多 $2$。
+单点集的第二项取零。向量范数逐分量取最大。由 Fourier 卷积与乘积差分公式，标量范数次乘。平均投影、逐参数取共轭与缩带都是压缩映射。常数函数同样服从该范数，且 $\|\delta\|_{\rho,\gamma}\le D_*$。该 Banach 代数的反演在距 $1$ 不超过 $1/2$ 时由 Neumann 级数给出，逆元范数至多 $2$。
 
 ## 2. 同调方程的差分损带
 
@@ -164,14 +164,14 @@ $$
  T_{J,\beta}^*\lambda-\lambda=-d\!\left(\frac{\beta MJ}{4m}\right).
 $$
 确实，状态一形式的变化为
-$-\frac12[M\,d(\beta J/(2m))+J\,d(\beta M/(2m))]$，再加上外角作用量的一形式变化即可。故状态拉回需要在有界约化能量中减去 $(M/m)J\partial\beta$。两支共享的空间二次型以及质量项被 (10) 保持；若公共无界生成元在初态有 Hilbert 代表，$y$ 仍在初态两支的复线性张成空间中，公共项保持在定义域上具有相同的含义。
+$-\frac12[M\,d(\beta J/(2m))+J\,d(\beta M/(2m))]$，再加上外角作用量的一形式变化即可。故状态拉回需要在有界约化能量中减去 $(M/m)J\partial\beta$。两支共享的空间二次型以及质量项被 (10) 保持。若公共无界生成元在初态有 Hilbert 代表，$y$ 仍在初态两支的复线性张成空间中，公共项保持在定义域上具有相同的含义。
 
 取一次步骤的复合
 $T_{I_{\rm gr},v}\circ T_{R,u}\circ T_{D,w}$，按能量拉回的计算顺序先 $v$，再 $u$，再 $w$。Gram 向量由三次角为 $\beta M/m$ 的旋转改变。由于三个 Gram 分量在壳上为零，把旋转系数中的 $M/m$ 换成 $1$ 所产生的乘积在壳上值和联合一阶微分均为零。若输入能量已经以同样意义由 $(p-\delta,q,t)$ 描述，记
 $$
  V=(p-\delta)(\cos v-1)-q\sin v .
 $$
-第一步的轴向系数为 $p-\delta+V$，其 $I_{\rm gr}$ 系数为 $t-\partial v=-\delta u$。第二步再减 $\partial u$ 的 $R$ 系数，第三步减 $\partial w=p$ 的 $D$ 系数。依矩阵直接展开得：
+第一步的轴向系数为 $p-\delta+V$，其 $I_{\rm gr}$ 系数为 $t-\partial v=-\delta u$。第二步再减 $\partial u$ 的 $R$ 系数，第三步减 $\partial w=p$ 的 $D$ 系数。直接展开矩阵得到
 $$
  \begin{aligned}
  p'&=(p-\delta)(\cos u-1)+V\cos u-\delta u\sin u,\\
@@ -181,9 +181,9 @@ $$
  \end{aligned}
  \tag{11}
 $$
-这里 $(p'-\delta,q',t')$ 为新的能量系数。若输入还含额外一阶系数 $cQ$，同一个变换对它只施加三次齐次旋转；作用量补偿与 $Q$ 无关。
+这里 $(p'-\delta,q',t')$ 为新的能量系数。若输入还含额外一阶系数 $cQ$，同一个变换对它只施加三次齐次旋转。作用量补偿与 $Q$ 无关。
 
-设六个输入及生成系数在同一 $(\rho,\gamma)$ 范数中至多 $T\le1/2$。由绝对收敛的幂级数，对任一角函数 $\beta$：
+设六个输入及生成系数在同一 $(\rho,\gamma)$ 范数中至多 $T\le1/2$。由绝对收敛的幂级数，对任一角函数 $\beta$ 都有
 $$
  \|\sin\beta\|\le2T,\quad
  \|\cos\beta-1\|,\ \|\sin\beta-\beta\|\le2T^2,\quad
@@ -280,7 +280,7 @@ $D_{n+1}\le (1+\eta_n)^2D_n + C_1\eta_n$，其中 $C_1$ 为统一一阶导数界
 
 ## 6. 物理质量补测度
 
-以 $\psi(\delta)=\sqrt2 m(\delta)=\delta-\kappa(\delta)$ 表示去掉固定比例的质量映射。将 $\kappa$ 在 $I\setminus S_\gamma$ 两端都属于 $S_\gamma$ 的每个开缺口上作仿射插值，在外侧缺口取最近端点值。所得 $\widetilde\kappa$ 保持上确界与 Lipschitz 界。对两个点若落在同一缺口，可直接用该缺口的斜率；否则分别经过中间段靠近两点的 $S_\gamma$ 端点，沿三段相加即得同一 Lipschitz 界。于是 $\widetilde\psi=\mathrm{id}-\widetilde\kappa$ 是 $I$ 到自身像区间的递增双 Lipschitz 同胚。
+以 $\psi(\delta)=\sqrt2 m(\delta)=\delta-\kappa(\delta)$ 表示去掉固定比例的质量映射。将 $\kappa$ 在 $I\setminus S_\gamma$ 两端都属于 $S_\gamma$ 的每个开缺口上作仿射插值，在外侧缺口取最近端点值。所得 $\widetilde\kappa$ 保持上确界与 Lipschitz 界。对两个点若落在同一缺口，可直接用该缺口的斜率。否则分别经过中间段靠近两点的 $S_\gamma$ 端点，沿三段相加即得同一 Lipschitz 界。于是 $\widetilde\psi=\mathrm{id}-\widetilde\kappa$ 是 $I$ 到自身像区间的递增双 Lipschitz 同胚。
 $$
  \begin{aligned}
  |I\setminus\psi(S_\gamma)|

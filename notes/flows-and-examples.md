@@ -13,7 +13,7 @@ $$
 
 若 $y_0\in\mathfrak h^2=D(D_2)$，归约式和图域保持性给出强方程，且轨道在图范数下连续。反之，若轨道在某一时刻于 $\mathfrak h$ 强可微，去掉可微可逆的 $U(\theta_t)$ 后，自治对角群的轨道也在 $\mathfrak h$ 强可微。由生成元定义，这要求 $U(\theta_0)^*y_0\in D(\Lambda_\infty)=\mathfrak h^2$，等价于 $y_0\in\mathfrak h^2$。
 
-对一般 $y_0\in\mathfrak h$，温和方程用连续 Hilbert 状态及负尺度积分来定义：
+对一般 $y_0\in\mathfrak h$，温和方程用连续 Hilbert 状态及负尺度积分来定义，即
 
 $$
 y(t)=e^{it\alpha D_2}y_0+

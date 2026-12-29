@@ -68,7 +68,7 @@ $$
 
 ## 接入非平衡 Gram 图
 
-若 $F$ 满足已述非平衡图的独立扭转、解析域及小除数假设，可在 (3) 上直接使用原图。记内角为 $\vartheta$、底角为 $(\theta,\vartheta)$，图上的通道酉框架为 $T(\theta,\vartheta)$，相位校正常数为 $\rho_\pm$，作用量原函数为 $\mathcal A(\theta,\vartheta)$。将正常模态相位行写为 $w_\pm$，选择它们正交并使平方范数分别为 $(m+r)/2,(m-r)/2$。则原轨道和原动作由
+若 $F$ 满足已述非平衡图的独立扭转、解析域及小除数假设，可在 (3) 上直接使用原图。记内角为 $\vartheta$、底角为 $(\theta,\vartheta)$，图上的通道酉框架为 $T(\theta,\vartheta)$，相位校正常数为 $\rho_\pm$，作用量原函数为 $\mathcal A(\theta,\vartheta)$。将正常模态相位行写为 $w_\pm$，选择它们正交并使平方范数分别为 $(m+r)/2,(m-r)/2$。则原轨道和原作用量由
 
 $$
 x=U(\theta,\alpha)^{\oplus2}T(\theta,\vartheta)
