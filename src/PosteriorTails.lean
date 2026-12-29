@@ -59,14 +59,22 @@ theorem counterterm_tail [CompleteSpace A] (hC : C.Certified) (n : ℕ) :
   calc
     _ ≤ ∑' j : ℕ, ‖ζ (j+n)‖ := norm_tsum_le_tsum_norm hshift
     _ ≤ (C.p/C.a)*C.rate^n/(1-C.rate) := ht n
-    _ = _ := by unfold Budget.T; simp only [div_eq_mul_inv, mul_inv_rev]; ring
+    _ = _ := by
+      unfold Budget.T
+      field_simp [C.a_pos.ne', (sub_pos.mpr (Budget.rate_lt_one hC)).ne']
+      all_goals ring
 
 def correction (star : A) (ζ : ℕ → A) : A := star + ∑' n : ℕ, ζ n
 
 theorem correction_tail_identity [CompleteSpace A] (hC : C.Certified) (star : A) (n : ℕ) :
     correction star ζ - (star + ∑ j ∈ Finset.range n, ζ j) = ∑' j : ℕ, ζ (j+n) := by
-  unfold correction
-  rw [← (S.counterterm_summable hC).sum_add_tsum_nat_add n,← add_assoc,add_sub_cancel_left]
+  have hsum := (S.counterterm_summable hC).sum_add_tsum_nat_add n
+  calc
+    _ = (star + ∑ j ∈ Finset.range n, ζ j) + (∑' j : ℕ, ζ (j+n)) -
+        (star + ∑ j ∈ Finset.range n, ζ j) := by
+      unfold correction
+      rw [← hsum, add_assoc]
+    _ = _ := add_sub_cancel_left _ _
 
 theorem correction_le [CompleteSpace A] (hC : C.Certified) (star : A) :
     ‖correction star ζ-star‖ ≤ C.T := by

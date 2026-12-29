@@ -46,7 +46,7 @@ theorem Shell40.axis41_scaled (hz : Shell40 μ (b,x)) (hm : 0 < μ) (δ : ℝ) :
     rw [← hz.axis41_rate,smul_smul,mul_neg,Complex.I_mul_I,neg_neg,one_smul]
   have hc : (-δ/(4*μ)) * (μ*2) = (1/2:ℝ)*(-δ) := by
     field_simp [hm.ne']
-    <;> ring
+    ring
   rw [ha,smul_comm (-δ/(4*μ)) Complex.I]
   simp only [rowField41,zero_sub,zero_smul,add_zero,smul_smul,hc]
 

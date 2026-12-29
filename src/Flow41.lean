@@ -134,15 +134,15 @@ theorem Original40.reducedFlow41 (o : Original40 c μ m ε f) (hh : 0 < h)
 theorem Wiener40.original_flow41 {B : ℝ} (hf : Wiener40 (2*h) f B)
     (hm : 0 < μ) (hδ : speed39 μ 0 = δ) (hh : 0 < h)
     (hs : Safe38 Ω δ γ) (hg : 0 < γ) (h0 : Free18 Ω γ₀ 6) (hg₀ : 0 < γ₀)
-    (ht : 8192*64*(1+|δ|)*toll40 γ γ₀ (h/2)^2*(16*(|4*μ*ε|*B)) ≤ 1)
-    (heδ : 16*(|4*μ*ε|*B) ≤ 2*δ) :
-    ∃ (c : Chain40 Ω δ γ γ₀ h (16*(|4*μ*ε|*B))) (m : ℝ),
+    (ht : 8192*64*(1+|δ|)*toll40 γ γ₀ (h/2)^2*(16*(|4*μ*ε| * B)) ≤ 1)
+    (heδ : 16*(|4*μ*ε| * B) ≤ 2*δ) :
+    ∃ (c : Chain40 Ω δ γ γ₀ h (16*(|4*μ*ε| * B))) (m : ℝ),
       Original40 c μ m ε f ∧ ReducedFlow41 c hh m ε f := by
   obtain ⟨c,m,ho⟩ := hf.original hm hδ hh hs hg h0 hg₀ ht heδ
   exact ⟨c,m,ho,ho.reducedFlow41 hh hf⟩
 
 theorem double40_original_flow41 (hh : 0 < h) (hε : |ε| ≤ silver40_radius h) :
-    ∃ (c : Chain40 silver40 (1/2) (1/24) (1/6) h (silver40_scale h*|ε|)) (m : ℝ),
+    ∃ (c : Chain40 silver40 (1/2) (1/24) (1/6) h (silver40_scale h * |ε|)) (m : ℝ),
       Original40 c silver40_mass m ε double40_wave ∧ ReducedFlow41 c hh m ε double40_wave := by
   obtain ⟨c,m,ho⟩ := double40_original hh hε
   exact ⟨c,m,ho,ho.reducedFlow41 hh (double40_wiener hh)⟩

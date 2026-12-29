@@ -55,15 +55,18 @@ private theorem sequence_time_smooth41 (hh : 0 < h) (m : ℝ) (n : ℕ) :
   · exact aux (c.g (n/3)).p
   · exact aux (c.g (n/3)).t
 
+set_option maxHeartbeats 1000000 in
 private theorem sequence_front_smooth41 (hh : 0 < h) (m : ℝ) (n : ℕ) :
     ContDiff ℝ 1 (fun z : Point40 d => (c.seq41 hh m z.1).front n z.2) := by
   induction n with
   | zero => exact contDiff_snd
   | succ n ih =>
     let j := Fin.ofNat 3 n
+    have hj (b : Frequency d) : (c.seq41 hh m b).j n = j := rfl
     have ht : ContDiff ℝ 1 (fun z : Point40 d => -(c.seq41 hh m z.1).a n) :=
       ((c.sequence_time_smooth41 hh m n).comp contDiff_fst).neg
-    exact (atom_joint_smooth41 j).comp (ht.prodMk ih)
+    simp only [Sequence40.front, Function.comp_apply, hj]
+    exact (atom_joint_smooth41 j).comp₂ ht ih
 
 private theorem sequence_back_smooth41 (hh : 0 < h) (m : ℝ) (n : ℕ) :
     ContDiff ℝ 1 (fun z : Point40 d => (c.seq41 hh m z.1).back n z.2) := by
@@ -136,7 +139,8 @@ theorem physical_point_along_tendsto41 (hh : 0 < h) (m : ℝ) {a : ℝ → Frequ
     (tendsto_snd : Tendsto Prod.snd ((atTop : Filter ℕ) ×ˢ 𝓝 s) (𝓝 s))
   have hF := tendsto_uniform_eval41 (c.uniform41 hh m (total37 x))
     ((c.limit41_continuous hh m).continuousAt (x := (a s,x))) tendsto_fst
-    (hA.prodMk_nhds tendsto_const_nhds) (Eventually.of_forall (fun _ => le_rfl (total37 x)))
+    (hA.prodMk_nhds tendsto_const_nhds)
+    (Eventually.of_forall (fun (_ : ℕ × ℝ) => show total37 x ≤ total37 x from le_rfl))
   exact hA.prodMk_nhds hF
 
 theorem physical_fibre_along_tendsto41 (hh : 0 < h) (m : ℝ) {a : ℝ → Frequency d}
@@ -145,15 +149,18 @@ theorem physical_fibre_along_tendsto41 (hh : 0 < h) (m : ℝ) {a : ℝ → Frequ
       (atTop ×ˢ 𝓝 s) (𝓝 (fderiv ℝ (c.limit41 m (a s)) x)) := by
   have hR (p : ℕ × ℝ) : total37 (c.physical m (a p.2) p.1 x) ≤ total37 x :=
     (c.physical_total m _ _ _).le
+  have hk : Tendsto (fun p : ℕ × ℝ => 3*p.1) (atTop ×ˢ 𝓝 s) atTop :=
+    subseq40.comp tendsto_fst
   have ht := tendsto_uniform_eval41 (c.reverseJet_uniform41 hh m (total37 x))
     ((c.linearInverse_continuous41 hh m).continuousAt (x := (a s,c.limit41 m (a s) x)))
-    (subseq40.comp tendsto_fst) (c.physical_point_along_tendsto41 hh m (x := x) ha)
+    hk (c.physical_point_along_tendsto41 hh m (x := x) ha)
     (Eventually.of_forall hR)
   have hFinite (p : ℕ × ℝ) :
       (c.seq41 hh m (a p.2)).reverseJet (3*p.1) (c.physical m (a p.2) p.1 x) =
         fderiv ℝ (c.physical m (a p.2) p.1) x := by
     rw [c.physical_back41 hh m (a p.2),Sequence40.reverseJet,Sequence40.right]
-  simpa only [hFinite,c.linearInverse_at_limit41 hh m] using ht
+  rw [c.linearInverse_at_limit41 hh m] at ht
+  exact ht.congr hFinite
 
 end Chain40
 end KAMDrift.MatrixNF

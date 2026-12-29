@@ -61,7 +61,12 @@ jobs:
         with:
           path: .build/base
           key: ${{ steps.baseline.outputs.cache-primary-key }}
+      - name: Exercise isolated proofs and the axiom rejection path
+        run: |
+          ulimit -s 262144
+          lake env python3 ci/controls.py
       - name: Compile new modules without project extension cache
+        if: ${{ ! cancelled() && hashFiles('evidence/base-objects.json') != '' }}
         run: |
           ulimit -s 262144
           lake env python3 ci/lean.py src

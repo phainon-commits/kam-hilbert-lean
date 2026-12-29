@@ -66,13 +66,13 @@ structure Certified (C : Budget) : Prop where
   offset : C.B₀*C.H/(1-C.H) ≤ C.z
   rate_le : C.rate ≤ 1/4
 
-variable {C : Budget} (hC : C.Certified)
+variable {C : Budget}
 
-theorem rate_nonneg : 0 ≤ C.rate :=
+theorem rate_nonneg (hC : C.Certified) : 0 ≤ C.rate :=
   div_nonneg (mul_nonneg (mul_nonneg (sq_nonneg _) C.L₀_pos.le) C.p_nonneg)
     (mul_nonneg (by norm_num) (sub_nonneg.mpr hC.H_lt.le))
 
-theorem rate_lt_one : C.rate < 1 := hC.rate_le.trans_lt (by norm_num)
+theorem rate_lt_one (hC : C.Certified) : C.rate < 1 := hC.rate_le.trans_lt (by norm_num)
 
 /-- The rounded rational bounds in the displayed certificate imply (11). -/
 theorem certify_table (C : Budget) (hL : C.L₀ ≤ 70) (hp : C.p ≤ 1475/10000000000)
@@ -110,7 +110,7 @@ theorem certify_table (C : Budget) (hL : C.L₀ ≤ 70) (hp : C.p ≤ 1475/10000
 
 end Budget
 
-def prefix (f : ℕ → ℝ) (n : ℕ) : ℝ := ∑ i ∈ Finset.range n, f i
+def «prefix» (f : ℕ → ℝ) (n : ℕ) : ℝ := ∑ i ∈ Finset.range n, f i
 
 /-- Norm interface for actual analytic steps. The mean error bounds the
 deviation of the axis average from one. The inverse estimate is required
@@ -146,12 +146,12 @@ theorem local_bounds (n : ℕ) (hq : S.offset n ≤ C.z) :
     linarith only [S.mean_bound n,hq]
   have hg : S.meanError n < 1 := by linarith only [hd,C.a_pos]
   have hζ := (S.scalar_bound n hg).trans (div_le_div_of_nonneg_left (S.defect_nonneg n) C.a_pos hd)
-  have hq' : C.B₀+S.offset n ≤ C.B := add_le_add_left hq _
+  have hq' : C.B₀+S.offset n ≤ C.B := add_le_add le_rfl hq
   have hX : S.corrected n ≤ C.M*S.defect n := by
     calc
       _ ≤ S.defect n+(C.B₀+S.offset n)*‖ζ n‖ := S.corrected_bound n
-      _ ≤ S.defect n+C.B*(S.defect n/C.a) := add_le_add_left
-        (mul_le_mul hq' hζ (norm_nonneg _) C.B_nonneg) _
+      _ ≤ S.defect n+C.B*(S.defect n/C.a) := add_le_add le_rfl
+        (mul_le_mul hq' hζ (norm_nonneg _) C.B_nonneg)
       _ = _ := by unfold Budget.M; ring
   refine ⟨hd,hζ,hX,?_⟩
   calc
@@ -160,23 +160,23 @@ theorem local_bounds (n : ℕ) (hq : S.offset n ≤ C.z) :
     _ = _ := by ring
 
 /-- Accumulate the offset estimates already obtained at the individual steps. -/
-theorem offset_exp (n : ℕ) : C.B₀+S.offset n ≤ C.B₀*Real.exp (prefix S.generator n) := by
+theorem offset_exp (n : ℕ) : C.B₀+S.offset n ≤ C.B₀*Real.exp («prefix» S.generator n) := by
   induction n with
-  | zero => simp [prefix,S.initial_offset]
+  | zero => simp [«prefix»,S.initial_offset]
   | succ n ih =>
     calc
       _ ≤ C.B₀+(S.offset n+(Real.exp (S.generator n)-1)*(C.B₀+S.offset n)) :=
-        add_le_add_left (S.offset_step n) _
+        add_le_add le_rfl (S.offset_step n)
       _ = Real.exp (S.generator n)*(C.B₀+S.offset n) := by ring
-      _ ≤ Real.exp (S.generator n)*(C.B₀*Real.exp (prefix S.generator n)) :=
+      _ ≤ Real.exp (S.generator n)*(C.B₀*Real.exp («prefix» S.generator n)) :=
         mul_le_mul_of_nonneg_left ih (Real.exp_pos _).le
-      _ = _ := by simp only [prefix,Finset.sum_range_succ,Real.exp_add]; ring
+      _ = _ := by simp only [«prefix»,Finset.sum_range_succ,Real.exp_add]; ring
 
 theorem prefix_cap (n : ℕ)
     (hq : ∀ i < n, S.offset i ≤ C.z)
     (hp : ∀ i < n, C.L i*S.defect i ≤ (1/2:ℝ)^i*(C.L₀*C.p)) :
-    prefix S.generator n ≤ C.H := by
-  unfold prefix
+    «prefix» S.generator n ≤ C.H := by
+  unfold «prefix»
   calc
     _ ≤ ∑ i ∈ Finset.range n, (C.M*(C.L₀*C.p))*(1/2:ℝ)^i := by
       apply Finset.sum_le_sum
@@ -192,26 +192,28 @@ theorem prefix_cap (n : ℕ)
       (mul_nonneg C.M_nonneg (mul_nonneg C.L₀_pos.le C.p_nonneg))
     _ = _ := by unfold Budget.H; ring
 
-theorem offset_of_prefix (hC : C.Certified) (n : ℕ) (hp : prefix S.generator n ≤ C.H) :
+theorem offset_of_prefix (hC : C.Certified) (n : ℕ) (hp : «prefix» S.generator n ≤ C.H) :
     S.offset n ≤ C.z := by
   have he := (Real.exp_le_exp.mpr hp).trans
     (Real.exp_bound_div_one_sub_of_interval C.H_nonneg hC.H_lt)
   calc
-    S.offset n ≤ C.B₀*Real.exp (prefix S.generator n)-C.B₀ := by linarith only [S.offset_exp n]
+    S.offset n ≤ C.B₀*Real.exp («prefix» S.generator n)-C.B₀ := by linarith only [S.offset_exp n]
     _ ≤ C.B₀*(1/(1-C.H))-C.B₀ :=
-      sub_le_sub_right (mul_le_mul_of_nonneg_left he C.B₀_nonneg) _
-    _ = C.B₀*C.H/(1-C.H) := by field_simp [(sub_pos.mpr hC.H_lt).ne'] <;> ring
+      sub_le_sub (mul_le_mul_of_nonneg_left he C.B₀_nonneg) le_rfl
+    _ = C.B₀*C.H/(1-C.H) := by
+      field_simp [(sub_pos.mpr hC.H_lt).ne']
+      all_goals ring
     _ ≤ C.z := hC.offset
 
 theorem contract (hC : C.Certified) (n : ℕ) (hq : S.offset n ≤ C.z)
     (hp : C.L n*S.defect n ≤ (1/2:ℝ)^n*(C.L₀*C.p))
-    (hprefix : prefix S.generator (n+1) ≤ C.H) :
+    (hprefix : «prefix» S.generator (n+1) ≤ C.H) :
     S.defect (n+1) ≤ C.rate*(1/2:ℝ)^n*S.defect n := by
   obtain ⟨_,_,hX,hG⟩ := S.local_bounds n hq
   have hG' := hG.trans (mul_le_mul_of_nonneg_left hp C.M_nonneg)
   have hGC : S.generator n ≤ C.H := by
     apply le_trans _ hprefix
-    unfold prefix
+    unfold «prefix»
     exact Finset.single_le_sum (fun i _ => S.generator_nonneg i)
       (Finset.mem_range.mpr (Nat.lt_succ_self n))
   have he := (Real.exp_le_exp.mpr hGC).trans
@@ -230,7 +232,8 @@ theorem contract (hC : C.Certified) (n : ℕ) (hq : S.offset n ≤ C.z)
         (mul_nonneg (S.generator_nonneg n) (S.corrected_nonneg n)) hcoef
     _ = _ := by
       unfold Budget.rate
-      field_simp [(sub_pos.mpr hC.H_lt).ne'] <;> ring
+      field_simp [(sub_pos.mpr hC.H_lt).ne']
+      all_goals ring
 
 private theorem half_pow_le_one (n : ℕ) : (1/2:ℝ)^n ≤ 1 := by
   simpa only [one_pow] using (pow_le_pow_left₀ (by norm_num) (by norm_num : (1/2:ℝ) ≤ 1) n)

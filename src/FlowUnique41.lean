@@ -18,7 +18,7 @@ theorem target_solution_unique41 {B : ℝ} (hB : ∀ b, |f b| ≤ B)
     (hv : ∀ t, HasDerivAt v (target41 m ε f (a t) (v t)) t)
     (h₀ : u t₀ = v t₀) : u = v := by
   have hB₀ : 0 ≤ B := (abs_nonneg _).trans (hB 0)
-  let C : ℝ≥0 := ⟨|speed39 m 0| + |4*m*ε|*B,by positivity⟩
+  let C : ℝ≥0 := ⟨|speed39 m 0| + |4*m*ε| * B,by positivity⟩
   have hLip (t : ℝ) : LipschitzWith C (target41 m ε f (a t)) := by
     apply lipschitzWith_iff_dist_le_mul.mpr
     intro x y

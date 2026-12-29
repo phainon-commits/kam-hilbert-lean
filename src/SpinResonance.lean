@@ -78,7 +78,7 @@ theorem resonance_no_crossing {m ε a D R D' R' : ℝ} (hm : 0 < m) (he : 0 < ε
     (ha : 0 < a) (hD : |D-resonanceCenter m| < resonanceHalfWidth m ε a) (hR : R ≤ -a/2)
     (hconserved : resonanceEnergy m ε D' R' = resonanceEnergy m ε D R) : R' < 0 := by
   by_contra h
-  have hsection := resonance_section_le hm.le he.le (le_of_not_gt h)
+  have hsection := resonance_section_le (D := D') hm.le he.le (le_of_not_gt h)
   have hbarrier := resonance_barrier hm he ha hD hR
   linarith only [hsection,hbarrier,hconserved,mul_pos (mul_pos hm ha) he]
 
