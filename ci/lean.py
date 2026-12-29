@@ -125,6 +125,8 @@ def audit():
         'Chain40.torusEmbed41_closed','Chain40.torusEmbed41_invariant',
         'Chain40.invariantTorus41_through','Original40.torus_orbit41']]
     targets+=['KAMModeSums.'+name for name in [
+        'unitParameterLaw_cube','unitParameterLaw_resonance_coordinate',
+        'unitParameterLaw_bad_bound','unitParameterLaw_good_cube_pos',
         'mode_log_growth','mode_exponential_growth','mode_loss_growth',
         'mode_inverse_small_divisor','physical_parameter_bound','weighted_parameter_envelope_summable',
         'mode_weighted_inverse_loss',

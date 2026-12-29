@@ -21,9 +21,9 @@ theorem modeFrequency_update_sub (s : Finset ℕ) (k : ℕ → ℤ) (ξ : ℕ �
       intro j _
       by_cases h : j = i
       · subst j
-        simp only [Function.update_self, if_pos rfl]
+        simp only [Function.update_self, if_true]
         ring
-      · simp [Function.update_of_ne h,h]
+      · simp [h]
     _ = _ := by simp [hi]
 
 theorem marked_term_eq_cutoff (s : Finset ℕ) (k : ℕ → ℤ) {i : ℕ} (hi : i ∈ s) :
@@ -41,7 +41,7 @@ theorem marked_term_eq_cutoff (s : Finset ℕ) (k : ℕ → ℤ) {i : ℕ} (hi :
       (Finset.mul_prod_erase _ _ hi).symm
     _ = ((index i)^8 / |(k i:ℝ)|) * ∏ j ∈ s, ordinaryWeight j (k j) := by
       rw [hrow,← Finset.mul_prod_erase s (fun j => ordinaryWeight j (k j)) hi]
-      simp only [rowWeight,if_pos rfl,markedWeight]
+      simp only [rowWeight,if_true,markedWeight]
       ring
     _ = _ := by
       rw [hord]
@@ -71,8 +71,8 @@ theorem resonance_slice_width (s : Finset ℕ) (k : ℕ → ℤ) (ξ : ℕ → �
   change (A/J) * |u-v| ≤ 2*γ/D at htriangle
   have hclear : |u-v| * A ≤ (2*γ/D) * J := by
     apply (div_le_iff₀ hJ).mp
-    convert htriangle using 1
-    ring
+    rw [mul_comm |u-v| A, ← div_mul_eq_mul_div]
+    exact htriangle
   calc
     _ ≤ ((2*γ/D)*J)/A := (le_div_iff₀ hA).mpr hclear
     _ = _ := by
