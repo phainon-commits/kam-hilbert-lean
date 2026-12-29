@@ -22,7 +22,8 @@ theorem target_solution_unique41 {B : ℝ} (hB : ∀ b, |f b| ≤ B)
   have hLip (t : ℝ) : LipschitzWith C (target41 m ε f (a t)) := by
     apply lipschitzWith_iff_dist_le_mul.mpr
     intro x y
-    simpa only [dist_eq_norm] using target41_bound hB m ε (a t) x y
+    rw [dist_eq_norm, dist_eq_norm]
+    exact target41_bound hB m ε (a t) x y
   exact ODE_solution_unique_univ (v := fun t => target41 m ε f (a t))
     (s := fun _ => Set.univ) (fun t => (hLip t).lipschitzOnWith)
     (fun t => ⟨hu t,Set.mem_univ _⟩) (fun t => ⟨hv t,Set.mem_univ _⟩) h₀

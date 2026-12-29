@@ -233,7 +233,6 @@ theorem contract (hC : C.Certified) (n : ℕ) (hq : S.offset n ≤ C.z)
     _ = _ := by
       unfold Budget.rate
       field_simp [(sub_pos.mpr hC.H_lt).ne']
-      all_goals ring
 
 private theorem half_pow_le_one (n : ℕ) : (1/2:ℝ)^n ≤ 1 := by
   simpa only [one_pow] using (pow_le_pow_left₀ (by norm_num) (by norm_num : (1/2:ℝ) ≤ 1) n)
@@ -292,6 +291,7 @@ theorem simultaneous (hC : C.Certified) :
       · exact ih i (by omega)
   exact fun n => hall n n le_rfl
 
+include S in
 theorem counterterm_majorant (hC : C.Certified) (n : ℕ) :
     ‖ζ n‖ ≤ (C.p/C.a)*C.rate^n := by
   have hn := S.simultaneous hC n

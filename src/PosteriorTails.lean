@@ -43,15 +43,18 @@ theorem generator_tail (hC : C.Certified) :
   unfold Budget.H
   ring
 
+include S in
 theorem norm_counterterm_tail (hC : C.Certified) :
     Summable (fun n => ‖ζ n‖) ∧
       ∀ n, (∑' j : ℕ, ‖ζ (j+n)‖) ≤ (C.p/C.a)*C.rate^n/(1-C.rate) :=
   geometric_tail (Budget.rate_nonneg hC) (Budget.rate_lt_one hC)
     (fun _ => norm_nonneg _) (S.counterterm_majorant hC)
 
+include S in
 theorem counterterm_summable [CompleteSpace A] (hC : C.Certified) : Summable ζ :=
   (S.norm_counterterm_tail hC).1.of_norm
 
+include S in
 theorem counterterm_tail [CompleteSpace A] (hC : C.Certified) (n : ℕ) :
     ‖∑' j : ℕ, ζ (j+n)‖ ≤ C.T*C.rate^n := by
   obtain ⟨hs,ht⟩ := S.norm_counterterm_tail hC
@@ -61,11 +64,11 @@ theorem counterterm_tail [CompleteSpace A] (hC : C.Certified) (n : ℕ) :
     _ ≤ (C.p/C.a)*C.rate^n/(1-C.rate) := ht n
     _ = _ := by
       unfold Budget.T
-      field_simp [C.a_pos.ne', (sub_pos.mpr (Budget.rate_lt_one hC)).ne']
-      all_goals ring
+      rw [div_mul_eq_mul_div, div_div, div_mul_eq_mul_div]
 
 def correction (star : A) (ζ : ℕ → A) : A := star + ∑' n : ℕ, ζ n
 
+include S in
 theorem correction_tail_identity [CompleteSpace A] (hC : C.Certified) (star : A) (n : ℕ) :
     correction star ζ - (star + ∑ j ∈ Finset.range n, ζ j) = ∑' j : ℕ, ζ (j+n) := by
   have hsum := (S.counterterm_summable hC).sum_add_tsum_nat_add n
@@ -76,6 +79,7 @@ theorem correction_tail_identity [CompleteSpace A] (hC : C.Certified) (star : A)
       rw [← hsum, add_assoc]
     _ = _ := add_sub_cancel_left _ _
 
+include S in
 theorem correction_le [CompleteSpace A] (hC : C.Certified) (star : A) :
     ‖correction star ζ-star‖ ≤ C.T := by
   simpa only [Finset.range_zero,Finset.sum_empty,add_zero,pow_zero,mul_one] using

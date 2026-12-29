@@ -11,12 +11,15 @@ open KAMGeneral.Band KAMGeneral.Divisor KAMInfinite Filter Topology
 variable {d : ℕ} {Ω : Frequency d} {δ γ γ₀ h e μ m ε : ℝ} {f : Frequency d → ℝ}
   {c : Chain40 Ω δ γ γ₀ h e}
 
+set_option maxHeartbeats 800000 in
 private theorem target_joint_continuous41 (hf : Continuous f) :
     Continuous (fun z : Point40 d => target41 m ε f z.1 z.2) := by
   have hd : Continuous (fun z : Point40 d => (speed39 m 0,(0:ℝ),4*m*ε*f z.1,(0:ℝ))) :=
     continuous_const.prodMk (continuous_const.prodMk
       ((continuous_const.mul (hf.comp continuous_fst)).prodMk continuous_const))
-  exact rowField41_continuous.comp (hd.prodMk continuous_snd)
+  have hp := hd.prodMk (continuous_snd : Continuous (fun z : Point40 d => z.2))
+  have hcomp := rowField41_continuous.comp hp
+  simpa only [Function.comp_def, target41] using! hcomp
 
 theorem Original40.angular_finite41 (o : Original40 c μ m ε f) (hf : Differentiable ℝ f)
     {b : Frequency d} {x : Pair25} (hz : Shell40 m (b,x)) (n : ℕ) (s : ℝ) :
