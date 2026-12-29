@@ -55,6 +55,44 @@ def obj(m):
     return work/groups[m]/(m.replace('.','/')+'.olean')
 def object_map(g):
     return {m:sha(obj(m)) for m in order if groups[m]==g}
+def compile_one(m):
+    target=obj(m)
+    target.parent.mkdir(exist_ok=True,parents=True)
+    try:
+        run(lean+['-R',groups[m],'-o',target,files[m]],ev/(m+'.log'))
+    except SystemExit:
+        return False
+    assert target.stat().st_size>0
+    return True
+def compile_group(g):
+    # Wait for each dependency before launching importers.
+    from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+    members={k for k in order if groups[k]==g}
+    pending={m:deps[m] & members for m in order if m in members}
+    failed,blocked,done=set(),set(),set()
+    limit=2 if g=='src' else 1
+    running={}
+    with ThreadPoolExecutor(max_workers=limit) as pool:
+        while pending or running:
+            for m,req in list(pending.items()):
+                if req & (failed | blocked):
+                    blocked.add(m)
+                    del pending[m]
+                    print('BLOCKED',m)
+                elif len(running)<limit and req<=done:
+                    running[pool.submit(compile_one,m)]=m
+                    del pending[m]
+            if not running:
+                assert not pending, pending
+                break
+            for future in wait(running,return_when=FIRST_COMPLETED).done:
+                m=running.pop(future)
+                ok=future.result()
+                (done if ok else failed).add(m)
+                print('BUILT' if ok else 'FAILED',m)
+    if failed or blocked:
+        sys.exit('failed: '+str(sorted(failed))+'; blocked: '+str(sorted(blocked)))
+    assert done==members
 def build(g):
     dest=work/g
     dest.mkdir(exist_ok=True,parents=True)
@@ -64,25 +102,7 @@ def build(g):
         assert record['objects']==object_map(g) and record['sources']==base_hashes
         print('REUSED under source hash',len(record['objects']),'base modules')
     else:
-        failed,blocked=set(),set()
-        for m in order:
-            if groups[m]!=g: continue
-            if deps[m] & (failed|blocked):
-                blocked.add(m)
-                print('BLOCKED',m)
-                continue
-            target=obj(m)
-            target.parent.mkdir(exist_ok=True,parents=True)
-            try:
-                run(lean+['-R',g,'-o',target,files[m]],ev/(m+'.log'))
-            except SystemExit:
-                failed.add(m)
-                print('FAILED',m)
-                continue
-            assert target.stat().st_size>0
-            print('BUILT',m)
-        if failed or blocked:
-            sys.exit('failed: '+str(sorted(failed))+'; blocked: '+str(sorted(blocked)))
+        compile_group(g)
         record={'sources':{f.as_posix():sha(f) for m,f in files.items() if groups[m]==g},'objects':object_map(g)}
         manifest.write_text(json.dumps(record,indent=2))
     (ev/(g+'-objects.json')).write_bytes(manifest.read_bytes())
@@ -93,12 +113,23 @@ def audit():
         'Wiener40.original','Original40.velocity41','Original40.finite_follow41',
         'Original40.orbit41','Original40.perturbed41_deriv','ReducedFlow41',
         'Wiener40.original_flow41','double40_original_flow41',
+        'Wiener40.kam41','double40_kam41','Return41',
+        'Chain40.fullInvariantTorus41_through','Chain40.fullTorusEmbed41_eq_iff',
+        'Chain40.fullTorusFlow41_add_on_image','ReducedFlow41.fullTorus41_orbit',
+        'Chain40.disjointTorus41_embedding','Chain40.overlapTorus41_embedding',
+        'Chain40.disjointTorus41_equivariant','Chain40.overlapTorus41_equivariant',
         'Original40.angular_deriv41','Original40.graph_equation41',
         'Original40.perturbed41_unique','Chain40.perturbed41_continuous',
         'ReducedFlow41.spatialOrbit41_massPhase','ReducedFlow41.trainSpatialOrbit41_coord',
         'Wiener40.fullSpatialFlows41','double40_fullSpatialFlows41',
         'Chain40.torusEmbed41_closed','Chain40.torusEmbed41_invariant',
         'Chain40.invariantTorus41_through','Original40.torus_orbit41']]
+    targets+=['KAMModeSums.'+name for name in [
+        'mode_log_growth','mode_exponential_growth','mode_loss_growth',
+        'resonance_slice_width','lattice_finset_weight_bound','lattice_cutoff_sum']]
+    targets+=['KAMCountable.'+name for name in [
+        'reserve_finite_series','Steps.simultaneous_bootstrap','Steps.correction_tail',
+        'scheduled_coefficients','stripLoss_summable','weighted_inverse_loss']]
     targets+=['KAMSpin.'+name for name in [
         'reduced_rates','mean_normalComponent','automaticReduction_hamiltonian',
         'correction_residual','quadratic_bootstrap','resonance_no_crossing']]
@@ -117,6 +148,7 @@ def audit():
         if job=='Audit':
             script=script.replace('import KAMReturn','import KAMFlow')
             script+='\n#print KAMDrift.MatrixNF.ReducedFlow41\n'
+            script+='#print KAMDrift.MatrixNF.Return41\n'
             for t in targets: script+='#check '+t+'\n#print axioms '+t+'\n'
             flags=[path]
         else:

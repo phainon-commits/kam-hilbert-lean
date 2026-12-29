@@ -91,13 +91,32 @@ theorem commonPair41_target (L : Space25 →ₗ[ℂ] Space25)
     commonPair41 L (target41 m ε f b x) = target41 m ε f b (commonPair41 L x) :=
   commonPair41_rowField L _ _ _ _ x
 
-set_option maxHeartbeats 2000000 in
-theorem target41_joint_continuous (m ε : ℝ) (hf : Continuous f) :
-    Continuous (fun z : Point40 d => target41 m ε f z.1 z.2) := by
-  have hd : Continuous (fun z : Point40 d => (speed39 m 0, (0 : ℝ), 4 * m * ε * f z.1, (0 : ℝ))) :=
+theorem target41_along_continuous {X : Type*} [TopologicalSpace X]
+    (m ε : ℝ) (hf : Continuous f) {b : X → Frequency d} {x : X → Pair25}
+    (hb : Continuous b) (hx : Continuous x) :
+    Continuous (fun s => target41 m ε f (b s) (x s)) := by
+  have hfb : Continuous (fun s => f (b s)) := hf.comp hb
+  have hcoeff : Continuous (fun s => (speed39 m 0, (0 : ℝ), 4 * m * ε * f (b s), (0 : ℝ))) :=
     continuous_const.prodMk (continuous_const.prodMk
-      ((continuous_const.mul (hf.comp continuous_fst)).prodMk continuous_const))
-  exact rowField41_continuous.comp (hd.prodMk continuous_snd)
+      ((continuous_const.mul hfb).prodMk continuous_const))
+  have harg := hcoeff.prodMk hx
+  have hfield := rowField41_continuous.comp harg
+  simpa only [Function.comp_def, target41] using! hfield
+
+theorem target41_joint_continuous (m ε : ℝ) (hf : Continuous f) :
+    Continuous (fun z : Point40 d => target41 m ε f z.1 z.2) :=
+  target41_along_continuous m ε hf
+    (continuous_fst : Continuous (fun z : Point40 d => z.1))
+    (continuous_snd : Continuous (fun z : Point40 d => z.2))
+
+theorem target41_row_continuous {X : Type*} [TopologicalSpace X]
+    (m ε : ℝ) (hf : Continuous f) {b : X → Frequency d} {x : X → Pair25}
+    (hb : Continuous b) (hx : Continuous x) (j : Fin 2) :
+    Continuous (fun s => target41 m ε f (b s) (x s) j) := by
+  have hfield := target41_along_continuous m ε hf hb hx
+  have heval : Continuous (fun y : Pair25 => y j) := continuous_apply j
+  have hrow := heval.comp hfield
+  simpa only [Function.comp_def] using! hrow
 
 def rotateRIsometry41 (a : ℕ → ℝ) (t : ℝ) : Space25 →ₗᵢ[ℂ] Space25 where
   toLinearMap := {
@@ -245,7 +264,6 @@ theorem restoreSpatial41_deriv (a : ℕ → ℝ) (w : ℝ) {y : ℝ → Point40 
   rw [spatialVelocity41_eq]
   exact unframe p (u := fun s => x s j) (v := fun s => r s j) hframe k
 
-set_option maxHeartbeats 2000000 in
 /-- Removing the diagonal phase recovers a strong Hilbert derivative from only
 coordinatewise derivatives of a continuous spatial orbit. -/
 theorem spatialToReduced41_deriv (a : ℕ → ℝ) (w : ℝ)
@@ -259,11 +277,7 @@ theorem spatialToReduced41_deriv (a : ℕ → ℝ) (w : ℝ)
   apply hasDerivAt_pi.mpr
   intro j
   let r : ℝ → Space25 := fun s => target41 m ε f (b s) (x s) j
-  have hpair : Continuous (fun s : ℝ => (b s,x s)) := hb.prodMk hx
-  have htarget : Continuous (fun s : ℝ => target41 m ε f (b s) (x s)) :=
-    (target41_joint_continuous (f := f) m ε hf).comp hpair
-  have heval : Continuous (fun y : Pair25 => y j) := continuous_apply j
-  have hr : Continuous r := heval.comp htarget
+  have hr : Continuous r := target41_row_continuous m ε hf hb hx j
   have he (s : ℝ) (k : ℕ) : HasDerivAt (fun q => x q j k)
       (r s k - symbol (a k-w) * x s j k) s := by
     simpa only [spatialVelocity41_eq, r] using hsite s j k
@@ -361,6 +375,24 @@ theorem Train26.act_shell41 (T : Train26 d) (b : Frequency d) (x : Pair25) :
   let L : Space25 →ₗᵢ[ℂ] Space25 := ⟨(T.top (base25 b)).toLinearMap, T.top_norm (base25 b)⟩
   exact commonPair41_shell L b x
 
+theorem Train26.act_target41 (T : Train26 d) (p : Ang25 d) (m ε : ℝ)
+    (f : Frequency d → ℝ) (b : Frequency d) (x : Pair25) (j : Fin 2) :
+    T.top p (target41 m ε f b x j) = target41 m ε f b (T.act p x) j := by
+  have hpair (y : Pair25) : commonPair41 (T.top p).toLinearMap y = T.act p y := by
+    funext l
+    simp only [commonPair41_apply, T.act_apply]
+  have hc := congrFun (commonPair41_target (T.top p).toLinearMap m ε f b x) j
+  simpa only [hpair, T.act_apply] using! hc
+
+theorem Train26.undo_target41 (T : Train26 d) (p : Ang25 d) (m ε : ℝ)
+    (f : Frequency d → ℝ) (b : Frequency d) (x : Pair25) (j : Fin 2) :
+    T.bottom p (target41 m ε f b x j) = target41 m ε f b (T.undo p x) j := by
+  have hpair (y : Pair25) : commonPair41 (T.bottom p).toLinearMap y = T.undo p y := by
+    funext l
+    simp only [commonPair41_apply, T.undo_apply]
+  have hc := congrFun (commonPair41_target (T.bottom p).toLinearMap m ε f b x) j
+  simpa only [hpair, T.undo_apply] using! hc
+
 /-- The new common bounded term is the controlled drift of the train conjugated
 from input to output coordinates. -/
 def trainSpatialVelocity41 (H : Control28 T a Ω) (w m ε : ℝ)
@@ -368,7 +400,17 @@ def trainSpatialVelocity41 (H : Control28 T a Ω) (w m ε : ℝ)
   spatialVelocity41 a w m ε f b x j k +
     T.top (base25 b) (H.total (base25 b) (T.bottom (base25 b) (x j))) k
 
-set_option maxHeartbeats 2000000 in
+private theorem Control28.spatial_forward_velocity41 (H : Control28 T a Ω) (w m ε : ℝ)
+    (f : Frequency d → ℝ) (b : Frequency d) (x : Pair25) (j : Fin 2) (k : ℕ) :
+    let p := base25 b
+    free27 a (T.top p (x j)) k +
+        T.top p (symbol w • x j + target41 m ε f b x j + H.total p (x j)) k =
+      trainSpatialVelocity41 H w m ε f b (T.act p x) j k := by
+  dsimp only
+  simp only [trainSpatialVelocity41, spatialVelocity41, T.act_apply, T.bottom_top,
+    map_add, map_smul, T.act_target41, lp.coeFn_add, lp.coeFn_smul, Pi.add_apply,
+    Pi.smul_apply, smul_eq_mul, add_assoc]
+
 theorem Control28.spatial_forward41 (H : Control28 T a Ω) (w : ℝ) (b : Frequency d)
     (hf : Continuous f) {x : ℝ → Pair25} (hx : Continuous x)
     (hsite : ∀ t j k, HasDerivAt (fun s => x s j k)
@@ -378,40 +420,43 @@ theorem Control28.spatial_forward41 (H : Control28 T a Ω) (w : ℝ) (b : Freque
       (trainSpatialVelocity41 H w m ε f (angle41 Ω b t)
         (T.act (base25 (angle41 Ω b t)) (x t)) j k) t := by
   let q : ℝ → Frequency d := angle41 Ω b
-  let p : Ang25 d := base25 (q t)
   let v : ℝ → Space25 := fun s => symbol w • x s j + target41 m ε f (q s) (x s) j
   have hq : Continuous q :=
     continuous_iff_continuousAt.mpr fun s => (angle41_deriv Ω b s).continuousAt
   have hxj : Continuous (fun s => x s j) := (continuous_apply j).comp hx
   have hphase : Continuous (fun s : ℝ => symbol w • x s j) :=
     (continuous_const (y := symbol w)).smul hxj
-  have hpair : Continuous (fun s : ℝ => (q s,x s)) := hq.prodMk hx
-  have htarget : Continuous (fun s : ℝ => target41 m ε f (q s) (x s)) :=
-    (target41_joint_continuous (f := f) m ε hf).comp hpair
-  have heval : Continuous (fun y : Pair25 => y j) := continuous_apply j
-  have hv : Continuous v := hphase.add (heval.comp htarget)
+  have hrow := target41_row_continuous m ε hf hq hx j
+  have hv : Continuous v := hphase.add hrow
   have he (s : ℝ) (i : ℕ) : HasDerivAt (fun u => x u j i)
       (free27 a (x s j) i + v s i) s := by
     simpa only [v, q, spatialVelocity41, lp.coeFn_add, lp.coeFn_smul, Pi.add_apply,
       Pi.smul_apply, smul_eq_mul, add_assoc] using hsite s j i
   have hd := H.forward_coord b (fun s => x s j) v hxj hv he t k
-  have hcomm : T.top p (target41 m ε f (q t) (x t) j) =
-      target41 m ε f (q t) (T.act p (x t)) j :=
-    congrFun (commonPair41_target (T.top p).toLinearMap m ε f (q t) (x t)) j
-  have hr : free27 a (T.top p (x t j)) k +
-        T.top p (v t + H.total p (x t j)) k =
-      trainSpatialVelocity41 H w m ε f (q t) (T.act p (x t)) j k := by
-    change free27 a (T.top p (x t j)) k + T.top p (v t + H.total p (x t j)) k =
-      free27 a (T.top p (x t j)) k + symbol w * T.top p (x t j) k +
-        target41 m ε f (q t) (T.act p (x t)) j k +
-        T.top p (H.total p (T.bottom p (T.top p (x t j)))) k
-    simp only [v, T.bottom_top, map_add, map_smul, hcomm, lp.coeFn_add, lp.coeFn_smul,
-      Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    ring
-  change HasDerivAt (fun s => T.act (base25 (angle41 Ω b s)) (x s) j k)
-    (free27 a (T.top p (x t j)) k + T.top p (v t + H.total p (x t j)) k) t at hd
+  have hr := H.spatial_forward_velocity41 w m ε f (q t) (x t) j k
+  dsimp only [q, angle41] at hr
+  dsimp only [q, angle41, v] at hd
   rw [hr] at hd
-  exact hd
+  simpa only [angle41, T.act_apply] using! hd
+
+theorem base25_continuous41 : Continuous (base25 : Frequency d → Ang25 d) := by
+  apply continuous_pi
+  intro k
+  have hk : Continuous (fun b : Frequency d => b k) := continuous_apply k
+  have he := Circle.exp.continuous.comp hk
+  simpa only [Function.comp_def, base25] using! he
+
+theorem trainAlong41_continuous {X : Type*} [TopologicalSpace X]
+    {F : State25 d → Pair25} (hF : Continuous F) {x : X → Point40 d} (hx : Continuous x) :
+    Continuous (fun t => ((x t).1, F (base25 (x t).1, (x t).2))) := by
+  have hfst : Continuous (fun t => (x t).1) := continuous_fst.comp hx
+  have hsnd : Continuous (fun t => (x t).2) := continuous_snd.comp hx
+  have hp : Continuous (fun t => base25 (x t).1) := base25_continuous41.comp hfst
+  have harg : Continuous (fun t => ((base25 (x t).1, (x t).2) : State25 d)) :=
+    hp.prodMk hsnd
+  have hF' := hF.comp harg
+  have hr := hfst.prodMk hF'
+  simpa only [Function.comp_def] using! hr
 
 /-- Apply the train along the actual external angle of the restored orbit. -/
 def Chain40.trainSpatialOrbit41 (c : Chain40 Ω δ γ γ₀ h e) (hh : 0 < h)
@@ -432,23 +477,13 @@ theorem ReducedFlow41.trainSpatialOrbit41_gram {hh : 0 < h}
       ⟪z.2 j, z.2 l⟫_ℂ :=
   ((r.trainSpatialOrbit41_shell T a w hz t).gram41 j l).trans (hz.gram41 j l).symm
 
-set_option maxHeartbeats 2000000 in
 theorem ReducedFlow41.trainSpatialOrbit41_continuous {hh : 0 < h}
     (r : ReducedFlow41 c hh m ε f) (T : Train26 d) (a : ℕ → ℝ) (w : ℝ)
     {z : Point40 d} (hz : Shell40 m z) :
     Continuous (c.trainSpatialOrbit41 hh T a w m z) := by
-  let x := c.spatialOrbit41 hh a w m z
-  have hx : Continuous x := r.spatialOrbit41_continuous a w hz
-  have ha (s : ℝ) : (x s).1 = angle41 Ω z.1 s := c.spatialOrbit41_angle hh a w m z s
-  have hp : Continuous (fun s : ℝ => base25 (x s).1) := by
-    simp only [ha]
-    exact cont25_base Ω z.1
-  have hfst : Continuous (fun s : ℝ => (x s).1) := continuous_fst.comp hx
-  have hsnd : Continuous (fun s : ℝ => (x s).2) := continuous_snd.comp hx
-  have hpair : Continuous (fun s : ℝ => (base25 (x s).1,(x s).2)) := hp.prodMk hsnd
-  have hact : Continuous (fun s : ℝ => T.act (base25 (x s).1) (x s).2) :=
-    T.act_cont.comp hpair
-  exact hfst.prodMk hact
+  have hx := r.spatialOrbit41_continuous a w hz
+  have hc := trainAlong41_continuous T.act_cont hx
+  simpa only [Chain40.trainSpatialOrbit41] using! hc
 
 theorem ReducedFlow41.trainSpatialOrbit41_coord {hh : 0 < h}
     (r : ReducedFlow41 c hh m ε f) (H : Control28 T a Ω) (w : ℝ) (hf : Continuous f)

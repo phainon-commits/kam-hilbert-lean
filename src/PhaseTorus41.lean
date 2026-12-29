@@ -29,8 +29,10 @@ theorem Shell40.had_mass41 (hz : Shell40 m (b,x)) (j : Fin 2) :
     rw [← beat38_real_torus,had40_re]
     exact hz.2.1
   fin_cases j
-  · linarith only [hsum,hdiff]
-  · linarith only [hsum,hdiff]
+  · change mass21 (had40 x) 0 = m/2
+    linarith only [hsum,hdiff]
+  · change mass21 (had40 x) 1 = m/2
+    linarith only [hsum,hdiff]
 
 theorem Shell40.had_ne_zero41 (hz : Shell40 m (b,x)) (hm : 0 < m) (j : Fin 2) :
     had40 x j ≠ 0 := by
@@ -83,7 +85,9 @@ theorem hadPhase_continuous41 (x : Pair25) : Continuous (hadPhase41 x) := by
   apply had40L.continuous.comp
   apply continuous_pi
   intro j
-  exact (continuous_subtype_val.comp (continuous_apply j)).smul continuous_const
+  have hc : Continuous (fun z : Circle => (z : ℂ)) := continuous_subtype_val
+  have hj : Continuous (fun p : Ang25 2 => p j) := continuous_apply j
+  exact (hc.comp hj).smul (continuous_const (y := had40 x j))
 
 theorem Shell40.hadPhase_injective41 (hz : Shell40 m (b,x)) (hm : 0 < m) :
     Function.Injective (hadPhase41 x) := by
@@ -100,10 +104,10 @@ theorem Shell40.hadPhase_injective41 (hz : Shell40 m (b,x)) (hm : 0 < m) :
 private theorem phaseRate_scaled41 {m : ℝ} (hm : 0 < m) (δ t : ℝ) (j : Fin 2) :
     (-δ/(4*m)*t)*(sign39 j*(m/2)) = phaseRate41 δ j*t := by
   fin_cases j
-  · simp only [sign39,phaseRate41,Matrix.cons_val_zero]
+  · change (-δ/(4*m)*t)*(4*(m/2)) = (-δ/2)*t
     field_simp [hm.ne']
     all_goals ring
-  · simp only [sign39,phaseRate41,Matrix.cons_val_one]
+  · change (-δ/(4*m)*t)*((-4)*(m/2)) = (δ/2)*t
     field_simp [hm.ne']
     all_goals ring
 

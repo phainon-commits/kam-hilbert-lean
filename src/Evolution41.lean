@@ -29,7 +29,7 @@ private theorem translate_deriv (t s : ℝ) : HasDerivAt (fun u : ℝ => u+t) 1 
 
 theorem shift (r : CoordinateSolution41 Ω V x) (t : ℝ) :
     CoordinateSolution41 Ω V (fun s => x (s+t)) where
-  continuous := r.continuous.comp (continuous_id.add continuous_const)
+  continuous := r.continuous.comp (continuous_id.add (continuous_const (y := t)))
   angle s := by
     simpa only [Function.comp_def, one_smul] using
       (r.angle (s+t)).scomp s (translate_deriv t s)
@@ -161,7 +161,15 @@ theorem Chain40.trainEvolution41_zero (c : Chain40 Ω δ γ γ₀ h e)
   rw [c.spatialOrbit41_zero, T.encodeSpatial41_decodeSpatial41]
 
 
-set_option maxHeartbeats 2000000 in
+private theorem Control28.spatial_reverse_velocity41 (H : Control28 T a Ω) (w m ε : ℝ)
+    (f : Frequency d → ℝ) (b : Frequency d) (y : Pair25) (j : Fin 2) :
+    let p := base25 b
+    T.bottom p (symbol w • y j + target41 m ε f b y j +
+        T.top p (H.total p (T.bottom p (y j)))) - H.total p (T.bottom p (y j)) =
+      symbol w • T.bottom p (y j) + target41 m ε f b (T.undo p y) j := by
+  dsimp only
+  simp only [map_add, map_smul, T.bottom_top, T.undo_target41, add_sub_cancel_right]
+
 /-- Remove the common train from a continuous solution of its site equations.
 The controlled drift cancels in the inverse coordinate formula. -/
 theorem Control28.spatial_reverse41 (H : Control28 T a Ω) (w : ℝ) (b : Frequency d)
@@ -187,33 +195,22 @@ theorem Control28.spatial_reverse41 (H : Control28 T a Ω) (w : ℝ) (b : Freque
     (H.total_cont.comp hp).clm_apply hbottom
   have htop : Continuous (fun s => T.top (p s) (H.total (p s) (T.bottom (p s) (y s j)))) :=
     (T.top_cont.comp hp).clm_apply htotal
-  have hpair : Continuous (fun s : ℝ => (q s,y s)) := hq.prodMk hy
-  have hfield : Continuous (fun s : ℝ => target41 m ε f (q s) (y s)) :=
-    (target41_joint_continuous (f := f) m ε hf).comp hpair
-  have heval : Continuous (fun x : Pair25 => x j) := continuous_apply j
+  have hfield := target41_row_continuous m ε hf hq hy j
   have hphase : Continuous (fun s : ℝ => symbol w • y s j) :=
     (continuous_const (y := symbol w)).smul hyj
-  have hv : Continuous v := (hphase.add (heval.comp hfield)).add htop
+  have hv : Continuous v := (hphase.add hfield).add htop
   have he (s : ℝ) (i : ℕ) : HasDerivAt (fun u => y u j i)
       (free27 a (y s j) i + v s i) s := by
     simpa only [v, p, q, trainSpatialVelocity41, spatialVelocity41, lp.coeFn_add,
       lp.coeFn_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul, add_assoc] using hsite s j i
   have hd := H.reverse_coord b (fun s => y s j) v hyj hv he t k
-  have hcomm : T.bottom (p t) (target41 m ε f (q t) (y t) j) =
-      target41 m ε f (q t) (T.undo (p t) (y t)) j :=
-    congrFun (commonPair41_target (T.bottom (p t)).toLinearMap m ε f (q t) (y t)) j
-  have hcancel :
-      T.bottom (p t) (v t) - H.total (p t) (T.bottom (p t) (y t j)) =
-        symbol w • T.bottom (p t) (y t j) + target41 m ε f (q t) (T.undo (p t) (y t)) j := by
-    simp only [v, map_add, map_smul, T.bottom_top, hcomm, add_sub_cancel_right]
-  change HasDerivAt (fun s => T.undo (base25 (angle41 Ω b s)) (y s) j k)
-    (free27 a (T.bottom (p t) (y t j)) k +
-      (T.bottom (p t) (v t) - H.total (p t) (T.bottom (p t) (y t j))) k) t at hd
+  have hcancel := H.spatial_reverse_velocity41 w m ε f (q t) (y t) j
+  dsimp only [q, angle41] at hcancel
+  dsimp only [v, p, q, angle41] at hd
   rw [hcancel] at hd
-  simpa only [spatialVelocity41, Train26.undo_apply, lp.coeFn_add, lp.coeFn_smul,
-    Pi.add_apply, Pi.smul_apply, smul_eq_mul, add_assoc] using hd
+  simpa only [spatialVelocity41, angle41, T.undo_apply, lp.coeFn_add, lp.coeFn_smul,
+    Pi.add_apply, Pi.smul_apply, smul_eq_mul, add_assoc] using! hd
 
-set_option maxHeartbeats 2000000 in
 theorem CoordinateSolution41.decodeTrain {x : ℝ → Point40 d}
     (H : Control28 T a Ω) (w : ℝ) (hf : Continuous f)
     (hx : CoordinateSolution41 Ω (trainSpatialVelocity41 H w m ε f) x)
@@ -221,18 +218,9 @@ theorem CoordinateSolution41.decodeTrain {x : ℝ → Point40 d}
     CoordinateSolution41 Ω (spatialVelocity41 a w m ε f)
       (fun t => T.decodeSpatial41 (x t)) := by
   have hangle := hx.angle_eq hx₀
-  have hpEq :
-      (fun t => base25 (x t).1) = fun t => base25 (angle41 Ω z.1 t) :=
-    funext fun t => congrArg base25 (congrFun hangle t)
-  have hp : Continuous (fun t => base25 (x t).1) := by
-    rw [hpEq]
-    exact cont25_base Ω z.1
-  have hfst : Continuous (fun t : ℝ => (x t).1) := continuous_fst.comp hx.continuous
-  have hsnd : Continuous (fun t : ℝ => (x t).2) := continuous_snd.comp hx.continuous
-  have hpair : Continuous (fun t : ℝ => (base25 (x t).1,(x t).2)) := hp.prodMk hsnd
-  have hbottom : Continuous (fun t : ℝ => T.undo (base25 (x t).1) (x t).2) :=
-    T.undo_cont.comp hpair
-  have hu : Continuous (fun t => T.decodeSpatial41 (x t)) := hfst.prodMk hbottom
+  have hc := trainAlong41_continuous T.undo_cont hx.continuous
+  have hu : Continuous (fun t => T.decodeSpatial41 (x t)) := by
+    simpa only [Train26.decodeSpatial41] using! hc
   have hsite (t : ℝ) (j : Fin 2) (k : ℕ) :
       HasDerivAt (fun s => (x s).2 j k)
         (trainSpatialVelocity41 H w m ε f (angle41 Ω z.1 t) (x t).2 j k) t := by
