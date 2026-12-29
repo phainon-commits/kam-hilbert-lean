@@ -95,8 +95,9 @@ private theorem insertSupport_update {n : ℕ} {s : Finset ℕ} (e : Fin (n+1) �
   by_cases hji : j = (e p).1
   · subst j
     rw [Function.update_self]
-    simp only [extendSupport,dif_pos (e p).property,insertSupport_apply,
-      Equiv.symm_apply_apply,Fin.insertNth_apply_same]
+    rw [extendSupport,dif_pos (e p).property]
+    change insertSupport e p (u,r) (e p) = u
+    rw [insertSupport_apply,e.symm_apply_apply,Fin.insertNth_apply_same]
   · rw [Function.update_of_ne hji]
     by_cases hj : j ∈ s
     · simp only [extendSupport,dif_pos hj,insertSupport_apply]
