@@ -163,6 +163,7 @@ def audit():
         'Numerical.cast_grid','Numerical.negative_curvature','Numerical.pointwise_certificate',
         'TailBudget.derivatives','TailBudget.shape','TailBudget.simple_fold','TailBudget.two_masses',
         'TailBudget.quantitative_two_masses']]
+    targets+=["KAMDrift.MatrixNF.Chain40.undo_displacement","KAMDrift.MatrixNF.Return41.tracks_first_phase","KAMDrift.MatrixNF.Return41.same_mass_same_label","KAMWinding.pellGap_uniform_divisors","KAMWinding.pellGap_mem_lattice","KAMWinding.pellGap_tendsto_zero"]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))

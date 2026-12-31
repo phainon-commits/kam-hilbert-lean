@@ -1,4 +1,6 @@
 import Return41
+import WindingNear
+import WindingPell
 import EffectiveTorus41
 import Countable
 import ModeSums
