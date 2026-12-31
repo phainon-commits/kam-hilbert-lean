@@ -50,7 +50,7 @@ theorem Chain40.undo_displacement (c : Chain40 Ω δ γ γ₀ h e) (hh : 0 < h)
     _ = Real.sqrt m * (24*a) := by
       rw [abs_of_pos (by positivity : 0 < (4*m)⁻¹),pow_succ,Real.sq_sqrt hm.le]
       field_simp
-      <;> ring
+      ring
     _ ≤ Real.sqrt m / 16 := by
       rw [div_eq_mul_one_div]
       exact mul_le_mul_of_nonneg_left (by change a ≤ _ at hcost; linarith) (by positivity)
@@ -98,7 +98,8 @@ theorem Return41.tracks_first_phase (H : Return41 c hh μ m ε f)
   rw [hu,hy.free_first_phase hm,norm_sub_rev] at h₂
   calc
     _ ≤ ‖had40 z.2 0 - w • had40 y 0‖ + ‖w • had40 y 0 - w • had40 x 0‖ :=
-      norm_sub_le _ _ _
+      by simpa only [dist_eq_norm] using
+        (dist_triangle (had40 z.2 0) (w • had40 y 0) (w • had40 x 0))
     _ ≤ Real.sqrt m / 8 + Real.sqrt m / 8 := by
       refine add_le_add h₂ ?_
       rw [← smul_sub,norm_smul,show ‖w‖ = 1 by exact Circle.norm_coe _,one_mul]
@@ -111,7 +112,7 @@ private theorem opposite_time {δ τ : ℝ} (h : δ ≠ τ) :
   have he : -τ/2*t = -δ/2*t + Real.pi := by
     dsimp only [t]
     field_simp [sub_ne_zero.mpr h]
-    <;> ring
+    ring
   refine ⟨t,?_⟩
   rw [he,Circle.exp_add,Circle.coe_mul,Circle.coe_exp Real.pi,
     Complex.exp_pi_mul_I,mul_neg_one]
@@ -120,7 +121,8 @@ private theorem cannot_track_opposites {x y : Space25} {m : ℝ}
     (hm : 0 < m) (hx : ‖x‖^2 = m/2) (w : Circle)
     (h : ‖y - (w : ℂ) • x‖ ≤ Real.sqrt m / 4)
     (h' : ‖y - (-(w : ℂ)) • x‖ ≤ Real.sqrt m / 4) : False := by
-  have hu := norm_sub_le ((w : ℂ) • x) y ((-(w : ℂ)) • x)
+  have hu := dist_triangle ((w : ℂ) • x) y ((-(w : ℂ)) • x)
+  simp only [dist_eq_norm] at hu
   rw [norm_sub_rev ((w : ℂ) • x) y] at hu
   have hv := hu.trans (add_le_add h h')
   rw [neg_smul,sub_neg_eq_add,← two_smul ℝ,norm_smul,norm_smul,Circle.norm_coe,

@@ -73,7 +73,8 @@ theorem pellGap_pos (n : ℕ) : 0 < pellGap n := div_pos (pellPower_pos n) (by n
 theorem pellGap_tendsto_zero : Tendsto pellGap atTop (𝓝 (0 : ℝ)) := by
   have h := tendsto_pow_atTop_nhds_zero_of_lt_one pellUnit_pos.le
     (pellUnit_lt_quarter.trans (by norm_num : (1 : ℝ)/4 < 1))
-  simpa only [pellGap, pellPower, zero_div] using h.div_const (2 : ℝ)
+  change Tendsto (fun n : ℕ => pellUnit^n / 2) atTop (𝓝 (0 : ℝ))
+  simpa only [zero_div] using h.div_const (2 : ℝ)
 
 theorem pellGap_mem_lattice (n : ℕ) :
     ∃ a b : ℤ, pellGap n = 1/2 + 2 * ((a : ℝ) + (b : ℝ) * Real.sqrt 2) := by
@@ -125,7 +126,7 @@ theorem abs_shifted_conjugate_le (k l : ℤ) {η : ℝ} (hη : 0 ≤ η) :
   calc
     _ ≤ |(k : ℝ) - (l : ℝ) * Real.sqrt 2| + |η| := abs_sub _ _
     _ ≤ (|(k : ℝ)| + |(l : ℝ) * Real.sqrt 2|) + |η| :=
-      add_le_add_right (abs_sub _ _) _
+      add_le_add (abs_sub _ _) le_rfl
     _ = |(k : ℝ)| + |(l : ℝ)| * Real.sqrt 2 + η := by
       rw [abs_mul, abs_of_nonneg (Real.sqrt_nonneg _), abs_of_nonneg hη]
     _ ≤ _ := by

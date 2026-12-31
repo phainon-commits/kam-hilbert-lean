@@ -164,6 +164,7 @@ def audit():
         'TailBudget.derivatives','TailBudget.shape','TailBudget.simple_fold','TailBudget.two_masses',
         'TailBudget.quantitative_two_masses']]
     targets+=["KAMDrift.MatrixNF.Chain40.undo_displacement","KAMDrift.MatrixNF.Return41.tracks_first_phase","KAMDrift.MatrixNF.Return41.same_mass_same_label","KAMWinding.pellGap_uniform_divisors","KAMWinding.pellGap_mem_lattice","KAMWinding.pellGap_tendsto_zero"]
+    targets+=["KAMWinding.pellLabel_mem_Icc","KAMWinding.pellLabel_safe","KAMWinding.pellLabel_winding","KAMWinding.pellLabel_injective","KAMDrift.MatrixNF.windingHomeomorph41_conjugacy","KAMDrift.MatrixNF.WoundTori41","KAMDrift.MatrixNF.Return41.woundTori41","KAMDrift.MatrixNF.windingRadius_pos","KAMDrift.MatrixNF.WindingReturn41","KAMDrift.MatrixNF.WindingReturn41.index_unique","KAMDrift.MatrixNF.Wiener40.winding_family","KAMDrift.MatrixNF.double40_winding"]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))
