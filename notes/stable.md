@@ -106,9 +106,11 @@ $$
 取 $\eta=10^{-11}$、$q=162\eta$。式 (4) 以及所述除法与几何级数给出统一初值
 
 $$
-g=28/100-q,\quad B=162+q,\quad p=14\cdot10^{-10}+q,\qquad
+\begin{gathered}
+g=28/100-q,\quad B=162+q,\quad p=14\cdot10^{-10}+q,\\
 \|(g_*^h/u)^{-1}\|_U\le U/g,\quad
 \|Q_*^h\|\le B,\quad \|P_*^h\|\le p .
+\end{gathered}
 \tag{5}
 $$
 

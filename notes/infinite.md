@@ -104,7 +104,7 @@ $$
 $$
  24\cdot 4^4 M^4\,8^N e^{sM}.
 $$
-取参数差商时，沿 $(I^0,U)$ 两组端点之间的线段积分，以上余量仍然成立。加权的两组变化量按坐标求和除以 $d$ 至多为 $\sum j^{-6}+1/4<3$，故原上界乘 $4$ 足够。此处第四阶用于三阶导数的差商，插值不需要好集含线段。
+取参数差商时，在两个端点的裸中心与修正之间作线段插值，以上 Cauchy 余量仍然成立。第四阶的逐分量界已计入新增微分指标的坐标代价，因此只需对位移取未加权的坐标绝对和。乘 $\gamma/d$ 后，裸中心位移至多为 $\gamma\sum_j j^{-6}$，角与缩放作用量的修正位移合计至多为 $1/4$，因为状态权均至少为一。合并上确界和差商时乘 $4$ 足够。线段位于可求值的工作域，两端才要求属于参数好集。
 
 场与其二阶张量至多有三个空间指标，均在原单项支撑中。所以分量计数至多 $(2N)^3$，权重积至多 $M^3$。从作用量变成 $y$ 的链式因子至多为一。合并并用 $M^{10}e^{-h M}\le10!h^{-10}$，再按 (2) 求和即得 (6)。常数项对场没有贡献。这里所有导数都由原 Hamilton 函数给出，特别是对角分量的 Hessian 对称性得以保留。
 
@@ -159,10 +159,11 @@ $$
 
 用 $N^{-1}=\begin{pmatrix}A^{-1}&0\\-A^TB_1 A^{-1}&A^T\end{pmatrix}$，逐块相乘有
 $$
- N^{-1}(\mathcal B N-LN)
-   =\begin{pmatrix}0&T\\0&0\end{pmatrix}+\mathcal R,\qquad
- \mathcal R_{\bullet 1}=N^{-1} DE,\quad \mathcal R_{12}=0,\quad
- \mathcal R_{22}=-\mathcal J T-(DE_1)^TA^{-T}.
+\begin{aligned}
+ N^{-1}(\mathcal B N-LN)&=\begin{pmatrix}0&T\\0&0\end{pmatrix}+\mathcal R,\\
+ \mathcal R_{\bullet 1}&=N^{-1} DE,\qquad \mathcal R_{12}=0,\\
+ \mathcal R_{22}&=-\mathcal J T-(DE_1)^TA^{-T}.
+\end{aligned}
 \tag{9}
 $$
 第一列即切向方程。第二列下块中的导数用

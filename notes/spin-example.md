@@ -9,7 +9,13 @@ $$
 \tag{1}
 $$
 
-这些是公共空间上的独立归约假设。$\mathrm{Common39}$ 给出两通道共用复线性结构。
+这些是公共空间上的独立归约假设。$\mathrm{Common39}$ 给出两通道共用复线性结构。写 $\Lambda(\theta)=\Lambda_*+P(\theta)$。由 (1) 得
+
+$$
+\Lambda_*\mathscr W=\mathscr W\Lambda_F-P\mathscr W-i\partial_\Omega\mathscr W .
+$$
+
+右端作为 $D(\Lambda_F)\to\mathfrak h$ 的算子族对角为 $C^1$，这里定义域配图范数。将此式和 $\mathscr W$ 的 Hilbert 算子范数正则性合并，利用 $\Lambda_*$ 的闭图表示，得 $\mathscr W$ 在两个图域之间是 $C^1$ 的同构族。其逆也为 $C^1$。
 
 定义实协向量
 

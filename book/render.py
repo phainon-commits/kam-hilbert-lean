@@ -24,6 +24,7 @@ parts = [
     ("07", "自治反馈与临界角权", ["autonomous", "bruno"]),
     ("08", "双频质量的临界点", [
         "wide", "disc-checks", "fold", "critical", "positive", "edge", "stable", "branch-tori"]),
+    ("09", "整数绕行与质量集合", ["winding", "winding-approx", "winding-density", "winding-fold"]),
 ]
 names = [n for _,_,group in parts for n in group]
 targets = {n+".md":f"chap{i:02d}" for i,n in enumerate(names,1)}
@@ -140,7 +141,7 @@ intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
 emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
-    if pnum=="05":
+    if pnum in ("05","09"):
         emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:

@@ -14,9 +14,11 @@ $$
 在 $H_0$ 中还原四倍缩放后，原能量为
 
 $$
-\mathcal H_0=-A(\Omega)+\mathcal L(\theta,x)+W(M)+H_0/4,\qquad
-W(M)=\operatorname{pot39}(M,0)+rM^2/4
+\begin{aligned}
+\mathcal H_0&=-A(\Omega)+\mathcal L(\theta,x)+W(M)+H_0/4,\\
+W(M)&=\operatorname{pot39}(M,0)+rM^2/4
      =\bigl[(6+\sqrt2)/8+r/4\bigr]M^2 .
+\end{aligned}
 \tag{1}
 $$
 

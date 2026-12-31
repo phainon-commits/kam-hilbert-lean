@@ -11,13 +11,14 @@ if not pages[-1].strip():
     pages.pop()
 pages=[unicodedata.normalize("NFKC",p) for p in pages]
 text="".join("".join(pages).split())
-required=["无穷维","同一个质量","反函数","Hamilton","非零","补概率","对数角权","0.82567206521765477783613","0.3031893729272944","双频质量","严格为正","布鲁诺"]
+required=["无穷维","同一个质量","反函数","Hamilton","非零","补概率","对数角权","0.82567206521765477783613","0.3031893729272944","双频质量","严格为正","布鲁诺","正规质量闭包","绕行换框"]
 issues=[w for w in required if w not in text]
 previews=Path("pages")
 previews.mkdir(exist_ok=True)
-samples={1,2,3,4,5,6,7,8,len(pages),len(pages)//2}
-for s in ("高阶时收紧","双频质量漂移的精确","漂移级数每一阶","双横轴波形","布鲁诺半径","有符号平均和轴","无限作用量整图","自动约化。不预先","模型和适用条件"):
+samples={1,2,3,4,5,6,7,8,9,10,len(pages),len(pages)//2}
+for s in ("高阶时收紧","双频质量漂移的精确","漂移级数每一阶","双横轴波形","布鲁诺半径","有符号平均和轴","无限作用量整图","自动约化。不预先","模型和适用条件","任意固定扰动下","把高模余项单独传递","折点的消失阶"):
     for j,p in enumerate(pages,1):
+        if j<=9: continue
         if s in "".join(p.split()):
             samples.add(j)
             break

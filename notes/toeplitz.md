@@ -118,7 +118,7 @@ $\|X_n\|_{H^2\to H^2}\le C(\|X_n\|+\|C_n\|)$。上式末项作为 $H^2\to\mathfr
 (3) 在强域上可直接求导。任意初值的强连续性由稠密逼近和酉性得出。若需在域外识别方程，可取 $H^{-s}$ 为 $H^s$ 对 $\mathfrak h$ 的对偶。扰动从 $\mathfrak h$ 到 $H^{-1}$ 有界，$J^2$ 从 $\mathfrak h$ 到 $H^{-2}$ 有界。故强逼近在每一紧时间区间上给出 $H^{-2}$ 中的微分方程和 $H^{-1}$ 中相对于 $\alpha J^2$ 的 Duhamel 公式。对连续 $\mathfrak h$ 值的任意另一弱解，将它与任意强测试轨道配对，时间导数为零。乘积法则可用前一差商对固定的 $H^2$ 测试向量、后一差商在 $\mathfrak h$ 中取极限来验证。以终点的稠密强测试向量任意，得唯一性。
 
 
-将同一 $U$ 用于两个通道，共同换元保持所有 Gram 量。对于作用量变换，在强域上沿用[正合辛提升](hamilton-and-boundaries.md)的式 (2)，其中
+将同一 $U$ 用于两个通道，共同换元保持所有 Gram 量。记 $y_\sigma=G u_\sigma$、$u_\sigma=U_b z_\sigma$。在强域上依次拉回两个换元的状态一形式，得到原作用量 $A_{\rm old}=A_{\rm new}-\eta$，其中
 $$
  \begin{aligned}
  \eta_\ell
@@ -129,7 +129,32 @@ $$
  \end{aligned}
 \tag{7}
 $$
-$\sigma$ 在此只是通道下标。由 $U_b$ 在 $H^0,H^2$ 上的界和加权 Hilbert 空间插值，它及其逆在 $H^{1/2},H^1$ 上也解析有界。第一项在 $\ell^2$ 上连续，第二项在 $H^{1/2}$ 上连续。原角导数的公共能量项在 $H^{1/2}$ 上亦连续，因为 $T_{\partial_\ell a}$ 保持 $H^{1/2}$，反对易子的二次型可以把两个 $J^{1/2}$ 分开。完整能量的自然形式域为 $H^1$。由强轨道在相应范数内逼近，(7) 与积分形式的作用量方程传到 $H^{1/2}$。在更低正则性上只断言状态运动。在上述范围内，[平衡壳轨道](02-flow-and-tori.md)和[非平衡图](spin.md)的通道结论都可经此共同空间换元传回。
+$\sigma$ 为通道下标。先核对平移对作用量速度的贡献。记 $H=\mathcal L$、$H_G=G^*HG-(Lg)J$，在强轨道上置 $Q_J(u)=\langle u,Ju\rangle$。轨道在 $H^2$ 连续且在 $\mathfrak h$ 可微，所以二次型的 Taylor 余量满足
+$$
+|\langle\Delta u,J\Delta u\rangle|
+\le \|\Delta u\|\|J\Delta u\|=o(|\Delta t|).
+$$
+
+记 $Q=\sum_\sigma Q_J(u_\sigma)$。通道项是斜自伴通道矩阵，并与逐通道的 $J$ 交换，故在求和中抵消。由内积第一参量共轭线性得到
+$$
+\dot Q=-i\sum_\sigma\langle u_\sigma,[H_G,J]u_\sigma\rangle.
+$$
+这里先将交换子理解为二次型差。当 $g\ne0$ 时，空间指数权还给该交换子一个 $H^1\to\mathfrak h$ 的有界代表，因为逐矩阵元只多付一次 $|i-j|$。直接微分第 2 节的平移公式得
+$$
+\partial_\ell H_G=G^*(\partial_\ell H)G
+  +i(\partial_\ell g)[H_G,J]-(L\partial_\ell g)J.
+$$
+因此平移部分 $\eta_\ell^G=-(\partial_\ell g)Q/2$ 满足
+$$
+\dot\eta_\ell^G
+=\tfrac12\sum_\sigma\langle u_\sigma,(\partial_\ell H_G)u_\sigma\rangle
+ -\tfrac12\sum_\sigma\langle y_\sigma,(\partial_\ell H)y_\sigma\rangle.
+$$
+在 $g=0$ 的分支，$H_G=H$ 且 $\eta_\ell^G=0$，这个等式直接成立。
+
+然后对 $U_b$ 使用[正合辛提升](hamilton-and-boundaries.md)式 (4) 的图域恒等式，其中 $\partial_\ell H_G$ 在 $H^2\to\mathfrak h$ 意义下求导。$U_b$ 及其角导数保持 $H^2$，所以同一乘积法则给出 (7) 第一项的时间导数为 $-\tfrac12\sum_\sigma\langle u_\sigma,(\partial_\ell H_G)u_\sigma\rangle$。两步相加便恢复原作用量速度。依赖 Gram 量的非线性保留原值及其显式角导数。
+
+由 $U_b$ 在 $H^0,H^2$ 上的界和加权 Hilbert 空间插值，它及其逆在 $H^{1/2},H^1$ 上也解析有界。(7) 第一项在 $\ell^2$ 上连续，第二项在 $H^{1/2}$ 上连续。原角导数的公共能量项在 $H^{1/2}$ 上亦连续，因为 $T_{\partial_\ell a}$ 保持 $H^{1/2}$，反对易子的每个二次型可将 $J^{1/2}$ 分置于两个向量上。完整能量的自然形式域为 $H^1$。由 (3) 和通道酉运动的连续性，强轨道逼近在每个紧时间区间上以 $H^{1/2}$ 范数收敛，故 (7) 及原作用量积分传到 $H^{1/2}$。在更低正则性上只断言状态运动。在上述范围内，[平衡壳轨道](02-flow-and-tori.md)和[非平衡图](spin.md)的通道结论都可经此共同空间换元传回。
 
 例如取 $b=\sin\theta_1$，$a=2\cos x\cos\theta_1$，$B=0$，则
 $$

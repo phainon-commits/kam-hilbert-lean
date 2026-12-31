@@ -55,7 +55,7 @@ def chart():
         lines.append(r'\node[anchor=east,text='+color+r',fill=fog!82,inner sep=2pt] at (85,'+
                      f'{y+dy:.3f})'+r' {$m\approx '+f'{m:.8f}'+r'$};')
     lines.extend([r'\filldraw[draw=deep,fill=highlight,line width=.75pt] '+at(critical)+' circle (1.45mm);',
-                  r'\node[text=deep,anchor=south] at (118,34) {折点};',
+                  r'\node[text=deep,anchor=south] at (124,32) {折点};',
                   r'\node[anchor=west,text=sea] at (5,48) {原点支};',
                   r'\node[anchor=west,text=rust] at (5,8) {折返支};',
                   r'\end{tikzpicture}\end{center}'])
