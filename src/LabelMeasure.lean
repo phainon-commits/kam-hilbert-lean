@@ -2,7 +2,7 @@ import Seed41
 import ModeAxisBox
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
-/-! Quantitative exclusion of unsafe scalar frequency labels. -/
+/-! Quantitative exclusion of resonant scalar frequency labels. -/
 
 noncomputable section
 namespace KAMDrift.MatrixNF
