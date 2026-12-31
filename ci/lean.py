@@ -161,7 +161,8 @@ def audit():
         'ShapeInputs.no_finite_mass_derivative_at_peak']]
     targets+=['KAMFoldReal.'+name for name in [
         'Numerical.cast_grid','Numerical.negative_curvature','Numerical.pointwise_certificate',
-        'TailBudget.derivatives','TailBudget.shape','TailBudget.simple_fold','TailBudget.two_masses']]
+        'TailBudget.derivatives','TailBudget.shape','TailBudget.simple_fold','TailBudget.two_masses',
+        'TailBudget.quantitative_two_masses']]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))

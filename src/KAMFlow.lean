@@ -10,4 +10,5 @@ import Rigidity
 import ScalarCertificate
 import FoldReal
 import FoldCertified
+import FoldQuantitative
 
