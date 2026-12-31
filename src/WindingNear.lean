@@ -21,10 +21,9 @@ private theorem repeat_three_cost (f : ℕ → ℝ) (hf : Summable f) :
 variable {d : ℕ} {Ω : Frequency d} {δ γ γ₀ h e μ m ε : ℝ} {f : Frequency d → ℝ}
 variable {c : Chain40 Ω δ γ γ₀ h e} {hh : 0 < h}
 
-theorem Chain40.undo_displacement (c : Chain40 Ω δ γ γ₀ h e) (hh : 0 < h)
-    (hm : 0 < m) (hcost : toll40 γ γ₀ (h/2)*e ≤ 1/1024)
-    {b : Frequency d} {x : Pair25} (hx : Shell40 m (b,x)) :
-    ‖c.undo41 hh m b x - x‖ ≤ Real.sqrt m / 16 := by
+theorem Chain40.undo_cost_bound (c : Chain40 Ω δ γ γ₀ h e) (hh : 0 < h)
+    (hm : 0 < m) {b : Frequency d} {x : Pair25} (hx : Shell40 m (b,x)) :
+    ‖c.undo41 hh m b x - x‖ ≤ Real.sqrt m * (24*(toll40 γ γ₀ (h/2)*e)) := by
   let T := c.seq41 hh m b
   let a := toll40 γ γ₀ (h/2)*e
   let B := fun n : ℕ => |(4*m)⁻¹| * (a/(128:ℝ)^n)
@@ -51,9 +50,14 @@ theorem Chain40.undo_displacement (c : Chain40 Ω δ γ γ₀ h e) (hh : 0 < h)
       rw [abs_of_pos (by positivity : 0 < (4*m)⁻¹),pow_succ,Real.sq_sqrt hm.le]
       field_simp
       ring
-    _ ≤ Real.sqrt m / 16 := by
-      rw [div_eq_mul_one_div]
-      exact mul_le_mul_of_nonneg_left (by change a ≤ _ at hcost; linarith) (by positivity)
+    
+theorem Chain40.undo_displacement (c : Chain40 Ω δ γ γ₀ h e) (hh : 0 < h)
+    (hm : 0 < m) (hcost : toll40 γ γ₀ (h/2)*e ≤ 1/1024)
+    {b : Frequency d} {x : Pair25} (hx : Shell40 m (b,x)) :
+    ‖c.undo41 hh m b x - x‖ ≤ Real.sqrt m / 16 := by
+  apply (c.undo_cost_bound hh hm hx).trans
+  rw [div_eq_mul_one_div]
+  exact mul_le_mul_of_nonneg_left (by linarith only [hcost]) (by positivity)
 
 theorem Chain40.undo_coordinate (c : Chain40 Ω δ γ γ₀ h e) (hh : 0 < h)
     (hm : 0 < m) (hcost : toll40 γ γ₀ (h/2)*e ≤ 1/1024)

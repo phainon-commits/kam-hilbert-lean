@@ -37,6 +37,13 @@ def windingPhase41 (k : Mode d) (b : Frequency d) : Ang25 2 :=
 theorem windingPhase41_continuous (k : Mode d) : Continuous (windingPhase41 k) :=
   continuous_pi fun j => (windingFactor_cont k 1 j).comp base25_continuous41
 
+theorem windingMap_continuous {P : Frequency d → Ang25 2} (hP : Continuous P) :
+    Continuous (fun z : Point40 d => (z.1,hadPhase41 z.2 (P z.1))) := by
+  apply Continuous.prodMk continuous_fst
+  have hi : Continuous (fun z : Point40 d => (z.2,P z.1)) :=
+    continuous_snd.prodMk (hP.comp continuous_fst)
+  exact hadPhase41_joint.comp hi
+
 /-- Opposite integral characters act on the entire state, not just on
 a chosen embedded torus. -/
 def windingLift41 (k : Mode d) : Point40 d ≃ₜ Point40 d where
@@ -50,18 +57,18 @@ def windingLift41 (k : Mode d) : Point40 d ≃ₜ Point40 d where
     rintro ⟨b,x⟩
     change (b,hadPhase41 (hadPhase41 x _) _) = (b,x)
     rw [hadPhase41_mul,inv_mul_cancel,hadPhase_one41]
-  continuous_toFun := continuous_fst.prodMk (hadPhase41_joint.comp
-    (continuous_snd.prodMk ((windingPhase41_continuous k).comp continuous_fst)))
-  continuous_invFun := continuous_fst.prodMk (hadPhase41_joint.comp
-    (continuous_snd.prodMk (((windingPhase41_continuous k).comp continuous_fst).inv)))
+  continuous_toFun := windingMap_continuous (windingPhase41_continuous k)
+  continuous_invFun := windingMap_continuous (P := fun b => (windingPhase41 k b)⁻¹)
+    (windingPhase41_continuous k).inv
 
 theorem windingLift41_shell (k : Mode d) (z : Point40 d) :
     Shell40 m (windingLift41 k z) ↔ Shell40 m z := by
+  rcases z with ⟨b,x⟩
+  change Shell40 m (b,hadPhase41 x (windingPhase41 k b)) ↔ Shell40 m (b,x)
   constructor
   · intro hz
-    have he : Shell40 m ((windingLift41 k).symm (windingLift41 k z)) :=
-      hz.hadPhase_mem41 _ _
-    rwa [Homeomorph.symm_apply_apply] at he
+    have he := hz.hadPhase_mem41 (windingPhase41 k b)⁻¹ b
+    rwa [hadPhase41_mul,mul_inv_cancel,hadPhase_one41] at he
   · intro hz
     exact hz.hadPhase_mem41 _ _
 
@@ -122,6 +129,7 @@ theorem Return41.fixed_gap_of_shift (H : Return41 c hh μ m ε f) (k : Mode d)
       rw [windingLift41_conjugacy k hk H.original.pos hx,← H.reduced.conjugacy]
       change c.perturbed41 hh m s (U (U.symm z)) = _
       rw [U.apply_symm_apply]
+    dsimp only
     rw [he]
     exact ⟨H.reduced.time_zero _,H.reduced.shell hz,H.reduced.velocity hz,
       fun _ hu hv => H.unique hz hu hv⟩
