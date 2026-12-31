@@ -23,10 +23,10 @@ private def windingFactor (k : Mode d) (b q : Ang25 d) (j : Fin 2) : Circle :=
 private theorem windingFactor_cont (k : Mode d) (b : Ang25 d) (j : Fin 2) :
     Continuous (fun q => windingFactor k b q j) := by
   by_cases hj : j = 0
-  · simpa only [windingFactor, if_pos hj] using
+  · simpa only [windingFactor, if_pos hj, Pi.mul_apply, Pi.inv_apply] using!
       ((continuous_const : Continuous (fun _ : Ang25 d => char31 k b)).mul
         (char31_cont k).inv)
-  · simpa only [windingFactor, if_neg hj] using
+  · simpa only [windingFactor, if_neg hj, Pi.mul_apply] using!
       ((char31_cont k).mul (continuous_const :
         Continuous (fun _ : Ang25 d => (char31 k b)⁻¹)))
 

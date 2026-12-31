@@ -28,7 +28,8 @@ theorem pellLabel_winding (n : ℕ) : ∃ k : Mode 2,
   obtain ⟨a, b, ha, _⟩ := pellPower_lattice (n+1)
   refine ⟨![1+4*a, 4*b], ?_⟩
   rw [pellLabel, ha, silver40_mode]
-  simp <;> ring
+  simp
+  ring
 
 theorem pellLabel_injective : Function.Injective pellLabel := by
   have hanti : StrictAnti pellLabel := by
@@ -37,7 +38,7 @@ theorem pellLabel_injective : Function.Injective pellLabel := by
     have hpow : pellPower (n+1+1) < pellPower (n+1) := by
       unfold pellPower
       rw [pow_succ pellUnit (n+1)]
-      simpa only [mul_one] using mul_lt_mul_of_pos_left pellUnit_lt_one (pellPower_pos (n+1))
+      simpa only [pellPower, mul_one] using mul_lt_mul_of_pos_left pellUnit_lt_one (pellPower_pos (n+1))
     unfold pellLabel
     linarith only [hpow]
   exact hanti.injective

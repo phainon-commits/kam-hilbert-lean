@@ -52,7 +52,11 @@ private theorem winding_small (hh : 0 < h) (hB : 0 ≤ B)
     unfold windingScale
     rw [abs_mul,abs_of_pos (by positivity : 0 < 4*windingCenter τ)]
     calc
-      _ ≤ 16 * (4 * 1 * |ε| * (1+B)) := by gcongr <;> linarith
+      _ ≤ 16 * (4 * 1 * |ε| * (1+B)) := by
+        exact mul_le_mul_of_nonneg_left
+          (mul_le_mul (mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left hμ' (by norm_num)) (abs_nonneg _))
+            (by linarith only) hB (by positivity)) (by norm_num)
       _ = _ := by ring
   have he0 : 0 ≤ windingScale τ ε B := by unfold windingScale; positivity
   have he1 : 1048576 * windingCost h ^ 2 * windingScale τ ε B ≤ 1 := by
