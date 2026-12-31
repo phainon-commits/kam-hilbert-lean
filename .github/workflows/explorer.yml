@@ -1,0 +1,40 @@
+name: Offline explorer
+on:
+  push:
+    paths: ['explorer/**', 'geometry/**', 'src/FoldCoefficients.lean', '.github/workflows/explorer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Rebuild the rational enclosures and embed the integer data
+        run: python3 -B explorer/build.py
+      - name: Test the standalone page in Chrome
+        working-directory: explorer
+        shell: bash
+        run: |
+          sudo apt-get -q update
+          sudo apt-get -q install -y --no-install-recommends fonts-noto-cjk
+          npm install --prefix "$RUNNER_TEMP/explorer" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          NODE_PATH="$RUNNER_TEMP/explorer/node_modules" node browser.cjs "$(command -v google-chrome)" | tee browser.txt
+      - name: Check every slider setting and exact bracket membership
+        if: success() || failure()
+        working-directory: explorer
+        shell: bash
+        run: node test.cjs | tee tests.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: explorer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            explorer/KAM-Return-v41.html
+            explorer/preview-*.png
+            explorer/tests.txt
+            explorer/browser.txt
+          retention-days: 14
