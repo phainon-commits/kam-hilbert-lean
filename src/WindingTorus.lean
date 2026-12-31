@@ -17,10 +17,10 @@ private theorem windingChar_rot (k : Mode d) (Ω : Frequency d) (q : Ang25 d) (t
   simp only [rot25_base, char31_base, mode31_path, Circle.exp_add]
   exact mul_comm _ _
 
-private def windingFactor (k : Mode d) (b q : Ang25 d) (j : Fin 2) : Circle :=
+def windingFactor (k : Mode d) (b q : Ang25 d) (j : Fin 2) : Circle :=
   if j = 0 then char31 k b * (char31 k q)⁻¹ else char31 k q * (char31 k b)⁻¹
 
-private theorem windingFactor_cont (k : Mode d) (b : Ang25 d) (j : Fin 2) :
+theorem windingFactor_cont (k : Mode d) (b : Ang25 d) (j : Fin 2) :
     Continuous (fun q => windingFactor k b q j) := by
   by_cases hj : j = 0
   · simpa only [windingFactor, if_pos hj, Pi.mul_apply, Pi.inv_apply] using!

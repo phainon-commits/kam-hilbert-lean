@@ -165,6 +165,7 @@ def audit():
         'TailBudget.quantitative_two_masses']]
     targets+=["KAMDrift.MatrixNF.Chain40.undo_displacement","KAMDrift.MatrixNF.Return41.tracks_first_phase","KAMDrift.MatrixNF.Return41.same_mass_same_label","KAMWinding.pellGap_uniform_divisors","KAMWinding.pellGap_mem_lattice","KAMWinding.pellGap_tendsto_zero"]
     targets+=["KAMWinding.pellLabel_mem_Icc","KAMWinding.pellLabel_safe","KAMWinding.pellLabel_winding","KAMWinding.pellLabel_injective","KAMDrift.MatrixNF.windingHomeomorph41_conjugacy","KAMDrift.MatrixNF.WoundTori41","KAMDrift.MatrixNF.Return41.woundTori41","KAMDrift.MatrixNF.windingRadius_pos","KAMDrift.MatrixNF.WindingReturn41","KAMDrift.MatrixNF.WindingReturn41.index_unique","KAMDrift.MatrixNF.Wiener40.winding_family","KAMDrift.MatrixNF.double40_winding"]
+    targets+=["KAMDrift.MatrixNF.Chain40.chartHomeo41","KAMDrift.MatrixNF.windingLift41_conjugacy","KAMDrift.MatrixNF.FixedGap41","KAMDrift.MatrixNF.Return41.fixed_gap_of_shift","KAMDrift.MatrixNF.Wiener40.infinite_fixed_gap","KAMDrift.MatrixNF.double40_infinite_fixed_gap"]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))
@@ -174,6 +175,10 @@ def audit():
             script=script.replace('import KAMReturn','import KAMFlow')
             script+='\n#print KAMDrift.MatrixNF.ReducedFlow41\n'
             script+='#print KAMDrift.MatrixNF.Return41\n'
+            script+='#print KAMDrift.MatrixNF.FixedGap41\n'
+            script+='#print KAMDrift.MatrixNF.WindingReturn41\n'
+            script+='#print KAMDrift.MatrixNF.WoundTori41\n'
+            script+='#print KAMFoldReal.TailBudget\n'
             for t in targets: script+='#check '+t+'\n#print axioms '+t+'\n'
             flags=[path]
         else:
