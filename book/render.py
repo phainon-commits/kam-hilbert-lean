@@ -69,6 +69,10 @@ parts = [
         "spring-theorem", "spring-linear", "spring-oscillator", "spring-cubic"]),
     ("31", "振幅与耦合强度的关系", [
         "spring-graph", "spring-flow", "spring-detune", "spring-uniform"]),
+    ("32", "原物理空间中的长时稳定", [
+        "tail-theorem", "tail-spectrum", "tail-normal", "tail-chart"]),
+    ("33", "相角与尾部振子的衔接", [
+        "tail-hj", "tail-front", "tail-glue", "tail-weights"]),
 ]
 names = [n for _,_,group in parts for n in group]
 assert len(names)==len(set(names))
@@ -189,7 +193,7 @@ intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
 emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
-    if pnum in ("04","08","10","13","17","21","24","26","28","30"):
+    if pnum in ("04","08","10","13","17","21","24","26","28","30","32"):
         emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:
