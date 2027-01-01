@@ -187,6 +187,7 @@ def audit():
     targets+=["KAMPure.exists_first_nonzero_tail_moment","KAMPure.exists_first_nonzero_tail_moment_finset","KAMPure.tail_frequency_lower_of_relative_remainder","KAMPure.tail_fourier_coefficient_sum","KAMPure.tail_fourier_oscillation","KAMPure.tail_derivative_coefficient_bound","KAMPure.tail_radius_same_ray","KAMPure.tail_radius_same_ray_of_relative","KAMPure.sum_weighted_tail_radius_sq_le","KAMPure.sum_weighted_tail_radius_same_ray_sq_le"]
     targets+=["KAMPure.abel_reciprocal_sum_succ","KAMPure.tendsto_abel_reciprocal_mean","KAMPure.tendsto_abel_reciprocal_log","KAMPure.linear_all_edges_zero_iff","KAMPure.linear_exists_nonzero_time_iff","KAMPure.linear_edge_abs_sin_int_mul_pi","KAMLinear.linear_shear_change","KAMLinear.linear_shear_unique","KAMLinear.linear_shear_solution_growth"]
     targets+=["KAMRotor.dir_mean_zero","KAMRotor.dir_pull","KAMRotor.dir_commute","KAMRotor.rotor_schedule","KAMRotor.rotor_double_solve"]
+    targets+=["KAMRotor.rotor_correction","KAMRotor.angle_homeo","KAMRotor.Approx.identities","KAMRotor.rotor_limit","KAMRotor.Solution.orbit","KAMRotor.rotor_taylor","KAMRotor.rotor_quadratic","KAMRotor.rotor_step","KAMRotor.rotor_sequence"]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))

@@ -1,4 +1,13 @@
 import Return41
+import RotorCorrection
+import RotorData
+import RotorGraph
+import RotorIdentities
+import RotorIteration
+import RotorLimit
+import RotorOrbit
+import RotorStep
+import RotorTaylor
 import RotorRules
 import RotorDerivative
 import RotorSchedule

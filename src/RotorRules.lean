@@ -94,20 +94,20 @@ theorem dir_add (v : Point d) (hf : DifferentiableAt ℂ f z)
     (hg : DifferentiableAt ℂ g z) :
     dir v (f + g) z = dir v f z + dir v g z := by
   unfold dir
-  rw [fderiv_add hf hg, ContinuousLinearMap.add_apply]
+  rw [fderiv_add hf hg, add_apply]
 
 theorem dir_sub (v : Point d) (hf : DifferentiableAt ℂ f z)
     (hg : DifferentiableAt ℂ g z) :
     dir v (f - g) z = dir v f z - dir v g z := by
   unfold dir
-  rw [fderiv_sub hf hg, ContinuousLinearMap.sub_apply]
+  rw [fderiv_sub hf hg, sub_apply]
 
 theorem dir_mul (v : Point d) (hf : DifferentiableAt ℂ f z)
     (hg : DifferentiableAt ℂ g z) :
     dir v (f * g) z = f z * dir v g z + g z * dir v f z := by
   unfold dir
-  rw [fderiv_mul hf hg, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply]
+  rw [fderiv_mul hf hg, add_apply,
+    smul_apply, smul_apply]
   rfl
 
 theorem dir_const (v : Point d) (a : ℂ) (x : Point d) :
@@ -154,7 +154,7 @@ theorem dir_pull {u F : Fn d} (e : Point d) (hu : DifferentiableAt ℂ u z)
   have hcomp := hF.hasFDerivAt.comp z hd
   change fderiv ℂ (F ∘ (id + fun x => u x • e)) z e = _
   rw [hcomp.fderiv]
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.add_apply,
+  simp only [ContinuousLinearMap.comp_apply, add_apply,
     ContinuousLinearMap.id_apply, ContinuousLinearMap.smulRight_apply,
     map_add, map_smul, smul_eq_mul, pull, frame, Pi.add_apply, Pi.one_apply, dir]
   ring

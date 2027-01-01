@@ -53,7 +53,6 @@ theorem abel_reciprocal_sum_eq_prefix_mean (d : ℕ → ℝ) (n : ℕ) :
   | succ n =>
       rw [abel_reciprocal_sum_succ d n, sum_range_succ']
       simp [Nat.cast_succ]
-      rw [add_right_inj]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [show (j : ℝ) + 1 + 1 = (j : ℝ) + 2 by ring, ← div_div]
       exact div_eq_inv_mul _ _
@@ -111,7 +110,7 @@ private theorem tendsto_nonneg_weighted_prefix_mean (w u : ℕ → ℝ) {τ : �
     rw [show (∑ j ∈ range n, w j * (u j - τ)) =
         (∑ j ∈ range n, w j * u j) - abelPrefix w n * τ by
       simp only [mul_sub, sum_sub_distrib, ← sum_mul, abelPrefix]]
-    field_simp [ne_of_gt hpos] <;> ring
+    field_simp [ne_of_gt hpos]
   rw [Real.dist_eq, hsubtract, abs_div, abs_of_pos hpos]
   apply (div_lt_iff₀ hpos).2
   calc
