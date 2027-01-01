@@ -176,6 +176,7 @@ def audit():
     targets+=["KAMEndpoint.lowDivisor_lower","KAMEndpoint.lowInverse_weighted","KAMEndpoint.lowInverse_weighted_sub","KAMEndpoint.lowInverse_swap_neg","KAMEndpoint.powerWeight_mono","KAMEndpoint.one_le_powerWeight","KAMEndpoint.row_square_bound","KAMEndpoint.schur_finite_bound","KAMEndpoint.schur_finite_norm_le","KAMEndpoint.critical_inverse","KAMEndpoint.critical_inverse_diff"]
     targets+=["KAMEndpoint.shiftedEigenvalue_gap","KAMEndpoint.shiftedEigenvalue_gap_secant","KAMEndpoint.melnikov_window_weight_bound","KAMEndpoint.melnikov_window_diameter","KAMEndpoint.melnikov_window_volume","KAMEndpoint.badRayMode_bound","KAMEndpoint.badRay_bound"]
     targets+=["KAMSharp.energy_neg_on_trapped_window","KAMSharp.action_pos_of_energy_neg","KAMSharp.cos_neg_of_same_energy","KAMSharp.volume_trapped_window","KAMSharp.volume_missed_ge_sqrt"]
+    targets+=["KAMEndpoint.latticeBudget_sum","KAMEndpoint.rayExclusion_bound","KAMEndpoint.lattice_ray_bound","KAMBruno.truncated_newton_le","KAMBruno.truncated_newton_summable","KAMBruno.truncated_newton_correction_summable"]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))
