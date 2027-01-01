@@ -40,7 +40,8 @@ theorem abel_reciprocal_sum_succ (d : ℕ → ℝ) (n : ℕ) :
       have h₁ : (n : ℝ) + 1 ≠ 0 := by positivity
       have h₂ : (n : ℝ) + 2 ≠ 0 := by positivity
       have h₃ : (n : ℝ) + 1 + 1 ≠ 0 := by positivity
-      field_simp [h₁, h₂, h₃] <;> ring
+      field_simp [h₁, h₂, h₃]
+      ring
 
 /-- An equivalent formula expressing the interior sum as a weighted mean of
 the prefix averages. The zero-indexed term vanishes. -/
@@ -52,15 +53,16 @@ theorem abel_reciprocal_sum_eq_prefix_mean (d : ℕ → ℝ) (n : ℕ) :
   | succ n =>
       rw [abel_reciprocal_sum_succ d n, sum_range_succ']
       simp [Nat.cast_succ]
-      congr 1
-      refine sum_congr rfl fun j _ => ?_
+      rw [add_right_inj]
+      refine Finset.sum_congr rfl fun j _ => ?_
       rw [show (j : ℝ) + 1 + 1 = (j : ℝ) + 2 by ring, ← div_div]
       exact div_eq_inv_mul _ _
 
 /-- The real form of the harmonic weights used in the finite sums. -/
 theorem abel_harmonic_eq_sum (n : ℕ) :
     (harmonic n : ℝ) = ∑ j ∈ range n, ((j : ℝ) + 1)⁻¹ := by
-  simp only [harmonic, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast, Nat.cast_add, Nat.cast_one]
+  simp only [harmonic, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
+  simp only [Nat.cast_succ]
 
 private theorem abel_log_atTop :
     Tendsto (fun n : ℕ => Real.log (n : ℝ)) atTop atTop :=
@@ -102,8 +104,8 @@ private theorem tendsto_nonneg_weighted_prefix_mean (w u : ℕ → ℝ) {τ : �
       rw [abelPrefix, sum_range_add]
       exact le_add_of_nonneg_left (sum_nonneg fun j _ => hw j)
     rw [sum_range_add]
-    exact add_le_add_left
-      (htail.trans (mul_le_mul_of_nonneg_left htail_mass (half_pos hε).le)) C
+    exact add_le_add le_rfl
+      (htail.trans (mul_le_mul_of_nonneg_left htail_mass (half_pos hε).le))
   have hsubtract : (∑ j ∈ range n, w j * u j) / abelPrefix w n - τ =
       (∑ j ∈ range n, w j * (u j - τ)) / abelPrefix w n := by
     rw [show (∑ j ∈ range n, w j * (u j - τ)) =
@@ -119,7 +121,7 @@ private theorem tendsto_nonneg_weighted_prefix_mean (w u : ℕ → ℝ) {τ : �
       exact sum_congr rfl fun j _ => by rw [abs_mul, abs_of_nonneg (hw j)]
     _ ≤ C + (ε / 2) * abelPrefix w n := hbound
     _ < abelPrefix w n * (ε / 2) + (ε / 2) * abelPrefix w n :=
-      add_lt_add_right hhead _
+      add_lt_add_left hhead _
     _ = ε * abelPrefix w n := by ring
 
 /-- Reciprocal weighting preserves a Cesaro limit after harmonic normalization. -/
@@ -146,7 +148,8 @@ theorem tendsto_abel_harmonic_div_log :
   refine ht.congr' ?_
   filter_upwards [abel_log_atTop.eventually_ge_atTop (1 : ℝ)] with n hn
   have hne : Real.log (n : ℝ) ≠ 0 := ne_of_gt (zero_lt_one.trans_le hn)
-  field_simp [hne] <;> ring
+  field_simp [hne]
+  ring
 
 /-- Reciprocal weighting preserves the Cesaro limit with logarithmic normalization. -/
 theorem tendsto_abel_reciprocal_log {d : ℕ → ℝ} {τ : ℝ}
@@ -159,6 +162,6 @@ theorem tendsto_abel_reciprocal_log {d : ℕ → ℝ} {τ : ℝ}
     abel_log_atTop.eventually_ge_atTop (1 : ℝ)] with n hh hl
   have hne : (harmonic n : ℝ) ≠ 0 := ne_of_gt (zero_lt_one.trans_le hh)
   have hlog : Real.log (n : ℝ) ≠ 0 := ne_of_gt (zero_lt_one.trans_le hl)
-  field_simp [hne, hlog] <;> ring
+  field_simp [hne, hlog]
 
 end KAMPure

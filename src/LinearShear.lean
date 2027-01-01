@@ -34,9 +34,12 @@ theorem linear_shear_change {C K : ℝ → E →L[ℝ] E} {Kbar : E →L[ℝ] E}
   constructor
   · intro hq
     have hval : K t (p t) - (K t (p t) - Kbar (p t)) = Kbar (p t) := by abel
-    simpa only [hval] using hq.sub hterm
+    have h := hq.sub hterm
+    rw [hval] at h
+    exact h
   · intro hq
     have hval : Kbar (p t) + (K t (p t) - Kbar (p t)) = K t (p t) := by abel
+    change HasDerivAt (q - fun s => C s (p s)) (Kbar (p t)) t at hq
     simpa only [sub_add_cancel, hval] using hq.add hterm
 
 /-- The explicit advancement has the variable shear derivative. -/
@@ -51,8 +54,9 @@ theorem linear_shear_advance_deriv {C K : ℝ → E →L[ℝ] E} {Kbar : E →L[
     simpa only [map_zero, add_zero] using h
   have hval : Kbar p₀ + (K t p₀ - Kbar p₀) = K t p₀ := by abel
   change HasDerivAt (fun s => q₀ + s • Kbar p₀ + (C s p₀ - C 0 p₀)) (K t p₀) t
-  simpa only [sub_zero, hval] using
-    hline.add (hCp.sub (hasDerivAt_const t (C 0 p₀)))
+  have h := hline.add (hCp.sub (hasDerivAt_const t (C 0 p₀)))
+  rw [sub_zero, hval] at h
+  exact h
 
 /-- A solution with the prescribed initial values. -/
 theorem linear_shear_exists {C K : ℝ → E →L[ℝ] E} {Kbar : E →L[ℝ] E}
@@ -76,7 +80,9 @@ theorem linear_shear_unique {C K : ℝ → E →L[ℝ] E} {Kbar : E →L[ℝ] E}
     have hq' : HasDerivAt q (K t (p 0)) t := by
       rw [← hp_eq t]
       exact hq t
-    simpa only [sub_self] using hq'.sub (linear_shear_advance_deriv (hC t) (p 0) (q 0))
+    have h := hq'.sub (linear_shear_advance_deriv (hC t) (p 0) (q 0))
+    rw [sub_self] at h
+    exact h
   refine ⟨funext hp_eq, ?_⟩
   funext t
   have he := is_const_of_deriv_eq_zero

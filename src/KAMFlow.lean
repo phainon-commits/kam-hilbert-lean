@@ -1,4 +1,9 @@
 import Return41
+import RotorRules
+import RotorDerivative
+import RotorSchedule
+import RotorMean
+import RotorSolve
 import LinearAbel
 import LinearShear
 import LinearTimes
