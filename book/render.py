@@ -75,6 +75,10 @@ parts = [
         "tail-hj", "tail-front", "tail-glue", "tail-weights"]),
     ("34", "两条固定链的显式稳定时间", [
         "fast-theorem", "fast-gap", "fast-normal", "fast-hj", "fast-glue"]),
+    ("35", "变分、扩张谱与体积放大", [
+        "linear-theorem", "linear-frame", "linear-shear", "linear-asymptotic"]),
+    ("36", "位移链的原度量", [
+        "linear-defect", "linear-log", "linear-time", "linear-two"]),
 ]
 names = [n for _,_,group in parts for n in group]
 assert len(names)==len(set(names))
@@ -195,7 +199,7 @@ intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
 emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
-    if pnum in ("04","08","10","13","17","21","24","26","28","30","32","34"):
+    if pnum in ("04","08","10","13","17","21","24","26","28","30","32","34","36"):
         emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:
