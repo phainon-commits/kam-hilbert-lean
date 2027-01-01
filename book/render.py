@@ -25,6 +25,13 @@ parts = [
     ("08", "双频质量的临界点", [
         "wide", "disc-checks", "fold", "critical", "positive", "edge", "stable", "branch-tori"]),
     ("09", "整数绕行与质量集合", ["winding", "winding-approx", "winding-density", "winding-fold"]),
+    ("10", "全壳频隙分类与物理补测度", [
+        "label-secants", "label-measure", "label-limits", "label-classes"]),
+    ("11", "共振分层与可数稠密性", [
+        "strata-step", "strata-order", "strata-size", "dense-targets",
+        "local-mass", "large-mass", "global-mass"]),
+    ("12", "谱测度与例外质量", [
+        "shell-analytic", "spectral-cover", "physical-gauge", "singular-cantor", "finite-bases"]),
 ]
 names = [n for _,_,group in parts for n in group]
 targets = {n+".md":f"chap{i:02d}" for i,n in enumerate(names,1)}
@@ -141,7 +148,7 @@ intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
 emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
-    if pnum in ("05","09"):
+    if pnum in ("04","08","10"):
         emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:
