@@ -67,7 +67,7 @@ private theorem overlap_sub_one_bound
   rw [hs]
   calc
     _ ≤ ‖star (a₁ t) * (a₂ t - 1)‖ + ‖star (a₁ t - 1)‖ + ‖star (b₁ t) * b₂ t‖ :=
-      (norm_add_le _ _).trans (add_le_add_right (norm_add_le _ _) _)
+      (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
     _ = ‖a₁ t‖ * ‖a₂ t - 1‖ + ‖a₁ t - 1‖ + ‖b₁ t‖ * ‖b₂ t‖ := by
       simp only [norm_mul, Complex.star_def, Complex.norm_conj]
     _ ≤ _ := by

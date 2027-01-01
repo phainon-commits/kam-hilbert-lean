@@ -56,7 +56,7 @@ theorem Chain40.undo_displacement (c : Chain40 Ω δ γ γ₀ h e) (hh : 0 < h)
     {b : Frequency d} {x : Pair25} (hx : Shell40 m (b,x)) :
     ‖c.undo41 hh m b x - x‖ ≤ Real.sqrt m / 16 := by
   apply (c.undo_cost_bound hh hm hx).trans
-  rw [div_eq_mul_one_div]
+  rw [show Real.sqrt m / 16 = Real.sqrt m * (1 / 16) by ring]
   exact mul_le_mul_of_nonneg_left (by linarith only [hcost]) (by positivity)
 
 theorem Chain40.undo_coordinate (c : Chain40 Ω δ γ γ₀ h e) (hh : 0 < h)
@@ -110,7 +110,7 @@ theorem Return41.tracks_first_phase (H : Return41 c hh μ m ε f)
       exact h₁
     _ = _ := by ring
 
-private theorem opposite_time {δ τ : ℝ} (h : δ ≠ τ) :
+theorem opposite_time {δ τ : ℝ} (h : δ ≠ τ) :
     ∃ t : ℝ, (Circle.exp (-τ/2*t) : ℂ) = -(Circle.exp (-δ/2*t) : ℂ) := by
   let t := 2 * Real.pi / (δ-τ)
   have he : -τ/2*t = -δ/2*t + Real.pi := by

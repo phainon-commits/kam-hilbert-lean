@@ -1,4 +1,7 @@
 import Return41
+import LabelProjection
+import LabelOrbits
+import LabelSpectrum
 import LabelTransfer
 import LabelMeasure
 import LabelSecant

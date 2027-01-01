@@ -28,7 +28,7 @@ def windingScale (τ ε B : ℝ) := 16 * (|4 * windingCenter τ * ε| * B)
 
 variable {B h τ ε m : ℝ} {f : Frequency 2 → ℝ}
 
-private theorem windingCenter_bounds (ht : τ ∈ Set.Icc (1/2 : ℝ) 1) :
+theorem windingCenter_bounds (ht : τ ∈ Set.Icc (1/2 : ℝ) 1) :
     0 < windingCenter τ ∧ windingCenter τ ≤ 1 ∧ speed39 (windingCenter τ) 0 = τ := by
   have hp : 0 < τ := lt_of_lt_of_le (by norm_num) ht.1
   have hs : 1 ≤ Real.sqrt 2 := by
