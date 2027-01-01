@@ -1,4 +1,6 @@
 import Return41
+import ClosedOrbit
+import SpringDetune
 import PureCommutator
 import PureFrame
 import PureQuartic
