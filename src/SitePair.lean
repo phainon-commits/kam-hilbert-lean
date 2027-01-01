@@ -83,7 +83,7 @@ theorem hasDerivAt_site_mean_twist (m X Y x y : ℝ) :
   have hy2 : HasDerivAt (fun t : ℝ => (Y + t * y)^2) (2 * Y * y) 0 := by
     simpa using hy.fun_pow 2
   have hxy : HasDerivAt (fun t : ℝ => (X + t * x) * (Y + t * y)) (x * Y + X * y) 0 := by
-    simpa only [zero_mul, add_zero] using hx.mul hy
+    simpa only [zero_mul, add_zero] using! hx.mul hy
   rw [show (siteHessian m (X, Y)).1 * x + (siteHessian m (X, Y)).2 * y =
       (1 - 2 * m) * (2 * X * x + 2 * Y * y) / 2 + (4 * m) * (x * Y + X * y) by
     dsimp [siteHessian]
