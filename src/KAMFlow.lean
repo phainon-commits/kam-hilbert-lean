@@ -1,4 +1,7 @@
 import Return41
+import SitePair
+import SiteIteration
+import SiteSlice
 import CompensatedSlice
 import EffectiveDrift
 import EffectiveRadius
