@@ -1,0 +1,333 @@
+% !TeX program = xelatex
+% The assembled file is self-contained. Compile twice with XeLaTeX.
+% Fonts: Noto Serif CJK SC, Noto Sans CJK SC, Latin Modern.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=186mm,paperheight=254mm,left=19mm,right=19mm,top=22mm,bottom=21mm,headheight=15.5pt,headsep=6.2mm,footskip=10.8mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=0.87]{Latin Modern Mono}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{deep}{HTML}{102D3C}
+\definecolor{ink}{HTML}{1B3140}
+\definecolor{sea}{HTML}{006E65}
+\definecolor{mint}{HTML}{90E2CA}
+\definecolor{fog}{HTML}{E3F2ED}
+\definecolor{highlight}{HTML}{FFC358}
+\definecolor{rust}{HTML}{AA481C}
+\definecolor{muted}{HTML}{4C6572}
+\definecolor{rulecol}{HTML}{B8CDC9}
+\usepackage[unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={无穷维 KAM 的两个初值问题},pdfauthor={KAM-Return},pdfsubject={从双频平衡壳到平方谱振子链 · 第 41 版选读},pdfdisplaydoctitle=true}
+\newcommand{\repo}{https://github.com/phainon-commits/kam-hilbert-lean}
+\newcommand{\longrev}{3b2a8a9bd85fd969bbae5a4eee14ea1339e75c4c}
+\newcommand{\proofrev}{6ba687b3f34be22b6c55963aa9076683b8f26e79}
+\newcommand{\shortrev}{@@COMMIT@@}
+\newcommand{\noteurl}[2]{\href{\repo/blob/\longrev/notes/#1.md}{#2}}
+\newcommand{\job}[2]{\href{\repo/actions/runs/#1}{#2}}
+\newcommand{\partnamehere}{精简版}
+\newcommand{\srcnamehere}{}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\small\color{sea}\bfseries KAM\hspace{1mm}/\hspace{1mm}41\hspace{4mm}\textcolor{muted}{无穷维动力系统}}
+\fancyhead[R]{\sffamily\small\color{muted}\partnamehere}
+\fancyfoot[L]{\sffamily\footnotesize\srcnamehere}
+\fancyfoot[R]{\sffamily\small\bfseries\textcolor{deep}{0\thepage}\enspace\textcolor{muted}{/ 08}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.24}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\headpage}[4]{%
+  \renewcommand{\partnamehere}{#2}\renewcommand{\srcnamehere}{#4}%
+  \hypertarget{r#1}{}\pdfbookmark[1]{#3}{toc#1}%
+  {\noindent\textcolor{rulecol}{\rule{\linewidth}{.55pt}}\par}%
+  \vspace{2mm}{\sffamily\bfseries\color{deep}\fontsize{20.8pt}{26pt}\selectfont #3\par}\vspace{2mm}}
+\newcommand{\subt}[1]{\par\addvspace{7.2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak\vspace{.1mm}}
+\newcommand{\focus}[1]{{\sffamily\color{deep}\bfseries#1}}
+\newcommand{\numtext}[1]{{\sffamily\color{rust}\bfseries #1}}
+\newcommand{\capline}[1]{\par{\sffamily\small\color{muted}#1\par}}
+\newcommand{\boxtext}[1]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{8.5pt}\noindent
+ \colorbox{fog}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{deep}
+ \setlength{\parskip}{2pt}#1\end{minipage}}\endgroup\par\addvspace{6pt}}
+\newcommand{\refpair}[2]{\textcolor{muted}{合订稿}\enspace#1\quad\textcolor{muted}{/}\quad#2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pO}{\partial_{\Omega}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+% 01 ---------------------------------------------------------------------
+\headpage{1}{精简版\quad / \quad 两个模型}{无穷维 KAM 的两个初值问题}
+{\hyperlink{r2}{双通道\enspace 02}\qquad\hyperlink{r4}{振子链\enspace 04}\qquad\hyperlink{r8}{证据与原文\enspace 08}}
+
+{\sffamily\bfseries\large\color{rust}同一个频隙，为什么会有两个质量？\par}
+取两列复振幅，长度相等且彼此正交，用同一个双频外场驱动它们。固定扰动强度 $0.30$，要求两条通道变换后的相位速度相差 $1/2$。从零扰动延伸出来的曲线给出两个答案。沿图中的竖虚线往上读，交点的纵坐标就是所求的总质量。
+
+@@CHART@@
+\capline{\numtext{图 1}\enspace 双余弦外场下的局部曲线。实线据 160 阶近似绘制，交点和折点的区间由包含余项的估计给出。}
+
+\subt{每个点代表哪些初态}
+每个交点都对应一整组初态。选定总质量后，两支向量只需等范、正交，同一个换元就能写出它们在所有时刻的运动。第 2、3 页解释这件事，也解释为什么图中只有两个交点，图外却还有无穷多个可用的质量。
+
+\subt{换成沿一条链排开的无穷多个振子}
+如果各位置的相角已经给定，只抽取振幅，初态落在不变环面上的概率有多大？第 4 至 7 页给出一个固定模型和一段可以手算的概率估计。两问都从原始初值出发，第一问选质量，第二问测量一组初值有多大。
+\clearpage
+
+% 02 ---------------------------------------------------------------------
+\headpage{2}{双通道\quad / \quad 真实轨道}{扰动能量是零，为何仍在转动？}
+{\refpair{\noteurl{01-matrix-reduction}{第 1 章\enspace 壳上的方程}}{\noteurl{branch-tori}{第 33 章\enspace 环面嵌入}}}
+将两列平方可和的复振幅记作 $y=(y_0,y_1)$。它们的总质量和质量差分别为
+\[
+ M=\|y_0\|^2+\|y_1\|^2,\qquad R=\|y_0\|^2-\|y_1\|^2 .
+\]
+给定 $m>0$，条件 $M=m$、$R=0$ 和 $\langle y_0,y_1\rangle=0$ 定义了\focus{平衡壳}。取外角 $\theta(t)=\theta_0+t\Omega$，其中 $\Omega=(1,\sqrt2)$，记 $f(\theta)=\cos\theta_1\cos\theta_2$。
+
+\subt{把求导的次序看清楚}
+能量中有一项 $\ep f(\theta)MR$。在壳上代入 $R=0$，它处处为零。先对整个状态空间求微分，再限制到壳上，就会留下
+\[
+ \left.\dd_y(\ep fMR)\right|_{y}=\ep f(\theta)\,m\,\dd R_y .
+\]
+这里仍允许向壳外取方向。比如只增大第一支的长度，$R$ 就会改变。哈密顿方程使用这个微分，所以外场依然能够改变相位。
+
+\subt{一个换元给出整壳的轨道}
+取公共空间项为零，并剥去两支共有的标量相位。令 $S_D$ 交换两支，$S_R$ 只把第二支变号。相对运动满足
+\[
+ \dot y=B_m(\theta)y,\qquad
+ B_m(\theta)=\frac{\ii m}{2}\bigl(-\sqrt2 S_D+4\ep f(\theta)S_R\bigr).
+\]
+记 $A_\delta=-\ii\delta S_D/2$，$\pO=\Omega\cdot\partial_\theta$。若能找到周期酉矩阵 $V$，使 $\pO V=B_mV-VA_\delta$，则
+\boxtext{\[
+ y(t)=V(\theta_0+t\Omega)\,\ee^{tA_\delta}\,V(\theta_0)^* y(0),\qquad t\in\R .
+\]
+求导时 $-VA_\delta$ 与指数产生的 $VA_\delta$ 正好相消。}
+酉变换保持平衡壳。逆变换后，两支本征通道各有一个可转动的相位。让这两个相位和外角独立取遍各自的圆，再变换回来，就得到经过初值的紧不变环面。相位速度之间若有整数关系，轨道可以只走遍其中一部分。
+\clearpage
+
+% 03 ---------------------------------------------------------------------
+\headpage{3}{双通道\quad / \quad 质量的计数}{两个交点，还是无穷多个质量？}
+{\refpair{\noteurl{critical}{第 29 章\enspace 双频折点}}{\noteurl{winding-fold}{第 37 章\enspace 改变质量}}\quad\noteurl{global-mass}{第 48 章\enspace 稠密性}}
+取 $\delta=1/2$。在 $S_D$ 的本征坐标下，上一页的常矩阵给出 $-1/4$ 与 $1/4$ 两个相位速度。加回公共相位会给二者加上同一个数，这个数可以随质量变化。图 1 中两点共有的是两速度之差。
+
+\subt{沿一条解析曲线数交点}
+合订稿用参数 $u$ 同时描述扰动强度与质量。只看 $0\le u\le0.405$，令
+\[
+ x=|\ep|=X(u),\qquad m(u)=\frac{1/2-11u^2/14}{\sqrt2}.
+\]
+质量随 $u$ 严格降低。包含余项的导数估计表明，$X$ 先严格增加，再严格减少。两端和峰值分别满足
+\[
+ X(0)=0,\qquad X(0.405)<0.291,\qquad 0.30318<x_*<0.30320 .
+\]
+故 $x=0.30$ 在峰值两边各有一个原像。用高精度原像区间计算 $m$，再将两列分别向外舍入。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.36}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+\focus{分支} & \focus{参数 $u$ 所在区间} & \focus{质量 $m$ 所在区间}\\
+\midrule
+\textcolor{sea}{原点支}& $(0.348307,0.348308)$ & $(0.286150,0.286152)$\\
+\textcolor{rust}{折返支}& $(0.388388,0.388390)$ & $(0.269745,0.269747)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\subt{允许相位多绕几圈}
+对 $k\in\Z^2$，令 $R_k(\theta)=\exp[-\ii(k\cdot\theta)S_D]$。沿外角求导就能验证
+\[
+ A_\lambda R_k-\pO R_k=R_k A_{\lambda-2k\cdot\Omega}.
+\]
+所以把框架 $V$ 换成 $VR_k$，能改变频隙的标记，质量仍然相同。要找到新质量，先固定 $x=0.30$，微调 $m$ 以实现 $\lambda=1/2+2k\cdot\Omega$，再把频隙标回 $1/2$。
+
+这一步还需要证明相应的质量确实存在。第 37 章用非零的质量响应完成构造。第 48 章进一步给出，在上述两个质量各自的某个邻域内，精确命中 $1/2$ 的质量\focus{可数、稠密，且总长度为零}。
+\clearpage
+
+% 04 ---------------------------------------------------------------------
+\headpage{4}{平方谱振子链\quad / \quad 全维环面}{固定整条链，哪些初态被保留下来？}
+{\refpair{\noteurl{pure-theorem}{第 113 章\enspace 平方谱定理}}{\noteurl{pure-physical}{第 119 章\enspace 回到原方程}}}
+现在换一个系统。每个位置有自己的相角和作用量。固定动力学，再选初态。我们允许每张环面有自己的频率向量。
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
+\draw[rulecol,line width=.55pt] (0,11)--(141,11);
+\foreach \i/\x/\w in {1/10/1,2/35/4,3/60/9,4/85/16,5/110/25}{
+ \filldraw[fill=fog,draw=sea,line width=.85pt] (\x,11) circle (3.3mm);
+ \node[text=deep] at (\x,11) {$\i$};
+ \node[text=muted] at (\x,2.2) {$\w$};
+ \draw[sea,line width=.9pt] (\x+3.4,11)--(\x+21.6,11);
+ \node[text=rust] at (\x+12.5,16.6) {$\ifnum\i=1\else\i\fi\ep$};}
+\node[deep] at (138,11) {$\cdots$};
+\end{tikzpicture}
+\end{center}
+\capline{\numtext{图 2}\enspace 圆内是位置，圆下是未耦合的线性频率，边上是相邻耦合系数。}
+\subt{一个具体的哈密顿量}
+令 $z_j$ 表示第 $j$ 个振子的复振幅，$I_j=|z_j|^2/2$。以左端固定的半无限链为例，
+\[
+ \begin{aligned}
+ H={}&\sum_{j\ge1}\left(j^2I_j+\tfrac12 I_j^2\right)\\[-1pt]
+ &+\ep\sum_{j\ge1}\left(j\,\operatorname{Re}(\bar z_j z_{j+1})
+          +\operatorname{Re}(z_j^3z_{j+1})\right).
+ \end{aligned}
+\]
+相邻频差为 $2j+1$，线性耦合的系数也随 $j$ 增长。式中每条边都固定下来，无须再给频率加入随机偏移。
+
+\subt{只在原位置抽样}
+选定 $p>2$，写 $L_j=\log(\ee j)$，$\sigma_j=L_j[\log(\ee L_j)]^p$ 和 $a_j=\exp[-8(\sigma_j-1)]$。预先给定任意一列初相 $\chi_j$，再独立、均匀地抽取 $s_j\in[0,1]$，令
+\[
+ I_j(0)=a_j(1+s_j),\qquad z_j(0)=\sqrt{2I_j(0)}\,\ee^{\ii\chi_j}.
+\]
+\boxtext{\focus{平方谱定理的一个实例}\quad 对每个充分小的非零实 $\ep$，上述初态以至少 $1-C\sqrt{|\ep|}$ 的概率落在紧嵌入的全维不变环面上。轨道是唯一的全时间强解，并在所在环面上按底角均匀测度的推前等分布。}
+全维指每个位置都保留一个角。整张环面上，$|z_j|$ 与 $\sqrt{a_j}$ 之比有统一的正下界和有限上界。好样本集可以随 $\ep$ 和初相而变。
+\clearpage
+
+% 05 ---------------------------------------------------------------------
+\headpage{5}{平方谱振子链\quad / \quad 小除数}{六个位置怎样制造一个小除数？}
+{\refpair{\noteurl{pure-quartic}{第 114 章\enspace 四次变换}}{\noteurl{pure-count}{第 115 章\enspace 计数}}\quad\noteurl{pure-newton}{第 118 章\enspace 迭代}}
+想把运动写成角变量的匀速平移，需要反复解 $\omega\cdot\partial_\theta u=f$。对一个非零的有限支撑整数列 $k$，比较两边的 Fourier 系数得到
+\[
+ \widehat u(k)=\frac{\widehat f(k)}{\ii\,k\cdot\omega}.
+\]
+当 $k\cdot\omega$ 接近零时，很小的扰动也可能需要很大的修正。这就是小除数问题。
+
+\subt{先在整数上看一次共振}
+若两对整数的和、平方和都相等，它们的积也相等，因为 $2ab=(a+b)^2-(a^2+b^2)$。两对数是同一个二次方程的根。这个观察有助于处理相邻高位置的四次项。换成两组三个数，情形就变了。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\draw[rulecol,line width=.8pt] (8,12)--(134,12);
+\foreach \i/\x in {0/8,1/29,2/50,3/71,4/92,5/113,6/134}{
+ \draw[muted] (\x,11)--(\x,13);
+ \node[text=muted] at (\x,5.8) {$\ifnum\i=0 n\else n+\i\fi$};}
+\foreach \x in {8,92,113}{\fill[sea] (\x,12) circle(1.9mm);
+ \node[sea] at (\x,18) {$+$};}
+\foreach \x in {29,50,134}{\fill[rust] (\x-1.65,10.35) rectangle (\x+1.65,13.65);
+ \node[rust] at (\x,18) {$-$};}
+\end{tikzpicture}
+\end{center}
+\[
+ 0+4+5=1+2+6,\qquad 0^2+4^2+5^2=1^2+2^2+6^2 .
+\]
+把六个位置都平移 $n\ge1$，两式仍成立。因而无论走到多远，图中正负号给出的组合都能精确抵消裸平方频率。真正耦合后的频率另有偏移，上面的等式只说明沿用四次的论证会遇到困难。
+
+\subt{把分子和分母一起估计}
+四次变换后，第 $i$ 行扣掉主旋转的速度还带有 $a_i$。证明保留这个因子，估计 $a_i/|k\cdot\omega|$。若输出位置 $i$ 离振荡位置很远，还要利用空间上的衰减。为此，给每项记下长度
+\[
+ \lambda(k;S)=\sum_j|k_j|\sigma_j+
+       \operatorname{diam}(\operatorname{supp}k\cup S).
+\]
+$S$ 记录输出等位置，直径就是首尾位置之差。这个长度把相隔很远的作用也计入了代价。下一页用它来分配每个共振区间的宽度。
+\clearpage
+
+% 06 ---------------------------------------------------------------------
+\headpage{6}{平方谱振子链\quad / \quad 概率估计}{从好频率到好初值，还差哪一步？}
+{\refpair{\noteurl{pure-count}{第 115 章\enspace 共振窗}}{\noteurl{pure-physical}{第 119 章\enspace 一维切片}}}
+频率参数由构造给出，实际抽到的却是 $s=(s_j)$。必须知道频率怎样随原始样本变化，才能把排除的共振区间换算成概率。下面给出这一步的推算。
+
+\subt{先把其余振幅全部固定}
+频率写为 $\omega_j=\mu_j+a_j(1+\xi_j(s))$，其中 $\mu_j$ 是耦合后线性算子的本征值。第 119 章反解物理角和作用量，并将参数映射延拓到整个抽样盒。只改动 $s_i$ 时，得到关键估计
+\[
+ \sum_j|\Delta(\xi_j-s_j)|\le \tfrac12|\Delta s_i|.
+\]
+对于给定的 $k\ne0$，取 $i$ 使 $b=|k_i|a_i=\max_j|k_j|a_j$。频率组合的变化满足
+\[
+ \bigl|\Delta(k\cdot\omega)-k_i a_i\Delta s_i\bigr|
+ \le b\sum_j|\Delta(\xi_j-s_j)|\le\tfrac b2|\Delta s_i|.
+\]
+因此这条切片上的函数严格单调，任意两点的割线斜率绝对值至少为 $b/2$。
+
+\subt{把共振区间的宽度除以斜率}
+令 $j_0$ 是 $k$ 中第一个非零位置，则 $b\ge a_{j_0}$。取 $\gamma>0$。把 $|k\cdot\omega|<\gamma a_{j_0}/D(k)$ 看作坏事件，原样本中被排掉的区间长度至多为
+\boxtext{\[
+ \frac{2\gamma a_{j_0}/D(k)}{b/2}
+      \ \le\ \frac{4\gamma}{D(k)} .
+\]
+分子中的小振幅尺度与斜率下界里的同一尺度相消。}
+
+\subt{把可数多个区间加起来}
+简记 $\lambda(k)=\lambda(k;\varnothing)$，并令 $M(t)$ 为长度至多 $t$ 的模式数。选取
+\[
+ D(k)=(1+\lambda(k))^2 M(\lambda(k)+1).
+\]
+在 $n\le\lambda(k)<n+1$ 这一组里，模式至多 $M(n+1)$ 个，而 $D(k)\ge(1+n)^2M(n+1)$。对其余坐标积分后，这一组的坏概率至多为 $4\gamma/(1+n)^2$。对 $n$ 求和，再按迭代条件取 $\gamma=C_1\sqrt{|\ep|}$，便得到第 4 页的补概率上界。
+\clearpage
+
+% 07 ---------------------------------------------------------------------
+\headpage{7}{环面附近\quad / \quad 距离与相位}{把很远的一个振子归零，会怎样？}
+{\refpair{\noteurl{tail-theorem}{第 128 章\enspace 邻域}}{\noteurl{fast-theorem}{第 136 章\enspace 时间}}\quad\noteurl{linear-theorem}{第 141 章\enspace 变分}}
+在第 4 页构造的环面 $\cT$ 上取一点 $z$，将它的第 $N$ 个坐标改为零，得到 $\tilde z$。由于 $|z_N|\le C\sqrt{a_N}$，
+\[
+ d(\tilde z,\cT)\le\|\tilde z-z\|_{\ell^2}=|z_N|\longrightarrow0 .
+\]
+这说明环面再小的邻域里，都有初态缺少一个相角。若证明在每个位置都要除以振幅，就无法处理这个例子。
+
+\subt{离同一张环面可以有多近}
+把模型和非零耦合固定下来。合订稿对振幅较大的前段用角和作用量估计漂移，对尾部直接用复振幅，再在两段重叠处比较。记 $d$ 为原始 $\ell^2$ 距离，取足够小的 $\rho>0$，令 $U=\log(1/\rho)$。
+\boxtext{若 $d(z(0),\cT)\le\rho$，则在整个 $[-T,T]$ 上有 $d(z(t),\cT)\le C\rho$，其中
+\[
+ T=\exp\!\bigl(c\,U\log U\,(\log\log U)^{p-1}\bigr).
+\]
+常数可随固定的系统参数变化，对原来保留的各张环面统一。}
+任取固定 $L>0$，$\log(\rho^{-L})=LU$，而 $\log T/U$ 趋于无穷。因而这个时间下界最终超过每个固定负幂。它仍是有限时间的保证。
+
+\subt{相邻两条轨道可以逐渐错开}
+想象两个半径相差很小的圆，角速度分别为 $\alpha$ 与 $\alpha+h$。运动始终靠近同一个圆，累积的相位差却是 $ht$。这正是要区分的两个距离。
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
+\foreach \x/\ang/\idx in {15/23/0,65/61/1,116/125/2}{
+ \begin{scope}[shift={(\x,14)}]
+ \draw[sea,line width=.82pt] (0,0) circle(11mm);
+ \draw[muted!60,densely dashed] (0,0) circle(13mm);
+ \draw[muted!55] (23:11)--(\ang:13);
+ \fill[sea] (23:11) circle(1.1mm);
+ \fill[rust] (\ang:13) circle(1.15mm);
+ \end{scope}}
+ \draw[muted!60,-{Stealth[length=2.2mm]}] (33,14)--(47,14);
+ \draw[muted!60,-{Stealth[length=2.2mm]}] (83,14)--(98,14);
+\end{tikzpicture}
+\end{center}
+\capline{随内圈一起转动的示意图。橙点离内圈的距离不变，它与绿点的距离却在增大。}
+
+对这条链，解映射在环面点的导数范数与 $1+|t|$ 同阶，每个非零变分的双向 Lyapunov 指数仍为零。线性增长与到环面的距离界可以同时成立。
+\clearpage
+
+% 08 ---------------------------------------------------------------------
+\headpage{8}{读者索引\quad / \quad 证据范围}{哪些结论可以怎样核对？}
+{\hyperlink{r1}{返回首页}\qquad\job{53091364975}{合订稿记录}\qquad\href{\repo/tree/\shortrev/short}{本版源稿}}
+\focus{这份选读取自第 41 版的两组模型。} 下列页码对应 478 页合订稿。点击青绿色文字可以打开原章或当时的公开校验记录。书面推导、数值区间与 Lean 命题各自回答不同的问题。
+
+\subt{按问题回到原文}
+{\renewcommand{\arraystretch}{1.53}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\focus{要查的问题} & \focus{合订稿章节} & \focus{起始页}\\
+\midrule
+\noteurl{01-matrix-reduction}{从壳上的方程到真实轨道} & 1--3 & 32\\
+\noteurl{fold}{双频曲线与折点外包} & 28--29 & 138\\
+\noteurl{winding}{整数绕行}、\noteurl{dense-targets}{精确质量的稠密性} & 34--37，45--48 & 160，189\\
+\noteurl{pure-theorem}{平方谱链}、\noteurl{pure-physical}{原始作用量切片} & 113--119 & 382\\
+\noteurl{tail-theorem}{扰动邻域}、\noteurl{fast-theorem}{显式稳定时间} & 128--140 & 422\\
+\noteurl{linear-frame}{剪切}、\noteurl{linear-shear}{线性增长与扩张计数} & 141--144 & 458\\
+\bottomrule
+\end{tabular*}\par}
+
+\subt{图 1 的数字从哪里来}
+\noteurl{critical}{折点证明}把 160 阶近似与解析余项联系起来。\href{\repo/blob/\longrev/geometry/reference/geometry-160.json}{区间数据}和\job{52616046016}{有理数校验记录}可用于核对端点。第 3 页的两行宽区间也出现在 \href{\repo/blob/\proofrev/src/FoldQuantitative.lean}{Lean 的双质量命题}中。该命题以尾项预算为假设，应用到真曲线还需要核实这份预算。
+
+\subt{形式化到了哪一步}
+\job{53088797238}{第 60 轮完整检查}通过了 290 个模块的编译，并完成公理审计和内核重放。\href{\repo/blob/\proofrev/src/Return41.lean}{平衡壳的全时流与环面}有各自的小性前提，不能直接把 $0.30$ 代入一般小扰动定理。对无穷链，\href{\repo/blob/\proofrev/src/ClosedOrbit.lean}{极限轨道引理}显式要求逐步修正及误差估计。第 4 至 7 页的整套链定理仍以书面推导为依据。
+
+\boxtext{\focus{书后进展}\quad \job{53094547895}{第 64 轮}另行处理有限个角、秩一扭转的受迫转子。主定理、不变图和哈密顿环面模块已编译。双角势示例有两处名称报错，整轮尚未通过，未执行该轮的公理审计和重放。}
+
+\capline{延伸阅读\qquad\noteurl{spring-uniform}{位移弹簧链}\qquad\noteurl{full-theorem}{双列振子}\qquad\noteurl{linear-two}{体积放大的双尺度极限}}
+\end{document}
+

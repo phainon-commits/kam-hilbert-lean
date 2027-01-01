@@ -1,0 +1,43 @@
+name: Short edition
+on:
+  push:
+    branches: [reading-v41]
+    paths: ['short/**', '.github/workflows/short.yml']
+permissions:
+  contents: read
+jobs:
+  typeset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare fonts and PDF tools
+        run: |
+          set -euo pipefail
+          sudo apt-get -q update
+          sudo apt-get -q install -y --no-install-recommends texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended fonts-noto-cjk poppler-utils
+      - name: Bind to the published curve and the long edition
+        working-directory: short
+        run: python3 -B prepare.py
+      - name: Typeset the eight-page reader
+        working-directory: short
+        run: |
+          set -euo pipefail
+          for pass in 1 2; do
+            xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error KAM-Return-v41-short.tex > "pass$pass.log" || { tail -35 "pass$pass.log"; exit 1; }
+          done
+          python3 -B inspect_reader.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reader-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            short/KAM-Return-v41-short.pdf
+            short/KAM-Return-v41-short.tex
+            short/KAM-Return-v41-short.log
+            short/inspection.json
+            short/previews/*.png
+          retention-days: 14
+
