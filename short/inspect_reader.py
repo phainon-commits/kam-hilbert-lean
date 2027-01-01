@@ -33,12 +33,31 @@ report={"commit":os.environ['GITHUB_SHA'],"pages":len(clean),"page_sizes":[len(s
         "sha256":hashlib.sha256(pdf.read_bytes()).hexdigest(),"missing_titles":miss,
         "missing_terms":[s for s in expected if s not in "".join(clean)],"problems":problems,
         "pdf_annotations":urls.count("https://"),"rendered":sorted(s.name for s in png.glob("*.png"))}
+links=set(re.findall(r'https://[^\s]+',urls))
+repo='https://github.com/phainon-commits/kam-hilbert-lean/'
+longrev=json.loads(Path('long-inspection.json').read_text())['commit']
+proofrev='6ba687b3f34be22b6c55963aa9076683b8f26e79'
+def known(url):
+    if not url.startswith(repo):
+        return False
+    addr=url[len(repo):]
+    if addr.startswith('blob/'):
+        _,rev,file=addr.split('/',2)
+        return rev in (longrev,proofrev) and '..' not in file and (Path('..')/file).is_file()
+    if addr.startswith('tree/'):
+        return addr=='tree/'+report['commit']+'/short'
+    return addr in {'actions/runs/'+n for n in ['53088797238','53094547895','52616046016','53091364975']}
+bad_links=sorted(link for link in links if not known(link))
+print('Source and record destinations',len(links),'unrecognized',bad_links)
+report['destinations']=len(links)
+report['unrecognized_urls']=bad_links
+report['embedded_fonts']=all(re.search(r'\byes\s+(?:yes|no)\s+(?:yes|no)\s+\d+\s+\d+\s*$',line) is not None for line in fonts.splitlines()[2:])
 Path("inspection.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print("Missing terms",report["missing_terms"])
 assert len(clean)==8 and not miss and min(map(len,clean))>=240
 assert not problems and not report["missing_terms"]
 assert "NotoSerifCJK" in fonts and "NotoSansCJK" in fonts
-assert all("yes" in s for s in fonts.splitlines()[2:])
+assert report["embedded_fonts"] and not bad_links and len(links)>=20
 assert report["pdf_annotations"]>=16
 for link in ("53088797238","53094547895","52616046016","53091364975","geometry-160.json"):
     assert link in urls,link
