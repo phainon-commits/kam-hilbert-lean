@@ -103,3 +103,7 @@ $$
  \tag{4}
 $$
 这个界关于有界序列 $\eta$ 一致，将用于同时控制可数个作用量。
+
+
+**形式化接口。** 在可作乘积微分的代数中，记 $A_0=iH$、$U=(\partial_\eta T)T^{-1}$。换框方程及其混合导数给
+$\partial_\omega U+UA_0-A_0U=\partial_\eta A_0$。`KAMFeedback.connection_jet` 验证这条非交换恒等式，`connection_diagonal_gap` 给出有限矩阵的谱差式。对本章的无界算子，(3) 用两条真实轨道的内积证明，因而不假定整个换框的混合算子导数存在。

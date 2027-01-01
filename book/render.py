@@ -37,7 +37,10 @@ parts = [
     ("14", "角截断与补概率下界", ["truncation", "sharp-action"]),
     ("15", "自治系统的法向归约", ["autonomous-domain", "autonomous-normal"]),
     ("16", "离开环面后的稳定时间", [
-        "physical-flatten", "radial-jet", "normal-connection", "feedback-stability"]),
+        "physical-flatten", "radial-jet", "normal-connection", "feedback-stability", "tangent-linear"]),
+    ("17", "角模计数与裸逆下界", ["entropy", "rank-windows"]),
+    ("18", "慢相位和谱测度的维数", [
+        "slow-phases", "digit-spectrum", "digit-dimension", "digit-local"]),
 ]
 names = [n for _,_,group in parts for n in group]
 targets = {n+".md":f"chap{i:02d}" for i,n in enumerate(names,1)}
@@ -154,7 +157,7 @@ intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
 emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
-    if pnum in ("04","08","10","13"):
+    if pnum in ("04","08","10","13","17"):
         emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:
