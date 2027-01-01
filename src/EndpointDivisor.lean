@@ -13,7 +13,7 @@ def powerWeight (s : ℝ) (i : ℕ) : ℝ := (1 + (i : ℝ))^s
 theorem powerWeight_mono {s : ℝ} (hs : 0 ≤ s) : Monotone (powerWeight s) := by
   intro i j hij
   have hij' : (i : ℝ) ≤ (j : ℝ) := by exact_mod_cast hij
-  exact Real.rpow_le_rpow (by positivity) (add_le_add_left hij' 1) hs
+  exact Real.rpow_le_rpow (by positivity) (add_le_add le_rfl hij') hs
 
 theorem one_le_powerWeight {s : ℝ} (hs : 0 ≤ s) (i : ℕ) : 1 ≤ powerWeight s i := by
   simpa only [powerWeight, Real.one_rpow] using
@@ -135,7 +135,7 @@ private theorem weight_over_gap {a w : ℕ → ℝ} {c b ω z : ℝ} {i j : ℕ}
     z * (1+L) ≤ ((1+c/2)*W) * (1+L) := mul_le_mul_of_nonneg_right hZ h1L.le
     _ ≤ ((1+c/2)*W) * (2*L) :=
       mul_le_mul_of_nonneg_left (by linarith only [hL]) (mul_nonneg (by positivity) hW)
-    _ = (2/c+1) * (c*L*W) := by field_simp [hc.ne'] <;> ring
+    _ = (2/c+1) * (c*L*W) := by field_simp [hc.ne']
     _ ≤ (2/c+1) * |a i - a j| :=
       mul_le_mul_of_nonneg_left (absolute_gap hw hgap i j) (by positivity)
 
@@ -153,7 +153,7 @@ theorem lowInverse_weighted {a w : ℕ → ℝ} {c b ω α z : ℝ} {i j : ℕ}
       rw [lowInverse_of_active hact, abs_inv, ← one_div]
       calc
         _ ≤ 1/(G/2) := div_le_div_of_nonneg_left zero_le_one hGhalf hD
-        _ = _ := by field_simp [hG.ne'] <;> ring
+        _ = _ := by field_simp [hG.ne']
     have hzG : z/G ≤ (2/c+1)/(1+indexDistance i j) := weight_over_gap hc hw hw₁ hgap hb hz hact
     calc
       _ ≤ z*(2/G) := mul_le_mul_of_nonneg_left hInv hz₀
@@ -165,8 +165,8 @@ theorem lowInverse_weighted {a w : ℕ → ℝ} {c b ω α z : ℝ} {i j : ℕ}
     exact div_nonneg (by positivity) (by unfold indexDistance; positivity)
 
 private theorem inverse_abs_sub {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    |x⁻¹ - y⁻¹| = |x-y|/(|x|*|y|) := by
-  have h : x⁻¹ - y⁻¹ = (y-x)/(x*y) := by field_simp [hx, hy] <;> ring
+    |x⁻¹ - y⁻¹| = |x-y|/(|x| * |y|) := by
+  have h : x⁻¹ - y⁻¹ = (y-x)/(x*y) := by field_simp [hx, hy]
   rw [h, abs_div, abs_mul, abs_sub_comm y x]
 
 /-- Divided differences use the same active set and require only the two parameter endpoints. -/
@@ -193,9 +193,9 @@ theorem lowInverse_weighted_sub {a w : ℕ → ℝ} {c b ω α β z : ℝ} {i j 
       rw [hFα, hFβ, inverse_abs_sub hneα hneβ, hdiff, abs_mul, abs_neg]
       have hP := mul_le_mul hDα hDβ hGhalf.le (abs_nonneg (lowDivisor a ω α i j))
       calc
-        _ ≤ (|α-β|*G)/((G/2)*(G/2)) :=
+        _ ≤ (|α-β| * G)/((G/2)*(G/2)) :=
           div_le_div_of_nonneg_left (mul_nonneg (abs_nonneg _) hG.le) (mul_pos hGhalf hGhalf) hP
-        _ = _ := by field_simp [hG.ne'] <;> ring
+        _ = _ := by field_simp [hG.ne']
     have hzG : z/G ≤ (2/c+1)/(1+indexDistance i j) := weight_over_gap hc hw hw₁ hgap hb hz hact
     calc
       _ ≤ z*(4*|α-β|/G) := mul_le_mul_of_nonneg_left hInv hz₀
