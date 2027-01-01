@@ -1,4 +1,5 @@
 import Return41
+import GapClasses
 import GapSpectrum
 import PhysicalMeasure
 import LabelBudget
