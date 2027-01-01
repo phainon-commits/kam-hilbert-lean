@@ -72,7 +72,7 @@ theorem physical_positive {a : ℝ} (ha : a < 1 / (2 * Real.sqrt 2))
   exact hi.not_ge hu
 
 /-- The constant and threshold are independent of the prescribed countable
-list of forbidden exact gaps. The approximating shells all admit gap 1/2. -/
+list of forbidden exact gaps. The approximating shells all realize gap 1/2. -/
 theorem Wiener40.mass_cantor (hf : Wiener40 (2*h) f B) (hh : 0 < h) :
     ∃ C η : ℝ, 0 < C ∧ 0 < η ∧ ∀ ε : ℝ, 0 < |ε| → |ε| ≤ η →
       ∀ D : Set ℝ, D.Countable →
