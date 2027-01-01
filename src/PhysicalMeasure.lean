@@ -35,7 +35,8 @@ private theorem interval_rescale (S : Set ℝ) :
     intro x hx
     have hl := (div_le_iff₀ hs).mp hx.1.1
     have hr := (le_div_iff₀ hs).mp hx.1.2
-    refine ⟨⟨by rwa [mul_comm],by rwa [mul_comm]⟩,?_⟩
+    rw [mul_comm x] at hl hr
+    refine ⟨⟨hl,hr⟩,?_⟩
     rintro ⟨m,hm,he⟩
     have hmx : m = x := mul_left_cancel₀ hs.ne' he
     exact hx.2 (hmx ▸ hm)
