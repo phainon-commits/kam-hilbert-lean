@@ -43,7 +43,7 @@ theorem Wiener40.select_masses (hf : Wiener40 (2*h) f B) (hh : 0 < h)
   refine ⟨fun x => if hx : x ∈ labelInterval ∩ safeLabels γ then
     Classical.choose (hm x hx) else 0,?_⟩
   intro x hx
-  rw [dif_pos hx]
+  simp only [dif_pos hx]
   exact Classical.choose_spec (hm x hx)
 
 def TrackedSet41 (ε : ℝ) (f : Frequency 2 → ℝ) : Set ℝ :=
