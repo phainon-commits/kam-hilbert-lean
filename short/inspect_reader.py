@@ -9,7 +9,7 @@ def out(*cmd):
 log=pdf.with_suffix(".log").read_text(errors="replace")
 texts=out("pdftotext","-layout",pdf,"-").strip().split("\f")
 clean=["".join(unicodedata.normalize("NFKC",s).split()) for s in texts]
-tokens=["同一个频隙","扰动能量是零","两个交点","固定整条链","六个位置","原始样本","振子归零","哪些结论"]
+tokens=["同一个频隙","扰动能量是零","两个交点","固定整条链","六个位置","原始样本","振子归零","核对文中的结论"]
 png=Path("previews")
 png.mkdir(exist_ok=True)
 for j,t in enumerate(clean,1):
