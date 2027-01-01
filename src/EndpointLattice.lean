@@ -66,7 +66,7 @@ theorem latticeBudget_finset_bound (S : Finset (ℕ →₀ ℤ)) :
     _ = ∑ k ∈ S, ∏ j : Fin N, ordinaryWeight j (restrictMode N k j) :=
       Finset.sum_congr rfl fun k hk => latticeBudget_restrict (hs k hk)
     _ = ∑ x ∈ S.image (restrictMode N), ∏ j : Fin N, ordinaryWeight j (x j) :=
-      (Finset.sum_image hinj).symm
+      by rw [Finset.sum_image hinj]
     _ ≤ ∑ x ∈ modeBox N K, ∏ j : Fin N, ordinaryWeight j (x j) :=
       Finset.sum_le_sum_of_subset_of_nonneg hsub (fun x _ _ =>
         Finset.prod_nonneg fun j _ => ordinaryWeight_nonneg j (x j))

@@ -51,7 +51,7 @@ private theorem majorant_step {γ u p : ℝ} (hγ : 0 < γ) (hu : 4 ≤ u)
         mul_le_mul_of_nonneg_left hb (Real.exp_pos _).le
       _ = _ := by rw [show -(2*u) = -u + -u by ring, Real.exp_add]; ring
   have hquad : γ⁻¹ * Real.exp (u/4) * p^2 ≤ γ * Real.exp (-((7/4)*u)) := by
-    have hγ₂ : γ⁻¹ * γ^2 = γ := by field_simp [hγ.ne'] <;> ring
+    have hγ₂ : γ⁻¹ * γ^2 = γ := by field_simp [hγ.ne']
     have hsq : Real.exp (-u)^2 = Real.exp (-u + -u) := by rw [pow_two, Real.exp_add]
     calc
       _ ≤ γ⁻¹ * Real.exp (u/4) * (γ * Real.exp (-u))^2 :=
@@ -104,7 +104,9 @@ private theorem summable_geometric_majorant {f : ℕ → ℝ} {C : ℝ} (hf : �
   refine ⟨hs, (hs.tsum_le_tsum hdom hg.summable).trans_eq ?_⟩
   calc
     _ = C * (1 - 1/2)⁻¹ := hg.tsum_eq
-    _ = 2*C := by norm_num <;> ring
+    _ = 2*C := by
+      norm_num
+      ring
 
 theorem truncated_newton_summable {γ U : ℝ} {p : ℕ → ℝ} (hγ : 0 < γ) (hU : 4 ≤ U)
     (hp : ∀ n, 0 ≤ p n) (hinit : p 0 ≤ γ * Real.exp (-U)) (hstep : NewtonRecurrence γ U p) :
@@ -113,8 +115,9 @@ theorem truncated_newton_summable {γ U : ℝ} {p : ℕ → ℝ} (hγ : 0 < γ) 
     calc
       _ ≤ γ * Real.exp (-newtonSchedule U n) := truncated_newton_le hγ hU hp hinit hstep n
       _ ≤ γ * (Real.exp (-U) * (1/2 : ℝ)^n) := mul_le_mul_of_nonneg_left
-        (by simpa only [neg_mul, one_mul] using geometric_majorant hU
-          (show (3/4 : ℝ) ≤ 1 by norm_num) n) hγ.le
+        (by
+          have he := geometric_majorant hU (show (3/4 : ℝ) ≤ 1 by norm_num) n
+          simpa only [neg_mul, one_mul] using he) hγ.le
       _ = _ := by ring
   simpa only [mul_assoc] using summable_geometric_majorant hp hdom
 
