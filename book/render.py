@@ -57,6 +57,10 @@ parts = [
         "site-theorem", "site-pair", "site-weight", "site-kam", "site-sampling"]),
     ("25", "跨块耦合与分组反馈", [
         "site-stability", "site-example", "site-feedback"]),
+    ("26", "临界链上的解析正规化", [
+        "chain-theorem", "chain-spectrum", "chain-entropy", "chain-midpoint", "chain-synthesis"]),
+    ("27", "连通链上的全维不变环面", [
+        "chain-kam", "chain-physical", "chain-example"]),
 ]
 names = [n for _,_,group in parts for n in group]
 assert len(names)==len(set(names))
@@ -177,7 +181,7 @@ intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
 emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
-    if pnum in ("04","08","10","13","17","21","24"):
+    if pnum in ("04","08","10","13","17","21","24","26"):
         emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:
