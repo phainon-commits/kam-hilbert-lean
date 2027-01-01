@@ -68,7 +68,7 @@ theorem physical_positive {a : ℝ} (ha : a < 1 / (2 * Real.sqrt 2))
     · exact Or.inr h'
     · exact Or.inl ⟨hx,h'⟩
   have hu := (measure_mono (μ := volume) hcov).trans (measure_union_le _ _)
-  rw [le_antisymm h (zero_le _),add_zero] at hu
+  rw [le_antisymm h zero_le,add_zero] at hu
   exact hi.not_ge hu
 
 /-- The constant and threshold are independent of the prescribed countable
