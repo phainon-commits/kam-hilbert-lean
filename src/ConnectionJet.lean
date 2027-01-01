@@ -33,9 +33,11 @@ theorem inverse_transport_jet {A L T W Tω Wω : R}
     Wω = L * W - W * A := by
   calc
     Wω = -(W * A * (T * W)) + (W * T) * L * W := by
-      rw [hWω, hTω] <;> noncomm_ring
+      rw [hWω, hTω]
+      noncomm_ring
     _ = L * W - W * A := by
-      simp only [hTW, hWT, mul_one, one_mul] <;> noncomm_ring
+      simp only [hTW, hWT, mul_one, one_mul]
+      noncomm_ring
 
 /-- Differentiating the frame in a second direction gives the connection equation. -/
 theorem connection_jet {A Aη L T W Tω Tη Tωη Wω U Uω : R}
@@ -49,9 +51,11 @@ theorem connection_jet {A Aη L T W Tω Tη Tωη Wω U Uω : R}
   have htransport : Uω = Aη + A * U - U * A := by
     calc
       Uω = Aη * (T * W) + A * (Tη * W) - (Tη * W) * A := by
-        rw [hUω, hTωη, hW] <;> noncomm_ring
+        rw [hUω, hTωη, hW]
+        noncomm_ring
       _ = Aη + A * U - U * A := by rw [hTW, mul_one, hU]
-  rw [htransport] <;> noncomm_ring
+  rw [htransport]
+  noncomm_ring
 
 /-- The commutator seen in instantaneous coordinates. The middle term is the
 conjugate of the original derivative, before differentiating the change of frame. -/
@@ -102,13 +106,15 @@ transport equation with the original generator. -/
 theorem constant_group_transport_jet {A L T Tω G Gω : R}
     (hTω : Tω = A * T - T * L) (hGω : Gω = L * G) :
     Tω * G + T * Gω = A * (T * G) := by
-  rw [hTω, hGω] <;> noncomm_ring
+  rw [hTω, hGω]
+  noncomm_ring
 
 /-- Product rule for the inverse propagation factor. -/
 theorem constant_group_inverse_jet {A L W Wω GInv GInvω : R}
     (hWω : Wω = L * W - W * A) (hGInvω : GInvω = -(GInv * L)) :
     GInvω * W + GInv * Wω = -((GInv * W) * A) := by
-  rw [hWω, hGInvω] <;> noncomm_ring
+  rw [hWω, hGInvω]
+  noncomm_ring
 
 /-- When the constant-group factor does not vary in the second direction,
 the right logarithmic derivative is that of the frame. -/

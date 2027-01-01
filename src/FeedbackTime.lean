@@ -81,7 +81,7 @@ theorem feedback_time_of_prefix {M : ℝ → ℝ} {T a d η : ℝ}
     calc
       a * η + d * t * (2 * a * η)^2 = a * η + (a * η / 2) * (8 * a * d * η * t) := by ring
       _ ≤ a * η + (a * η / 2) * 1 :=
-        add_le_add_left (mul_le_mul_of_nonneg_left htbudget (by positivity)) _
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left htbudget (show 0 ≤ a * η / 2 by positivity))
       _ = (3/2) * a * η := by ring
   have hbound (t : ℝ) (ht : t ∈ Icc 0 T) :
       a * η + d * t * (2 * a * η)^2 < 2 * a * η :=
@@ -114,7 +114,7 @@ theorem feedback_time_of_integral {M : ℝ → ℝ} {T a d η : ℝ}
   calc
     M t ≤ a * η + d * (∫ s in (0 : ℝ)..t, (M s)^2) := henergy t ht
     _ ≤ a * η + d * (t * (2 * a * η)^2) :=
-      add_le_add_left (mul_le_mul_of_nonneg_left hint_le (zero_le_one.trans hd)) _
+      add_le_add le_rfl (mul_le_mul_of_nonneg_left hint_le (zero_le_one.trans hd))
     _ = a * η + d * t * (2 * a * η)^2 := by rw [mul_assoc d t]
 
 /-- The explicit feedback window can be intersected with any given interval of continuity. -/
