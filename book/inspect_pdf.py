@@ -11,14 +11,24 @@ if not pages[-1].strip():
     pages.pop()
 pages=[unicodedata.normalize("NFKC",p) for p in pages]
 text="".join("".join(pages).split())
-required=["无穷维","同一个质量","反函数","Hamilton","非零","补概率","对数角权","0.82567206521765477783613","0.3031893729272944","双频质量","严格为正","布鲁诺","正规质量闭包","绕行换框","全壳同胚","纯奇异连续","质量响应","分层约化定理","临界谱隙阶","截断定理","半阶能量","裸环面","非线性稳定时间","重排非共振窗","慢相位","两种局部维数","双无界谱定理","原坐标抽样","同组补偿","双列全维定理","任意幂次稳定定理","分数域中的物理解","定量稳定定理","权次数","近似作用量在物理轨道","物理展平到定量","修正作用量的误差"]
+required=["无穷维","同一个质量","反函数","Hamilton","非零","补概率","对数角权","0.82567206521765477783613","0.3031893729272944","双频质量","严格为正","布鲁诺","正规质量闭包","绕行换框","全壳同胚","纯奇异连续","质量响应","分层约化定理","临界谱隙阶","截断定理","半阶能量","裸环面","非线性稳定时间","重排非共振窗","慢相位","两种局部维数","双无界谱定理","原坐标抽样","同组补偿","双列全维定理","任意幂次稳定定理","分数域中的物理解","定量稳定定理","权次数","近似作用量在物理轨道","物理展平到定量","修正作用量的误差","原坐标扭转定理","二元扭转的收敛平均","每个活动位置只计一次","块扭转下的全维几何","原坐标扭转后的整图迭代","原位置扭转下的物理初值抽样","临界相邻混合与跨块非线性","原位置扭转与两列之间的相位反馈"]
 issues=[w for w in required if w not in text]
 previews=Path("pages")
 previews.mkdir(exist_ok=True)
-samples={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,len(pages),len(pages)//2}
-for s in ("高阶时收紧","双频质量漂移的精确","漂移级数每一阶","双横轴波形","布鲁诺半径","有符号平均和轴","无限作用量整图","自动约化。不预先","模型和适用条件","任意固定扰动下","把高模余项单独传递","折点的消失阶","整数绕行是否用尽","平方之后总有","两个质量之间有缺口","什么样的闭集","大质量端的统一","同一波形上的纯","谱投影和尾部","标量线性步和实平均","临界阶归约定理","行平方和为什么","原始Bruno积分","无穷作用量的截断","模型和适用域","接近对数的谱隙","两种联合参数尺度","无界法向算子","同相点实现","物理邻域内的修正","偏离零截面","跟踪相位与","切向变分的常量","角模计数的精确","每个角模只用","慢相位对可测","纯奇异连续谱的","尺度之间的空隙","谱测度的两种局部","切向与法向同时","能量稳定时间","两列振子同时","精确辛变换","原坐标抽样","两坐标矩形","备用坐标","无穷多远距离","任意幂次的稳定时间","薄域中的有限阶","从有限坐标变分","分数域中的物理解","从任意幂次到显式","正向递推的有序树","近似作用量在物理轨道","物理展平到定量","修正作用量的误差"):
+aux = pdf.with_suffix(".aux").read_text()
+numbers = [int(m[1]) for m in re.finditer(r"^\\ProofChapter\{chap([0-9]+)\}", "\n".join(tex), re.M)]
+contents = [int(m[1]) for m in re.finditer(r"^\\ContentsLine\{chap([0-9]+)\}", "\n".join(tex), re.M)]
+references = [(int(m[1]),int(m[2])) for m in re.finditer(
+    r"\\newlabel\{pg:chap(\d+)\}\{\{[^{}]*\}\{(\d+)\}",aux)]
+starts = [n for _,n in references]
+index_ok = (numbers == contents == [c for c,_ in references] == list(range(1,len(numbers)+1))
+            and len(numbers) >= 104 and len(set(starts)) == len(starts)
+            and starts == sorted(starts) and 1 < starts[0] <= starts[-1] <= len(pages))
+print("Chapter references", len(numbers), len(contents), len(starts), index_ok)
+samples=set(range(1,starts[0] if index_ok else 20))|{len(pages),len(pages)//2}
+for s in ("高阶时收紧","双频质量漂移的精确","漂移级数每一阶","双横轴波形","布鲁诺半径","有符号平均和轴","无限作用量整图","自动约化。不预先","模型和适用条件","任意固定扰动下","把高模余项单独传递","折点的消失阶","整数绕行是否用尽","平方之后总有","两个质量之间有缺口","什么样的闭集","大质量端的统一","同一波形上的纯","谱投影和尾部","标量线性步和实平均","临界阶归约定理","行平方和为什么","原始Bruno积分","无穷作用量的截断","模型和适用域","接近对数的谱隙","两种联合参数尺度","无界法向算子","同相点实现","物理邻域内的修正","偏离零截面","跟踪相位与","切向变分的常量","角模计数的精确","每个角模只用","慢相位对可测","纯奇异连续谱的","尺度之间的空隙","谱测度的两种局部","切向与法向同时","能量稳定时间","两列振子同时","精确辛变换","原坐标抽样","两坐标矩形","备用坐标","无穷多远距离","任意幂次的稳定时间","薄域中的有限阶","从有限坐标变分","分数域中的物理解","从任意幂次到显式","正向递推的有序树","近似作用量在物理轨道","物理展平到定量","修正作用量的误差","原坐标扭转定理","二元扭转的收敛平均","每个活动位置只计一次","块扭转下的全维几何","原坐标扭转后的整图迭代","原位置扭转下的物理初值抽样","临界相邻混合与跨块非线性","原位置扭转与两列之间的相位反馈"):
     for j,p in enumerate(pages,1):
-        if j<=17: continue
+        if index_ok and j<starts[0]: continue
         if s in "".join(p.split()):
             samples.add(j)
             break
@@ -38,12 +48,12 @@ for i,q in sorted(scaled,key=lambda a:-a[1])[:36]:
 blank=[j for j,p in enumerate(pages,1) if len(p.strip())<40]
 sparse=[(j,len(p.strip())) for j,p in enumerate(pages,1) if len(p.strip())<250]
 report=dict(commit=os.environ.get("GITHUB_SHA"),sha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),
-            pages=len(pages),required_missing=issues,blank=blank,sparse=sparse,
+            pages=len(pages),chapters=len(numbers),index_ok=index_ok,chapter_pages=starts,required_missing=issues,blank=blank,sparse=sparse,
             missing_glyphs=missing,vertical=vertical,overfull=boxes,scaled=scaled,
             unresolved="undefined references" in log)
 Path("inspection.json").write_text(json.dumps(report,indent=2,ensure_ascii=False))
 print("Text",issues,"short pages",sparse,"glyphs",missing[:8],"vertical",vertical[:6])
 print("Overfull boxes",len(boxes),"display reductions",len(scaled))
-assert len(pages)>25 and not issues and not blank and not missing and not report["unresolved"]
+assert index_ok and len(pages)>25 and not issues and not blank and not missing and not report["unresolved"]
 assert not vertical and not boxes and not scaled
 

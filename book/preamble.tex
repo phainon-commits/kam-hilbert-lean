@@ -17,7 +17,7 @@
 \definecolor{fog}{HTML}{E9F5F2}
 \definecolor{muted}{HTML}{496676}
 \usepackage[unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={无穷维 KAM · 从固定频隙到不变环面},pdfsubject={KAM-Return v41},pdfauthor={KAM-Return}}
+\hypersetup{pdftitle={无穷维 KAM · 从固定频隙到全维环面},pdfsubject={KAM-Return v41},pdfauthor={KAM-Return}}
 \newcommand{\KCommit}{@@SHA@@}
 \newcommand{\KSource}{@@SOURCE@@}
 \newcommand{\KText}[1]{{\sffamily\bfseries\color{deep}#1}}
@@ -63,7 +63,7 @@
 \newcommand{\ContentsGroup}[2]{\par\addvspace{5pt}{\sffamily\bfseries\color{rust}#1\hspace{5mm}#2\par}}
 \newcommand{\ContentsLine}[3]{%
  {\setlength{\parskip}{.4pt}\small\sffamily
- \hyperlink{#1}{\hspace{9mm}\textcolor{muted}{#2}\hspace{4mm}#3}%
+ \hyperlink{#1}{\hspace{9mm}\makebox[10mm][l]{\textcolor{muted}{#2}}#3}%
  \hfill\pageref{pg:#1}\par}}
 \newcommand{\ProofChapter}[5]{%
  \clearpage\renewcommand{\bandname}{#3\quad #4}

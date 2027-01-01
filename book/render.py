@@ -53,6 +53,10 @@ parts = [
     ("23", "可计算的稳定时间尺度", [
         "effective-time", "effective-series", "effective-transport", "effective-smooth",
         "effective-stability"]),
+    ("24", "原物理作用量上的全维定理", [
+        "site-theorem", "site-pair", "site-weight", "site-kam", "site-sampling"]),
+    ("25", "跨块耦合与分组反馈", [
+        "site-stability", "site-example", "site-feedback"]),
 ]
 names = [n for _,_,group in parts for n in group]
 assert len(names)==len(set(names))
@@ -173,7 +177,7 @@ intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
 emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
-    if pnum in ("04","08","10","13","17","21"):
+    if pnum in ("04","08","10","13","17","21","24"):
         emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:

@@ -6,7 +6,7 @@
 \node[anchor=east,font=\sffamily\bfseries\large,text=white] at (82,122) {41};
 \draw[white!35!deep,line width=.5pt](-81,113)--(81,113);
 \node[anchor=west,font=\sffamily\bfseries\fontsize{38}{42}\selectfont,text=white] at (-82,90) {无穷维 KAM};
-\node[anchor=west,font=\sffamily\bfseries\fontsize{21}{29}\selectfont,text=mint] at (-82,67) {从固定频隙到不变环面};
+\node[anchor=west,font=\sffamily\bfseries\fontsize{21}{29}\selectfont,text=mint] at (-82,67) {从固定频隙到全维环面};
 \begin{scope}[shift={(0,-10)}]
 @@COVER@@
 \end{scope}
@@ -155,3 +155,24 @@ $\delta$ 是预先指定的频隙。选择质量时无需知道初态，也无�
 第 96 章比较两个时刻。修正量可能与初始距离同阶，但它在高编号处衰减很快。其余的累计漂移则控制在距离的平方以内。分别估计这两项，最后合并，才能保住 $C\delta$ 这一尺度。
 \par\smallskip
 第 92 至 96 章给出分析证明。机器核验覆盖的具体命题及其假设可在随附的源码和核验记录中逐一查阅。
+
+\clearpage
+\pdfbookmark[1]{原物理坐标的全维定理}{site}
+\BigTitle{10\qquad 原位置扭转}{保留每个振子原来的四次项}
+在第 97 章，把全部振子排成一列。记 $I_j=|z_j|^2/2$。将对角的线性振动、每个位置自身的四次能量、跨位置的耦合写在同一个 Hamilton 量里。
+\[
+ H=\sum_{j\ge1}\left(j^2 I_j+\tfrac12 I_j^2\right)
+       +\varepsilon\left(\tfrac12\langle z,Vz\rangle+P(z,\overline z)\right).
+\]
+$V$ 是单点与二元块组成的自伴矩阵。高处一对相邻振子之间的矩阵元允许与它们的频差同阶。$P$ 则可以连通所有块，甚至破坏共同旋转对称性。具体的解析衰减条件见第 97 章式 (3)。
+\KPanel{\KText{在原物理坐标中抽样。}\quad 任意固定全部初相，独立均匀抽取
+\[
+ I_j\in[j^{-8},2j^{-8}],\qquad j\ge1.
+\]
+在定理条件下，至少以 $1-C\sqrt{|\varepsilon|}$ 的概率，初态位于一张全维不变环面上。每个原位置振幅始终与 $j^{-4}$ 同阶。轨道全时存在，且在这张环面上等分布。}
+\KSubhead{换基会改变四次项}
+将一对振子的线性部分对角化，原来的四次项随即依赖两个相角之差。第 98 章利用这对振子的共同旋转，在固定复邻域内逐次消去相对角。每一步的余项都服从二次递推。新扭转会混合两个作用量，但仍可逆。
+\KSubhead{如何回到抽样时的坐标}
+参数盒中的好集要经过两次反解，才能告诉我们哪些物理初态走在环面上。第 101 章固定其余坐标，沿单个原位置改变作用量，控制整个频率列的变化，再沿每个共振窗测量坏集。
+\KSubhead{适用范围}
+第 103 章给出含无穷多个临界相邻耦合和长距离耦合的例子。第 104 章说明另一列振子提供守恒参数时如何恢复辛结构。这里对无界部分 $V$ 保留了分块限制。
