@@ -33,7 +33,7 @@ theorem badRayMode_bound {a w : ℕ → ℝ} {d : ℕ → ℝ → ℝ} {c ω r :
     split
     · exact melnikov_window_volume hc hw hw₁ hgap hd (by assumption)
     · rw [measure_empty]
-      exact zero_le _
+      exact zero_le
   calc
     _ ≤ volume (⋃ p, A p) := measure_mono hsub
     _ ≤ ∑' p, volume (A p) := measure_iUnion_le _

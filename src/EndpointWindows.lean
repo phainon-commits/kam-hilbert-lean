@@ -165,6 +165,6 @@ theorem melnikov_window_volume {a w : ℕ → ℝ} {d : ℕ → ℝ → ℝ}
         exact (hn ⟨α, hα⟩).elim
       · simp
     rw [he, measure_empty]
-    exact zero_le _
+    exact zero_le
 
 end KAMEndpoint
