@@ -10,8 +10,10 @@ $$
 $$
 这里 $D,R,I$ 表示系数的三个分量。令 $B=A(D,R,I)$。当 $\eta$ 足够小时，存在 $m>0$、实解析 $f$ 和周期解析矩阵 $G$，使
 $$
- (LG)G^{-1}+G B G^{-1}=A(-\sqrt2\,m e_D+4xm f e_R),\qquad
+\begin{gathered}
+ (LG)G^{-1}+G B G^{-1}=A(-\sqrt2\,m e_D+4xm f e_R),\\
  |m-m_0|+\|f-f_0\|_{h'}+\|G-I_2\|_{h'}\le C\eta .
+\end{gathered}
  \tag{1}
 $$
 $G$ 在实角取值于 $SU(2)$。常数可依赖 $x,m_0,h,h',f_0$。特别地，若 $\widetilde V$ 是输入系数的框架，$G\widetilde V$ 就是新物理方程到同一目标的框架。

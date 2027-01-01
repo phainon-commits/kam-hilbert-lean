@@ -128,10 +128,11 @@ $$
 角微分在空间权中另付代价。因 $w_j\le e^{A M^{1/p}}$ 对支撑内每个 $j$ 成立，
 
 $$
+\begin{gathered}
 \sum_jw_j|k_j|\le M e^{A M^{1/p}},\qquad
-\|Dg\|_{s-a}\le \mathcal D_a\|g\|_s,
-\quad
+\|Dg\|_{s-a}\le \mathcal D_a\|g\|_s,\\
 \mathcal D_a=\max(1,2/a)\exp\!\left(K_Aa^{-1/(p-1)}\right).
+\end{gathered}
 \tag{5}
 $$
 
@@ -202,11 +203,13 @@ $\|\mathcal J\|_{s-2a}\le3L_a\mathcal D_a e$。
 逐块相乘得到
 
 $$
+\begin{gathered}
 N^{-1}(D_{\mathrm{st}}X(K)N-LN)
-=\begin{pmatrix}0&T\\0&0\end{pmatrix}+\mathcal R,\quad
+=\begin{pmatrix}0&T\\0&0\end{pmatrix}+\mathcal R,\\
 \mathcal R_{\bullet1}=N^{-1}DE,\quad
 \mathcal R_{12}=0,\quad
 \mathcal R_{22}=-\mathcal JT-(DE_1)^TA^{-T}.
+\end{gathered}
 $$
 
 因此 $\|\mathcal R\|_{s-2a}\le12\gamma L_a\mathcal D_a e$。令 $g_1=A^{-1}E_1,\ g_2=A^TE_2-B_1^TE_1$，依次取

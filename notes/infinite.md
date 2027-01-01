@@ -15,9 +15,11 @@ $$
 
 取 $a_j=j^{-8}$，$b_j=j^{10}$。$P$ 在所用质量球邻域是实解析函数，取实值。以下显式级数条件足够。设 $h>0$，用有限支撑的非负整数列 $p,q$ 写
 $$
- P=\sum_{p,q} c_{pq} z^p\bar z^q,\qquad c_{pq}=\overline{c_{qp}},\qquad
+\begin{gathered}
+ P=\sum_{p,q} c_{pq} z^p\bar z^q,\qquad c_{pq}=\overline{c_{qp}},\\
  B=\sum_{p,q}|c_{pq}|\,8^{|p+q|_1}
  \exp\!\left(2h\sum_j b_j(p_j+q_j)\right)<\infty .
+\end{gathered}
 \tag{2}
 $$
 事实上 (2) 已在 $\|z\|_2<8$ 的每个较小球上给出局部一致的解析级数及任意固定阶导数。相空间只在使用该级数的邻域内讨论。取参数 $\xi\in[0,1]^{\mathbb N}$，令

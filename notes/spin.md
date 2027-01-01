@@ -21,8 +21,10 @@ $$
 $$
 先取共同空间生成元 $i\Lambda$，$\Lambda e_k=\lambda_k e_k$，谱为任意实列，允许无界。原件的自由生成元对应 $\lambda_k=-a_k$。研究
 $$
- H=-A\cdot\Omega+\tfrac12\sum_{j=0,1}\langle x_j,\Lambda x_j\rangle+F,\qquad
+\begin{gathered}
+ H=-A\cdot\Omega+\tfrac12\sum_{j=0,1}\langle x_j,\Lambda x_j\rangle+F,\\
  F=W(M)-\tfrac{\sqrt2}{4}MD+\tfrac\beta8D^2+\varepsilon P(\theta,M,D,R,I).
+\end{gathered}
  \tag{1}
 $$
 第 40 版给定的 $P=f(\theta)MR$ 是主例。下文也覆盖其他仅通过 Gram 矩阵依赖状态的解析 $P$，解析域条件见第 2 节。若 $x\notin D(\Lambda)^2$，结论针对温和流，不要求能量的无界项或整个 Hilbert 梯度在那里存在。
@@ -90,9 +92,12 @@ $$
 
 对任意实 $(\theta,\varphi)$，这些图在真实 $D\in[-r,r]$ 中漏掉的长度至多
 $$
+\begin{gathered}
  C_{\rm gap}\gamma,\qquad
- C_{\rm gap}=17+(\beta^{-1}+1/15)C_{\rm res},\qquad
- C_{\rm res}=4\cdot5^d\sum_{j\ge0}(1+(j+1)\log2)\,2^{(d-\tau)j}.\tag{7}
+ C_{\rm gap}=17+(\beta^{-1}+1/15)C_{\rm res},\\
+ C_{\rm res}=4\cdot5^d\sum_{j\ge0}(1+(j+1)\log2)\,2^{(d-\tau)j}.
+\end{gathered}
+\tag{7}
 $$
 当 $0<r<8\gamma$ 时，允许图族为空，区间长度本身就小于 $16\gamma$。当 $\varepsilon\ne0$ 足够小时取 $\gamma=\sqrt{2JW_* C|\varepsilon|}$，得到对全部 $r$ 一致的 $O(\sqrt{|\varepsilon|})$ 绝对补长度。零扰动可直接使用全部未扰动图，无须小除数。
 
@@ -218,9 +223,11 @@ $$
 
 本节所有 $D,\varphi,s,F$ 沿 (6) 取值，$L$ 仍为 $\Omega\cdot\partial_\theta+\nu\partial_\alpha$。引入
 $$
+\begin{gathered}
  C_0=2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
- a=\sqrt{(r+D)/(2r)},\quad b_0=\sqrt{(r-D)/(2r)},\quad
+ a=\sqrt{(r+D)/(2r)},\quad b_0=\sqrt{(r-D)/(2r)},\\
  T_0=C_0\begin{pmatrix}a&-b_0e^{-i\varphi}\\ b_0e^{i\varphi}&a\end{pmatrix}.
+\end{gathered}
 $$
 这是全局周期的实解析酉框架。因 $C_0^* S_1 C_0=\operatorname{diag}(1,-1)$，$C_0^*S_2 C_0=S_1$，$C_0^*S_3 C_0=-S_3$，直接相乘有
 $$

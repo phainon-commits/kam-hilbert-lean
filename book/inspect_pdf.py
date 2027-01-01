@@ -45,5 +45,5 @@ Path("inspection.json").write_text(json.dumps(report,indent=2,ensure_ascii=False
 print("Text",issues,"short pages",sparse,"glyphs",missing[:8],"vertical",vertical[:6])
 print("Overfull boxes",len(boxes),"display reductions",len(scaled))
 assert len(pages)>25 and not issues and not blank and not missing and not report["unresolved"]
-assert not vertical and not any(w>2 for w,i,j in boxes)
+assert not vertical and not boxes and not scaled
 

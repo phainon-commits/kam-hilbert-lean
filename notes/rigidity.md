@@ -23,11 +23,12 @@ $$
 $$
 后一个估计先用 $Q_0-e$ 的算子范数，再用 $(-iS_D)iS_D=\mathbf1$。积分得对每个 $T>0$
 $$
+\begin{gathered}
  \left|\frac1T\int_0^T\langle v(t),y(t)\rangle\,dt\right|
-       \le \eta_*+\frac4{|\kappa'-\kappa|T},
-\qquad
+       \le \eta_*+\frac4{|\kappa'-\kappa|T},\\
  \frac1T\int_0^T\|v(t)-y(t)\|^2\,dt
        \ge 2-2\eta_*-\frac8{|\kappa'-\kappa|T}.
+\end{gathered}
 \tag{14}
 $$
 没有对待排除的共轭施加线性或可微性。只用了实际轨道可微。若另一个共轭把一条这样的自由轨道送到全时间距离至多 $\eta$ 的轨道，必有 $\eta^2\ge2-2\eta_*$。只要 $\eta^2<2-2\eta_*$，允许的质量就唯一。同一频隙的两套构造若都充分靠近恒等，所选的质量也必须相同。这个推论不声称换框唯一。

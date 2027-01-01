@@ -21,8 +21,10 @@ $$
 给定实结构和奇偶结构精确成立的多项式
 
 $$
-U=w\mathbf1+i u\cdot S,\quad U(0)=\mathbf1,\quad k_*(0)=0,\qquad
+\begin{gathered}
+U=w\mathbf1+i u\cdot S,\quad U(0)=\mathbf1,\quad k_*(0)=0,\\
 \mathcal E=LU-(A_0+A(P+k_*Q))U+UA_0=e_0\mathbf1+i\mathbf e\cdot S .
+\end{gathered}
 $$
 
 实结构指实角和实 $x$ 时四个分量和 $k_*$ 都为实。参数奇偶性指 $w,u_D,k_*$ 偶，$u_R,u_I$ 奇，等价于 $U(-x)=(iS_D)U(x)(iS_D)^{-1}$ 和 $k_*(-x)=k_*(x)$。近似多项式的 $\mathcal E$ 在 $1$ 到 $N$ 阶也允许非零，验收需覆盖各阶和全部角模。当 $U,k_*$ 的次数不超过 $N$ 时，最高必查到 $2N+1$。以 $\widehat E_j$ 上界各残差分量范数，令 $E_*=\widehat E_0+\widehat E_D+\widehat E_R+\widehat E_I$。

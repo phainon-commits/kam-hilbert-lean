@@ -273,11 +273,13 @@ $$
 $\|\mathcal J\|_{s-2a}\le3L_a^2e$。逐块相乘得到
 
 $$
+\begin{gathered}
 N^{-1}(\mathcal B N-LN)
-=\begin{pmatrix}0&T\\0&0\end{pmatrix}+\mathcal R,\qquad
+=\begin{pmatrix}0&T\\0&0\end{pmatrix}+\mathcal R,\\
 \mathcal R_{\bullet1}=N^{-1}DE_{\rm def},\qquad
 \mathcal R_{12}=0,\quad
 \mathcal R_{22}=-\mathcal JT-(DE_1)^TA_1^{-T}.
+\end{gathered}
 $$
 
 第一列来自切向方程。第二列下方由

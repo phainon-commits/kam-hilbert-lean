@@ -40,9 +40,11 @@ $$
 
 按[旋转展平](rotating-chart.md)的图域论证，若 $\Psi_s$ 是一段生成流，则 $U_h(-t)\Psi_s U_h(t)$ 是光滑带参 Hamilton 流。由 $U_h(t)\Psi_s(y)=\big(U_h(t)\Psi_s U_h(-t)\big)(U_h(t)y)$ 在 $t=0$ 的差商，得到 $\Psi_s$ 保持图域，且在图范数中连续。逆流给出逆向的图域保持。对图初值沿同伦求二次能量导数，得到
 $$
+\begin{gathered}
  Q_h(\Psi_1(y))-Q_h(y)
-   =-\int_0^1 (D_{\Lambda(h)}K_s)(\Psi_s(y))\,ds,
- \qquad D_{\Lambda(h)}K_s(z)=\left.\partial_t K_s(U_h(t)z)\right|_{t=0} .
+   =-\int_0^1 (D_{\Lambda(h)}K_s)(\Psi_s(y))\,ds,\\
+D_{\Lambda(h)}K_s(z)=\left.\partial_t K_s(U_h(t)z)\right|_{t=0} .
+\end{gathered}
  \tag{2}
 $$
 求导可把二次项差分写成线性项加余项 $\tfrac12\operatorname{Re}\langle\delta z,D_h\delta z\rangle$。图连续性与 Hilbert 强可微性使余项除以时间步后趋于零。两段右端复合相加，给出 $G_h=Q_h\circ\mathcal F-Q_h$ 在完整物理 Hilbert 邻域上的光滑延拓，关于 $h$ 也光滑。此论证只沿旋转微分构造变换的生成元。用[形式域的旋转差商](rotating-chart.md)还可把二次型等式延拓到 $D(A^{1/2})$。

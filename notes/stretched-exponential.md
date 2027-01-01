@@ -65,9 +65,11 @@ $$
 $(\mathfrak D_A+M\mathfrak D_A^2)/\gamma\le\exp(C_D M^{v_0})/\gamma$，可取 $C_D=2C_\beta+\log2+1/(e v_0)$。对带损失 $a>0$ 最大化 $C_D M^{v_0}-aM$，得到零平均逆的界
 
 $$
+\begin{gathered}
 \|L^{-1}g\|_{s-a}^\gamma\le\gamma^{-1}L_a\|g\|_s^\gamma,\quad
-L_a=\exp(K a^{-r_0}),\quad
+L_a=\exp(K a^{-r_0}),\\
 r_0=\frac{v_0}{1-v_0},\quad K=(1-v_0)C_D(C_Dv_0)^{r_0}.
+\end{gathered}
 \tag{2}
 $$
 
@@ -135,11 +137,13 @@ $$
 第一条由 Hamilton 矩阵条件消去切向二次项。第二条的两个平均恒等式分别由交换混合偏导和 $L$ 后的分部积分得出。另有
 
 $$
+\begin{gathered}
 N^{-1}(D_{\rm st}X(K)N-LN)
-=\begin{pmatrix}0&T\\0&0\end{pmatrix}+\mathcal R,\qquad
+=\begin{pmatrix}0&T\\0&0\end{pmatrix}+\mathcal R,\\
 \mathcal R_{\bullet1}=N^{-1}DE,\quad
 \mathcal R_{12}=0,\quad
 \mathcal R_{22}=-\mathcal JT-(DE_1)^TA_1^{-T}.
+\end{gathered}
 $$
 
 第一列由切向方程识别。第二列下块先使用

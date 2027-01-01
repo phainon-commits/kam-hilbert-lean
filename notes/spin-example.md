@@ -58,9 +58,11 @@ $$
 令
 
 $$
+\begin{gathered}
 \Omega=(1,\sqrt2),\qquad \nu=\sqrt3,\qquad
-m=\sqrt{3/2},\qquad r=m/2,\qquad
+m=\sqrt{3/2},\qquad r=m/2,\\
 \gamma=1/32,\quad\gamma_0=1/2,\quad \sigma=1,\quad\tau=3.
+\end{gathered}
 $$
 
 于是 $D_0=0$ 且 $r>8\gamma$。对外角非零整数 $k$，整数范数 $k_1^2-2k_2^2$ 非零，故

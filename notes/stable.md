@@ -142,9 +142,11 @@ $$
 确实，二次剩余至多 $\frac12 e^{\|g_n\|}\|g_n\|\|Y_n\|$，故 $p_{n+1}\le \lambda 2^{-n}p_n$。共轭方向变化总量由 $B(e^\Gamma-1)$ 界定。预算的末项为
 
 $$
-\|a_h-a_*\|_U\le T=\frac{A_*p}{1-\lambda}<T_0=\frac1{50\,000\,000},\qquad
+\begin{gathered}
+\|a_h-a_*\|_U\le T=\frac{A_*p}{1-\lambda}<T_0=\frac1{50\,000\,000},\\
 \left\|(\langle(\operatorname{Ad}_{V_h^{-1}}G_h)_D\rangle/u)^{-1}\right\|_U
 \le\frac{U}{g-z}.
+\end{gathered}
 \tag{6}
 $$
 
