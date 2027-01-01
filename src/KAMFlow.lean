@@ -1,4 +1,7 @@
 import Return41
+import TailMoment
+import TailOscillation
+import TailRadius
 import ClosedOrbit
 import SpringDetune
 import PureCommutator
