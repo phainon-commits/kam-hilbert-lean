@@ -58,7 +58,13 @@ theorem FixedGap41.independent_class (H : FixedGap41 Ω δ m ε f)
     have hd : n ∣ (1 : ℤ) := ⟨j,by rw [mul_comm]; exact (sub_eq_zero.mp hp).symm⟩
     have hu : |n| = 1 := Int.isUnit_iff_abs_eq.mp (isUnit_of_dvd_one hd)
     refine ⟨k,?_⟩
-    rcases (show n = 1 ∨ n = -1 by omega) with rfl|rfl
+    have hs : n = 1 ∨ n = -1 := by
+      rcases le_total 0 n with h|h
+      · rw [abs_of_nonneg h] at hu
+        exact Or.inl hu
+      · rw [abs_of_nonpos h] at hu
+        exact Or.inr (by omega)
+    rcases hs with rfl|rfl
     · left
       rw [hn,Int.cast_one,one_mul,add_comm]
     · right
