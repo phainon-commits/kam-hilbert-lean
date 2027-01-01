@@ -1,4 +1,5 @@
 import Return41
+import TrappedAction
 import EndpointRay
 import EndpointBounds
 import GapFree

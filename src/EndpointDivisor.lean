@@ -195,7 +195,9 @@ theorem lowInverse_weighted_sub {a w : ℕ → ℝ} {c b ω α β z : ℝ} {i j 
       calc
         _ ≤ (|α-β| * G)/((G/2)*(G/2)) :=
           div_le_div_of_nonneg_left (mul_nonneg (abs_nonneg _) hG.le) (mul_pos hGhalf hGhalf) hP
-        _ = _ := by field_simp [hG.ne']
+        _ = _ := by
+          field_simp [hG.ne']
+          norm_num
     have hzG : z/G ≤ (2/c+1)/(1+indexDistance i j) := weight_over_gap hc hw hw₁ hgap hb hz hact
     calc
       _ ≤ z*(4*|α-β|/G) := mul_le_mul_of_nonneg_left hInv hz₀
