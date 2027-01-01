@@ -1,5 +1,7 @@
 # 具有一般跨谱矩阵的半阶共同空间归约
 
+这里保持整个酉换框在算子范数下具有角解析性。[临界阶定理](endpoint.md)将在更弱的整框正则性下，允许包括振荡对角在内的一阶一般矩阵。
+
 ## 状态方程、假设与结论
 
 在 $\mathfrak h=\ell^2(\mathbb N_0;\mathbb C)$ 上令 $Ne_j=(1+j)e_j$，$D_2e_j=j^2e_j$。记 $\mathfrak h^s$ 为 $N$ 的 Hilbert 尺度，负阶用完备化。取 $0\le\sigma\le1/2,\ \alpha\in[1,2]$，研究

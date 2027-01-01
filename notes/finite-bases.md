@@ -1,4 +1,4 @@
-# 两个以上外频与指定目标的算术
+# 有限维外频与指定目标的算术
 
 本章说明[分层约化](strata-step.md)、[全壳判据](shell-analytic.md)和[异常谱构造](singular-cantor.md)中哪些地方真正需要二次无理数。
 
