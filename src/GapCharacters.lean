@@ -63,8 +63,7 @@ private def gapPolynomials {d : ℕ} (Ω : Frequency d) (δ : ℝ) :
   carrier := {F | GapPolynomial Ω δ F}
   zero_mem' := gap_constant Ω δ 0 0 (fun _ => rfl)
   one_mem' := gap_constant Ω δ 1 1 (fun _ => rfl)
-  algebraMap_mem' c := gap_constant Ω δ _ c (fun t => by
-    simp [ContinuousMap.algebraMap_apply, smul_eq_mul])
+  algebraMap_mem' c := gap_constant Ω δ _ c (fun _ => rfl)
   add_mem' := by
     intro F G hF hG
     change GapPolynomial Ω δ F at hF
