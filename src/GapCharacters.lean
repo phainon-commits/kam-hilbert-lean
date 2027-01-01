@@ -72,8 +72,8 @@ private def gapPolynomials {d : ℕ} (Ω : Frequency d) (δ : ℝ) :
     change GapPolynomial Ω δ (F + G)
     obtain ⟨ι, I, k, n, c, h⟩ := hF
     obtain ⟨κ, J, l, m, b, h'⟩ := hG
-    letI := I
-    letI := J
+    let _ := I
+    let _ := J
     refine ⟨ι ⊕ κ, inferInstance, Sum.elim k l, Sum.elim n m, Sum.elim c b, ?_⟩
     intro t
     simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, ContinuousMap.add_apply, h t, h' t]
@@ -84,8 +84,8 @@ private def gapPolynomials {d : ℕ} (Ω : Frequency d) (δ : ℝ) :
     change GapPolynomial Ω δ (F * G)
     obtain ⟨ι, I, k, n, c, h⟩ := hF
     obtain ⟨κ, J, l, m, b, h'⟩ := hG
-    letI := I
-    letI := J
+    let _ := I
+    let _ := J
     refine ⟨ι × κ, inferInstance, fun p => k p.1 + l p.2, fun p => n p.1 + m p.2,
       fun p => c p.1 * b p.2, ?_⟩
     intro t

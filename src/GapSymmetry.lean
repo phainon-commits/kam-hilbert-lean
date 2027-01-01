@@ -49,8 +49,8 @@ theorem FixedGap41.shift (H : FixedGap41 Ω τ m ε f) (k : Mode d)
 private theorem gapDiag_involutive (x : Pair25) : diag41 (diag41 x) = x := by
   funext j
   fin_cases j
-  · simp only [diag41_eval, Matrix.cons_val_zero]
-  · simp only [diag41_eval, Matrix.cons_val_one, neg_neg]
+  · rfl
+  · exact neg_neg (x 1)
 
 private def gapNegLift (d : ℕ) : Point40 d ≃ₜ Point40 d where
   toFun z := (z.1, diag41 z.2)
