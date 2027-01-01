@@ -87,11 +87,12 @@ theorem balanced_square_gap {n D a b c d : ℕ}
     have hzero : ((n + a : ℕ) : ℝ)^2 + ((n + b : ℕ) : ℝ)^2 -
         ((n + c : ℕ) : ℝ)^2 - ((n + d : ℕ) : ℝ)^2 = 0 := by
       simp only [A, B, Nat.cast_add, Nat.cast_pow] at he'
+      simp only [Nat.cast_add]
       linarith only [he']
     exact hne ((balanced_square_zero_iff hn ha hb hc hd).mp hzero)
   have hgap := one_le_nat_cast_abs_sub hAB
   simp only [A, B, Nat.cast_add, Nat.cast_pow] at hgap
-  simpa only [sub_sub] using hgap
+  simpa only [Nat.cast_add, sub_sub] using hgap
 
 theorem four_positive_square_gap {n a b c d : ℝ} (hn : 1 ≤ n) (ha : 0 ≤ a) :
     1 ≤ (n + a)^2 + (n + b)^2 + (n + c)^2 + (n + d)^2 := by

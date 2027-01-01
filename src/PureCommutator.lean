@@ -43,7 +43,8 @@ private theorem chain_kappa_gap (n : ℕ) :
   rw [chain_weight_succ]
   unfold chainKappa
   have h : 2 * chainWeight n + 1 ≠ 0 := ne_of_gt (by linarith [chain_weight_nonneg n])
-  field_simp [h] <;> ring
+  rw [show (chainWeight n + 1)^2 - chainWeight n^2 = 2 * chainWeight n + 1 by ring]
+  exact div_mul_cancel₀ _ h
 
 /-- The first commutator, including the first row of the half-infinite chain. -/
 theorem chain_first_commutator (u : ℕ → ℝ) (n : ℕ) :
@@ -54,7 +55,9 @@ theorem chain_first_commutator (u : ℕ → ℝ) (n : ℕ) :
       _ = (chainKappa 0 * (chainWeight 1 ^ 2 - chainWeight 0 ^ 2)) * u 1 := by
         simp only [chainK, chainA]
         ring
-      _ = _ := by rw [chain_kappa_gap 0] <;> rfl
+      _ = _ := by
+        rw [chain_kappa_gap 0]
+        rfl
   | succ n =>
     calc
       _ = (chainKappa (n + 1) * (chainWeight (n + 2) ^ 2 - chainWeight (n + 1) ^ 2)) *
@@ -62,7 +65,9 @@ theorem chain_first_commutator (u : ℕ → ℝ) (n : ℕ) :
           (chainKappa n * (chainWeight (n + 1) ^ 2 - chainWeight n ^ 2)) * u n := by
         simp only [chainK, chainA]
         ring
-      _ = _ := by rw [chain_kappa_gap (n + 1), chain_kappa_gap n] <;> rfl
+      _ = _ := by
+        rw [chain_kappa_gap (n + 1), chain_kappa_gap n]
+        rfl
 
 def chainDiag : ℕ → ℝ
   | 0 => 2 * (chainWeight 0 * chainKappa 0)
@@ -106,7 +111,8 @@ theorem chain_diag_succ (n : ℕ) :
   simp only [chainDiag, chainKappa, chain_weight_succ]
   have h₀ : 2 * chainWeight n + 1 ≠ 0 := ne_of_gt (by linarith [chain_weight_nonneg n])
   have h₁ : 2 * (chainWeight n + 1) + 1 ≠ 0 := ne_of_gt (by linarith [chain_weight_nonneg n])
-  field_simp [h₀, h₁] <;> ring
+  field_simp [h₀, h₁]
+  ring
 
 theorem chain_off_formula (n : ℕ) :
     chainOff n = (2 * chainWeight n * (chainWeight n + 1)) /
@@ -114,7 +120,9 @@ theorem chain_off_formula (n : ℕ) :
   simp only [chainOff, chainKappa, chain_weight_succ]
   have h₀ : 2 * chainWeight n + 1 ≠ 0 := ne_of_gt (by linarith [chain_weight_nonneg n])
   have h₁ : 2 * (chainWeight n + 1) + 1 ≠ 0 := ne_of_gt (by linarith [chain_weight_nonneg n])
-  field_simp [h₀, h₁] <;> ring
+  rw [← mul_div_assoc, ← mul_div_assoc, div_sub_div _ _ h₀ h₁]
+  congr 1
+  ring
 
 theorem chain_diag_bounds (n : ℕ) : 0 ≤ chainDiag n ∧ chainDiag n ≤ 1 := by
   cases n with
@@ -156,7 +164,7 @@ theorem chain_second_abs_bound (u : ℕ → ℝ) (n : ℕ) :
   calc
     _ ≤ |chainDiag n * u n| + |chainOff n * u (n + 2)| +
           |chainLower n * chainDownTwo u n| :=
-      (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+      (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)
     _ ≤ _ := by
       rw [abs_mul, abs_of_nonneg (chain_diag_bounds n).1,
         abs_mul, abs_of_nonneg (chain_off_bounds n).1,
@@ -187,7 +195,8 @@ private theorem chain_down_two_sum (u : ℕ → ℝ) (N : ℕ) :
   rw [hzero, zero_add]
   apply Finset.sum_congr rfl
   intro n _
-  rw [Nat.add_comm 2 n] <;> rfl
+  rw [Nat.add_comm 2 n]
+  rfl
 
 /-- The square sum of the first N output rows costs at most four times the
 square sum of the first N + 2 input rows. -/

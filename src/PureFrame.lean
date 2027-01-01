@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Star.Basic
 import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Abel
 
 /-! Weighted adjoints and the block identities of the automatic reduction. -/
 
@@ -48,7 +49,7 @@ theorem weightedSharp_involutive {W WInv : R} (hW : star W = W)
     _ = X := by simp only [hInvW, one_mul, mul_one]
 
 /-- The weighted adjoint can be supplied to a theorem expecting a star ring. -/
-def weightedStarRing (W WInv : R) (hW : star W = W)
+@[instance_reducible] def weightedStarRing (W WInv : R) (hW : star W = W)
     (hWInv : W * WInv = 1) (hInvW : WInv * W = 1) : StarRing R where
   star := weightedSharp W WInv
   star_involutive := weightedSharp_involutive hW hWInv hInvW
@@ -96,7 +97,7 @@ theorem reduced_lower_right {A B C X Y LA LCsharp E₁ : R}
       -(frameSkew A B) * frameTwist C Y - star E₁ * star C := by
   have hLC : -(star A * LCsharp) = star LA * star C := by
     calc
-      _ = -(star LA * star C + star A * LCsharp) + star LA * star C := by noncomm_ring
+      _ = -(star LA * star C + star A * LCsharp) + star LA * star C := by abel
       _ = _ := by rw [hProduct, neg_zero, zero_add]
   have hLAsharp : star LA = star A * star X + star B * Y - star E₁ := by
     simp only [hLA, star_sub, star_add, star_mul, hY]
@@ -140,8 +141,8 @@ theorem weighted_reduced_lower_right {W WInv A B C X Y LA LCsharp E₁ : R}
     (hProduct : weightedSharp W WInv LA * weightedSharp W WInv C +
       weightedSharp W WInv A * LCsharp = 0) :
     let sharp := weightedSharp W WInv
-    -(sharp A * B * C) * (Y * sharp C) + sharp A * (-(sharp X) * sharp C - LCsharp) =
-      -(sharp A * B - sharp B * A) * (C * Y * sharp C) - sharp E₁ * sharp C := by
+    (-(sharp A * B * C) * (Y * sharp C) + sharp A * (-(sharp X) * sharp C - LCsharp) =
+      -(sharp A * B - sharp B * A) * (C * Y * sharp C) - sharp E₁ * sharp C) := by
   exact @reduced_lower_right R _ (weightedStarRing W WInv hW hWInv hInvW)
     A B C X Y LA LCsharp E₁ hAC hY hLA hProduct
 
