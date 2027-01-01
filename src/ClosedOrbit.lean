@@ -95,6 +95,7 @@ whose graph is closed, including operators with a proper domain. -/
 def orbitGraphStates (graph : Set (E × E)) (orbit principal : X → ι → ℝ → E) : Set X :=
   {x | ∀ i t, (orbit x i t, principal x i t) ∈ graph}
 
+omit [NormedSpace ℝ E] in
 theorem isClosed_orbitGraphStates
     (graph : Set (E × E)) (hgraph : IsClosed graph) (orbit principal : X → ι → ℝ → E)
     (horbit : ∀ i t, Continuous fun x => orbit x i t)
@@ -103,7 +104,7 @@ theorem isClosed_orbitGraphStates
   have heq : orbitGraphStates graph orbit principal =
       ⋂ i : ι, ⋂ t : ℝ, (fun x : X => (orbit x i t, principal x i t)) ⁻¹' graph := by
     ext x
-    simp only [orbitGraphStates, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage]
+    simp only [orbitGraphStates, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage]
   rw [heq]
   exact isClosed_iInter fun i => isClosed_iInter fun t =>
     hgraph.preimage ((horbit i t).prodMk (hprincipal i t))

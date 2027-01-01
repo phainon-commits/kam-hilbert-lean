@@ -53,7 +53,8 @@ def springDetuning (x : ℝ) : ℝ := (springRatio x - springRatio (x - 1)) / (2
 theorem spring_detuning_diagonal {x : ℝ} (hx : 0 < x) :
     2 * (springRatio x - springRatio (x - 1)) / (4 * x^2) = springDetuning x := by
   unfold springDetuning
-  field_simp [hx.ne'] <;> ring
+  field_simp [hx.ne']
+  ring
 
 theorem spring_detuning_bounds {x : ℝ} (hx : 3 ≤ x) :
     1 ≤ springDetuning x ∧ springDetuning x ≤ 3/2 := by
