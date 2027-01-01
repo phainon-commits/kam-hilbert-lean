@@ -21,7 +21,12 @@ theorem labelCoord_apply (m : ℝ) (x : Pair25) (j : Fin 2) (y : Pair25) :
 theorem Shell40.labelCoord_zero (hx : Shell40 m (b,x)) (hm : 0 < m) :
     labelCoord m x 0 x = 1 := by
   have h : ‖had40 x 0‖^2 = m/2 := hx.had_mass41 0
-  rw [labelCoord_apply,inner_self_eq_norm_sq_to_K,← Complex.ofReal_pow,h]
+  have hs : ⟪had40 x 0,had40 x 0⟫_ℂ = ((m/2 : ℝ) : ℂ) := by
+    calc
+      _ = ((‖had40 x 0‖ : ℝ) : ℂ)^2 := inner_self_eq_norm_sq_to_K (𝕜 := ℂ) _
+      _ = (↑(‖had40 x 0‖^2 : ℝ) : ℂ) := (Complex.ofReal_pow _ 2).symm
+      _ = _ := congrArg Complex.ofReal h
+  rw [labelCoord_apply,hs]
   exact inv_mul_cancel₀ (by exact_mod_cast (by positivity : (m/2:ℝ) ≠ 0))
 
 theorem Shell40.labelCoord_one (hx : Shell40 m (b,x)) :

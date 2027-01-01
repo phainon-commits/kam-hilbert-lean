@@ -37,11 +37,14 @@ def windingPhase41 (k : Mode d) (b : Frequency d) : Ang25 2 :=
 theorem windingPhase41_continuous (k : Mode d) : Continuous (windingPhase41 k) :=
   continuous_pi fun j => (windingFactor_cont k 1 j).comp base25_continuous41
 
+set_option maxHeartbeats 1200000 in
 theorem windingMap_continuous {P : Frequency d → Ang25 2} (hP : Continuous P) :
     Continuous (fun z : Point40 d => (z.1,hadPhase41 z.2 (P z.1))) := by
   apply Continuous.prodMk continuous_fst
   have hi : Continuous (fun z : Point40 d => (z.2,P z.1)) :=
     continuous_snd.prodMk (hP.comp continuous_fst)
+  change Continuous ((fun z : Pair25 × Ang25 2 => hadPhase41 z.1 z.2) ∘
+    fun z : Point40 d => (z.2,P z.1))
   exact hadPhase41_joint.comp hi
 
 /-- Opposite integral characters act on the entire state, not just on
@@ -90,6 +93,14 @@ theorem windingLift41_conjugacy (k : Mode d) (hk : τ = δ + 2 * mode k Ω)
   rw [one_mul,rot25_base] at H
   exact H
 
+def GapOrbit41 (Ω : Frequency d) (m ε : ℝ) (f : Frequency d → ℝ)
+    (z : Point40 d) (y : ℝ → Point40 d) : Prop :=
+  y 0 = z ∧
+  (∀ t, Shell40 m (y t)) ∧
+  (∀ t, HasDerivAt y (Ω,target41 m ε f (y t).1 (y t).2) t) ∧
+  ∀ u : ℝ → Point40 d, u 0 = z →
+    (∀ t, HasDerivAt u (Ω,target41 m ε f (u t).1 (u t).2) t) → u = y
+
 /-- An intrinsic statement about the bare reduced Hamiltonian.
 The chart is defined and invertible on the product space. All assertions
 about solving the evolution equation are restricted to the given shell. -/
@@ -101,12 +112,7 @@ def FixedGap41 (Ω : Frequency d) (δ m ε : ℝ) (f : Frequency d → ℝ) : Pr
     (∀ {b x}, Shell40 m (b,x) → HasFDerivAt (fun y => seedEnergy40 ε f (b,y)/4)
       (pairing21 ((-Complex.I) • target41 m ε f b x)) x) ∧
     ∀ z, Shell40 m z →
-      let y := fun s => U (normalFlow41 Ω m δ s (U.symm z))
-      y 0 = z ∧
-      (∀ t, Shell40 m (y t)) ∧
-      (∀ t, HasDerivAt y (Ω,target41 m ε f (y t).1 (y t).2) t) ∧
-      ∀ u : ℝ → Point40 d, u 0 = z →
-        (∀ t, HasDerivAt u (Ω,target41 m ε f (u t).1 (u t).2) t) → u = y
+      GapOrbit41 Ω m ε f z (fun s => U (normalFlow41 Ω m δ s (U.symm z)))
 
 variable {c : Chain40 Ω τ γ γ₀ h e} {hh : 0 < h}
 
@@ -129,7 +135,6 @@ theorem Return41.fixed_gap_of_shift (H : Return41 c hh μ m ε f) (k : Mode d)
       rw [windingLift41_conjugacy k hk H.original.pos hx,← H.reduced.conjugacy]
       change c.perturbed41 hh m s (U (U.symm z)) = _
       rw [U.apply_symm_apply]
-    dsimp only
     rw [he]
     exact ⟨H.reduced.time_zero _,H.reduced.shell hz,H.reduced.velocity hz,
       fun _ hu hv => H.unique hz hu hv⟩

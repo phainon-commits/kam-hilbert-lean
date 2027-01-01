@@ -168,6 +168,7 @@ def audit():
     targets+=["KAMDrift.MatrixNF.Chain40.chartHomeo41","KAMDrift.MatrixNF.windingLift41_conjugacy","KAMDrift.MatrixNF.FixedGap41","KAMDrift.MatrixNF.Return41.fixed_gap_of_shift","KAMDrift.MatrixNF.Wiener40.infinite_fixed_gap","KAMDrift.MatrixNF.double40_infinite_fixed_gap"]
     targets+=["KAMDrift.MatrixNF.label_transfer","KAMDrift.MatrixNF.label_bad_volume","KAMDrift.MatrixNF.LabelSpinor.secant"]
     targets+=["KAMDrift.MatrixNF.Return41.mass_secant","KAMDrift.MatrixNF.compact_label_countable"]
+    targets+=["KAMDrift.MatrixNF.label_asymptotic","KAMWinding.winding_approx","KAMDrift.MatrixNF.TrackedMass41.unique_mass","KAMDrift.MatrixNF.TrackedMass41.order","KAMDrift.MatrixNF.Wiener40.select_limit_masses"]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))
