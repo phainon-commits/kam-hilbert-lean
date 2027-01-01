@@ -1,4 +1,8 @@
 import Return41
+import LinearAbel
+import LinearShear
+import LinearTimes
+import RotorCore
 import TailMoment
 import TailOscillation
 import TailRadius
