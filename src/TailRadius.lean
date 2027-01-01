@@ -56,7 +56,7 @@ theorem tail_radius_same_ray_of_relative (z Z v V : E) (t c : ℝ) (ht : 0 ≤ t
   have hdist : ‖z - Z‖ = |t - 1| * ‖Z‖ := by
     rw [hvec, norm_smul, Real.norm_eq_abs]
   have hfactor : 0 ≤ 2 * |t - 1| := mul_nonneg (by norm_num) (abs_nonneg _)
-  refine (tail_radius_same_ray z Z v V t ht hz).trans (add_le_add_left ?_ _)
+  refine (tail_radius_same_ray z Z v V t ht hz).trans (add_le_add le_rfl ?_)
   calc
     2 * |t - 1| * ‖V‖ ≤ (2 * |t - 1|) * (c * ‖Z‖) :=
       mul_le_mul_of_nonneg_left hV hfactor

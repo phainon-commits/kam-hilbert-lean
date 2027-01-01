@@ -73,9 +73,11 @@ theorem exists_first_nonzero_tail_moment_finset {ι : Type*} (s : Finset ι)
     (fun i : s => offset i) (fun i : s => coeff i) hf hc
   refine ⟨r, ?_, ?_, ?_⟩
   · simpa only [Fintype.card_coe] using hr
-  · simpa only [tailMoment, Finset.sum_coe_sort] using hne
+  · rw [← Finset.sum_coe_sort s (fun i => coeff i * offset i ^ r)]
+    exact hne
   · intro m hm
-    simpa only [tailMoment, Finset.sum_coe_sort] using hprev m hm
+    rw [← Finset.sum_coe_sort s (fun i => coeff i * offset i ^ m)]
+    exact hprev m hm
 
 /-- A remainder bounded by half the leading term leaves a frequency gap at
 least half the coefficient times the nonnegative scale. -/

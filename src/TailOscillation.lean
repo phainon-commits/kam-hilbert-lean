@@ -9,6 +9,7 @@ import Mathlib.Tactic.Ring
 
 noncomputable section
 open scoped BigOperators
+open MeasureTheory
 
 namespace KAMPure
 
@@ -108,7 +109,9 @@ theorem tail_derivative_coefficient_bound {α : Type*} [MeasurableSpace α]
       simpa only [mul_one] using mul_le_mul_of_nonneg_left (hp x) (norm_nonneg (g x))
     exact hm.trans (hg x)
   calc
-    _ = ‖Complex.I * ((ω : ℂ) * f)‖ := by rw [norm_mul, Complex.norm_I, one_mul]
+    _ = ‖Complex.I * ((ω : ℂ) * f)‖ := by
+      symm
+      rw [norm_mul, Complex.norm_I, one_mul]
     _ = ‖∫ x, g x * phase x ∂μ‖ := congrArg norm hcoefficient
     _ ≤ D := by
       simpa only [probReal_univ, mul_one] using
