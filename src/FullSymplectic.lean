@@ -42,6 +42,7 @@ private theorem inner_same_unit_smul {p : ℂ} (hp : ‖p‖ = 1) (y dy : E) :
     inner ℂ (p • y) (p • dy) = inner ℂ y dy := by
   have hc : star p * p = 1 := by
     simpa only [Complex.star_def, hp, Complex.ofReal_one, one_pow] using Complex.conj_mul' p
+  change (starRingEnd ℂ) p * p = 1 at hc
   rw [inner_smul_left, inner_smul_right, ← mul_assoc, hc, one_mul]
 
 /-- The tangential contribution from an angle changing at rate r. -/
@@ -82,17 +83,19 @@ theorem liouville_frame (S B : F →L[ℝ] F) (v dv : F) (r : ℝ)
   rw [inner_add_right, inner_smul_right, hS v dv, Complex.add_im, Complex.im_ofReal_mul]
   ring
 
+omit [IsScalarTower ℝ ℂ E] in
 /-- The derivative of the group action along a curve. -/
 theorem hasDerivAt_groupAction {y : ℝ → E} {dy : E} {t : ℝ}
     (hy : HasDerivAt y dy t) :
     HasDerivAt (fun s => groupAction (y s)) (inner ℂ (y t) dy).re t := by
   have h := Complex.reCLM.hasFDerivAt.comp_hasDerivAt t (hy.inner ℂ hy)
-  have hs : (inner ℂ dy (y t)).re = (inner ℂ (y t) dy).re := inner_re_symm dy (y t)
+  have hs : (inner ℂ dy (y t)).re = (inner ℂ (y t) dy).re := inner_re_symm (𝕜 := ℂ) dy (y t)
   have he : (inner ℂ (y t) dy + inner ℂ dy (y t)).re / 2 =
       (inner ℂ (y t) dy).re := by
     rw [Complex.add_re, hs]
     ring
-  simpa only [Function.comp_apply, Complex.reCLM_apply, groupAction, he] using h.div_const 2
+  rw [← he]
+  exact h.div_const 2
 
 /-- The derivative of the real-angle multiplier. -/
 theorem hasDerivAt_commonPhase {g : ℝ → ℝ} {dg t : ℝ} (hg : HasDerivAt g dg t) :
@@ -100,9 +103,9 @@ theorem hasDerivAt_commonPhase {g : ℝ → ℝ} {dg t : ℝ} (hg : HasDerivAt g
       (((dg : ℂ) * Complex.I) * commonPhase (g t)) t := by
   have h : HasDerivAt (fun s => (g s : ℂ)) (dg : ℂ) t :=
     Complex.ofRealCLM.hasFDerivAt.comp_hasDerivAt t hg
-  simpa only [Function.comp_apply, smul_eq_mul, commonPhase] using
-    (Complex.hasDerivAt_exp ((g t : ℂ) * Complex.I)).scomp t (h.mul_const Complex.I)
+  exact (Complex.hasDerivAt_exp ((g t : ℂ) * Complex.I)).scomp t (h.mul_const Complex.I)
 
+omit [IsScalarTower ℝ ℂ F] in
 /-- The pairing of two normal curves gives the derivative of the frame angle. -/
 theorem hasDerivAt_frame_pairing {u b : ℝ → F} {du db : F} {t : ℝ}
     (hu : HasDerivAt u du t) (hb : HasDerivAt b db t) :
@@ -119,6 +122,7 @@ private theorem hasDerivAt_complex_smul {c : ℝ → ℂ} {y : ℝ → E}
     (c t • ((1 : ℝ) • dy) + ((1 : ℝ) • dc) • y t) t at h
   simpa only [one_smul, add_comm] using h
 
+set_option maxHeartbeats 1800000 in
 /-- Along any differentiable pair of curves, the pullback of the sum of the
 canonical one-forms differs by the derivative of the action-angle pairing.
 The frame preserves the complex inner product at the current action. -/

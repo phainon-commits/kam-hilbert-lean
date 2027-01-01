@@ -60,7 +60,7 @@ theorem frequency_window_volume {a b D E γt γc : ℝ}
     have hR : 0 ≤ R := by dsimp [R]; positivity
     have hprod : R * (γt / (4 * D)) = γc / (D^2 * E) := by
       dsimp [R]
-      field_simp [hD₀.ne', hE₀.ne', hγt.ne'] <;> ring
+      field_simp [hD₀.ne', hE₀.ne', hγt.ne']
     have hsub : frequencyWindow a b D E γc ⊆ Icc (c - R) (c + R) := by
       intro α hα
       change α ∈ Icc (1 : ℝ) 2 ∧ |a + α * b| < γc / (D^2 * E) at hα
@@ -134,7 +134,7 @@ theorem combined_frequency_bad_volume {ι κ : Type*} [Countable ι] [Countable 
       refine (frequency_window_volume (hD i) (hE j) hγc hhalf (ha i)).trans_eq ?_
       congr 1
       dsimp [T]
-      field_simp [(hD₀ i).ne', (hE₀ j).ne', hγt.ne'] <;> ring
+      field_simp [(hD₀ i).ne', (hE₀ j).ne', hγt.ne']
     refine (union_volume_budget hi (fun j => div_nonneg zero_le_one (hE₀ j).le)
       hsE hEsum hv).trans_eq ?_
     congr 1
