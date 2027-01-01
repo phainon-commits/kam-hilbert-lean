@@ -65,6 +65,10 @@ parts = [
         "pure-theorem", "pure-quartic", "pure-count"]),
     ("29", "相对速度下的全维迭代", [
         "pure-algebra", "pure-field", "pure-newton", "pure-physical"]),
+    ("30", "纯位移弹簧与真实四次势", [
+        "spring-theorem", "spring-linear", "spring-oscillator", "spring-cubic"]),
+    ("31", "振幅与耦合强度的关系", [
+        "spring-graph", "spring-flow", "spring-detune", "spring-uniform"]),
 ]
 names = [n for _,_,group in parts for n in group]
 assert len(names)==len(set(names))
@@ -185,7 +189,7 @@ intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
 emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
-    if pnum in ("04","08","10","13","17","21","24","26","28"):
+    if pnum in ("04","08","10","13","17","21","24","26","28","30"):
         emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:
