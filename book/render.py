@@ -61,6 +61,10 @@ parts = [
         "chain-theorem", "chain-spectrum", "chain-entropy", "chain-midpoint", "chain-synthesis"]),
     ("27", "连通链上的全维不变环面", [
         "chain-kam", "chain-physical", "chain-example"]),
+    ("28", "固定三对角链与平方谱", [
+        "pure-theorem", "pure-quartic", "pure-count"]),
+    ("29", "相对速度下的全维迭代", [
+        "pure-algebra", "pure-field", "pure-newton", "pure-physical"]),
 ]
 names = [n for _,_,group in parts for n in group]
 assert len(names)==len(set(names))
@@ -181,7 +185,7 @@ intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
 emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
-    if pnum in ("04","08","10","13","17","21","24","26"):
+    if pnum in ("04","08","10","13","17","21","24","26","28"):
         emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:
