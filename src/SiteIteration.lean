@@ -18,7 +18,7 @@ def AveragingRecurrence (C G : ℝ) (η : ℕ → ℝ) : Prop :=
 
 def weightedError (η : ℕ → ℝ) (n : ℕ) : ℝ := (4 : ℝ)^n * η n
 
-def normalizedError (C G : ℝ) (η : ℕ → ℝ) (n : ℕ) : ℝ :=
+noncomputable def normalizedError (C G : ℝ) (η : ℕ → ℝ) (n : ℕ) : ℝ :=
   (4 * C / G) * weightedError η n
 
 private theorem weighted_nonneg {η : ℕ → ℝ} (hη : ∀ n, 0 ≤ η n) (n : ℕ) :
@@ -72,7 +72,9 @@ private theorem normalized_le_half {C G : ℝ} {η : ℕ → ℝ}
     calc
       _ = (4 * C / G) * η 0 := by simp [normalizedError, weightedError]
       _ ≤ (4 * C / G) * (G / (8 * C)) := mul_le_mul_of_nonneg_left hinit (by positivity)
-      _ = _ := by field_simp [hC.ne', hG.ne'] <;> ring
+      _ = _ := by
+        field_simp [hC.ne', hG.ne']
+        ring
   | succ n ih =>
     calc
       _ ≤ (normalizedError C G η n)^2 := normalized_step hC hG hstep n
@@ -159,9 +161,11 @@ theorem exact_averaging_limit {X E : Type*} [MetricSpace X] [CompleteSpace X] [N
     simpa only [one_mul] using
       mul_le_mul_of_nonneg_right (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 4) (n := n)) (hη n)
   have hsη := Summable.of_nonneg_of_le hη hle hw
-  have hzero := squeeze_zero_norm hres hsη.tendsto_atTop_zero
-  have hdiff : Tendsto (fun n => F (y n) - H (y n)) atTop (𝓝 (F z - H z)) :=
-    ((hF.tendsto z).comp hz).sub ((hH.tendsto z).comp hz)
-  exact ⟨z, hz, htail, sub_eq_zero.mp (tendsto_nhds_unique hdiff hzero)⟩
+  have hdist : Tendsto (fun n => dist (F (y n)) (H (y n))) atTop (𝓝 (dist (F z) (H z))) :=
+    ((hF.tendsto z).comp hz).dist ((hH.tendsto z).comp hz)
+  have hzero : Tendsto (fun n => dist (F (y n)) (H (y n))) atTop (𝓝 0) :=
+    squeeze_zero (fun _ => dist_nonneg) (fun n => (dist_eq_norm _ _).le.trans (hres n))
+      hsη.tendsto_atTop_zero
+  exact ⟨z, hz, htail, dist_eq_zero.mp (tendsto_nhds_unique hdist hzero)⟩
 
 end KAMSite

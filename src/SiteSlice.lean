@@ -159,6 +159,7 @@ theorem two_stage_window_volume {ι : Type*} [DecidableEq ι]
   KAMFull.reference_window_volume hi hmax hpos
     (two_stage_reference_error hi hsub haxis hx hη hweak hF hG hQ hR hfit)
 
+omit [NormedSpace ℝ E] in
 /-- Existence and uniqueness on a complete invariant set for a fixed sample. -/
 theorem existsUnique_two_stage
     {D : Set E} {base : E} {F G : E → E} {q r : ℝ}

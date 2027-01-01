@@ -1,4 +1,7 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -75,10 +78,17 @@ theorem hasDerivAt_site_mean_twist (m X Y x y : ℝ) :
       ((siteHessian m (X, Y)).1 * x + (siteHessian m (X, Y)).2 * y) 0 := by
   have hx := site_affine_derivative X x
   have hy := site_affine_derivative Y y
-  have h := ((((hx.fun_pow 2).add (hy.fun_pow 2)).const_mul (1 - 2 * m)).div_const 2).add
-    ((hx.mul hy).const_mul (4 * m))
-  unfold siteMeanTwist
-  convert h using 1 <;> norm_num [siteHessian] <;> ring
+  have hx2 : HasDerivAt (fun t : ℝ => (X + t * x)^2) (2 * X * x) 0 := by
+    simpa using hx.fun_pow 2
+  have hy2 : HasDerivAt (fun t : ℝ => (Y + t * y)^2) (2 * Y * y) 0 := by
+    simpa using hy.fun_pow 2
+  have hxy : HasDerivAt (fun t : ℝ => (X + t * x) * (Y + t * y)) (x * Y + X * y) 0 := by
+    simpa only [zero_mul, add_zero] using hx.mul hy
+  rw [show (siteHessian m (X, Y)).1 * x + (siteHessian m (X, Y)).2 * y =
+      (1 - 2 * m) * (2 * X * x + 2 * Y * y) / 2 + (4 * m) * (x * Y + X * y) by
+    dsimp [siteHessian]
+    ring]
+  exact (((hx2.add hy2).const_mul (1 - 2 * m)).div_const 2).add (hxy.const_mul (4 * m))
 
 /-- Differentiating the gradient gives the same constant Hessian at every action. -/
 theorem hasDerivAt_site_gradient (m X Y x y : ℝ) :
@@ -130,11 +140,18 @@ theorem site_hessian_inverse {m : ℝ} (hplus : 1 + 2 * m ≠ 0)
       Function.RightInverse (siteHessianInverse m) (siteHessian m) := by
   constructor
   · rintro ⟨x, y⟩
-    apply Prod.ext <;> dsimp [siteHessian, siteHessianInverse] <;>
-      field_simp [hplus, hminus] <;> ring
+    unfold siteHessianInverse
+    rw [(site_hessian_modes m x y).1, (site_hessian_modes m x y).2,
+      mul_div_cancel_left₀ _ hplus, mul_div_cancel_left₀ _ hminus]
+    apply Prod.ext <;> dsimp <;> ring
   · rintro ⟨x, y⟩
-    apply Prod.ext <;> dsimp [siteHessian, siteHessianInverse] <;>
-      field_simp [hplus, hminus] <;> ring
+    have hp := div_mul_cancel₀ (x + y) hplus
+    have hm := div_mul_cancel₀ (x - y) hminus
+    apply Prod.ext
+    · dsimp [siteHessian, siteHessianInverse]
+      linear_combination hp / 2 + hm / 2
+    · dsimp [siteHessian, siteHessianInverse]
+      linear_combination hp / 2 - hm / 2
 
 theorem site_hessian_small_mixing_inverse {m : ℝ} (hm0 : 0 ≤ m) (hm1 : m ≤ 1 / 12) :
     Function.LeftInverse (siteHessianInverse m) (siteHessian m) ∧
