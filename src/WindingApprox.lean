@@ -52,10 +52,10 @@ private theorem winding_safe_nearby {x y η q γ : ℝ} {a b : ℤ}
       have hT := mul_le_mul_of_nonneg_right htri hPow₀
       have hE := mul_le_mul_of_nonneg_right hyx hPow₀
       nlinarith only [hT, hE, hbase, hsmall, hg]
-    · have hlΣ := mul_le_mul_of_nonneg_right (lt_of_not_ge hsmall).le (abs_nonneg η)
-      have hηΣ := mul_le_mul_of_nonneg_right hη
+    · have hlProd := mul_le_mul_of_nonneg_right (lt_of_not_ge hsmall).le (abs_nonneg η)
+      have hηProd := mul_le_mul_of_nonneg_right hη
         (mul_nonneg (by norm_num : (0 : ℝ) ≤ 10) hPow₀)
-      have hηG : γ*|η| ≤ 140*L^6 := by nlinarith only [hlΣ, hηΣ]
+      have hηG : γ*|η| ≤ 140*L^6 := by nlinarith only [hlProd, hηProd]
       have hC₀ : |(u : ℝ) - (v : ℝ)*Real.sqrt 2| ≤ 2*(|(u : ℝ)| + |(v : ℝ)|) := by
         simpa only [sub_zero, add_zero] using abs_shifted_conjugate_le u v (η := 0) le_rfl
       have hC : |Z| ≤ 2*L + |η| := by
@@ -92,7 +92,7 @@ theorem winding_approx {x γ r : ℝ} (hx : x ∈ Set.Icc (1/2 : ℝ) 1)
     ∃ y : ℝ, y ∈ Set.Icc (1/2 : ℝ) 1 ∧ 0 < |y-x| ∧ |y-x| < r ∧
       Safe38 silver40 y (γ/4096) ∧ ∃ k : Mode 2, y = 1/2 + 2*mode k silver40 := by
   have hlim : Tendsto pellPower atTop (𝓝 (0 : ℝ)) := by
-    simpa only [pellPower] using tendsto_pow_atTop_nhds_zero_of_lt_one pellUnit_pos.le
+    exact tendsto_pow_atTop_nhds_zero_of_lt_one pellUnit_pos.le
       (pellUnit_lt_quarter.trans (by norm_num : (1 : ℝ)/4 < 1))
   obtain ⟨n, hn⟩ := (hlim.eventually
     (gt_mem_nhds (lt_min (by norm_num : (0 : ℝ) < 1/40)

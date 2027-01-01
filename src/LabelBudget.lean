@@ -18,7 +18,7 @@ theorem label_bounds {h γ ε B x : ℝ} (hh : 0 < h) (hg : 0 < γ) (hB : 0 ≤ 
     8192*64*(1+|x|)*toll40 γ (1/6) (h/2)^2*windingScale x ε B ≤ 1 ∧
     windingScale x ε B ≤ 2*x ∧
     toll40 γ (1/6) (h/2)*windingScale x ε B ≤ 1/4096 ∧
-    4*|ε|*B ≤ 1 ∧
+    4*|ε| * B ≤ 1 ∧
     256*(1+|x|)*(toll40 γ (1/6) (h/2)*windingScale x ε B)^2 ≤ labelShift h γ ε B := by
   let t := labelCost h γ
   let E := labelError ε B
@@ -67,9 +67,9 @@ theorem label_bounds {h γ ε B x : ℝ} (hh : 0 < h) (hg : 0 < γ) (hB : 0 ≤ 
     change t*W ≤ 1/4096
     linarith only [hb]
   · calc
-      4*|ε|*B ≤ 64*|ε|*B := mul_le_mul_of_nonneg_right
+      4*|ε| * B ≤ 64*|ε| * B := mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right (by norm_num) (abs_nonneg ε)) hB
-      _ ≤ E := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+      _ ≤ E := mul_le_mul_of_nonneg_left (by linarith : B ≤ 1+B) (by positivity)
       _ ≤ 1 := hEsmall.trans (by norm_num)
   · change 256*(1+|x|)*(t*W)^2 ≤ 512*(t*E)^2
     have hx₁ : 256*(1+|x|) ≤ (512 : ℝ) := by
@@ -91,7 +91,7 @@ private theorem labelCost_div_le {h γ : ℝ} (hh : 0 < h) (hg : 0 < γ) (hg₁ 
   have haγ : a ≤ a/γ := (le_div_iff₀ hg).mpr (by
     simpa only [mul_one] using mul_le_mul_of_nonneg_left hg₁ ha)
   rw [hs γ hg, hs 1 zero_lt_one, div_one, add_div]
-  exact add_le_add_right haγ _
+  exact add_le_add haγ le_rfl
 
 theorem label_asymptotic {h B : ℝ} (hh : 0 < h) (hB : 0 ≤ B) :
     ∃ C η : ℝ, 0 < C ∧ 0 < η ∧
@@ -167,11 +167,11 @@ theorem label_asymptotic {h B : ℝ} (hh : 0 < h) (hB : 0 ≤ B) :
       have hsq : (L*E)^2 ≤ (D*s)^2 := pow_le_pow_left₀ (mul_nonneg hL hE) hLE 2
       calc
         _ ≤ 2*(512*(D*s)^2) + 600*(A*s) :=
-          add_le_add_right (mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left hsq (by norm_num)) (by norm_num)) _
+          add_le_add (mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_left hsq (by norm_num)) (by norm_num)) le_rfl
         _ = 1024*D^2*s^2 + 600*(A*s) := by ring
-        _ ≤ 1024*D^2*s + 600*(A*s) := add_le_add_right
-          (mul_le_mul_of_nonneg_left hs₂ (by positivity)) _
+        _ ≤ 1024*D^2*s + 600*(A*s) := add_le_add
+          (mul_le_mul_of_nonneg_left hs₂ (by positivity)) le_rfl
         _ = _ := by ring
 
 end KAMDrift.MatrixNF
