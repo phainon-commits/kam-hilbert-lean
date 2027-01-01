@@ -1,4 +1,7 @@
 import Return41
+import FullSecant
+import FullFrequencies
+import FullSymplectic
 import EntropyPacking
 import ConnectionJet
 import FeedbackTime
