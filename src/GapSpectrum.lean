@@ -24,13 +24,15 @@ theorem GapChart41.symm {U : Point40 d ≃ₜ Point40 d} (H : GapChart41 U) :
     (H.1 (U.symm z)).symm.trans (congrArg Prod.fst (U.apply_symm_apply z))
   have he (a : Frequency d) (x : Pair25) :
       U (a,(U.symm (a,x)).2) = (a,x) := by
-    have h : (a,(U.symm (a,x)).2) = U.symm (a,x) := Prod.ext (hfst _).symm rfl
+    have h : (a,(U.symm (a,x)).2) = U.symm (a,x) := Prod.ext (hfst (a,x)).symm rfl
     rw [h,U.apply_symm_apply]
   refine ⟨hfst,?_⟩
   intro a b hab x
+  have hb := congrArg Prod.snd (he b x)
   have h : U (a,(U.symm (b,x)).2) = (a,x) :=
-    Prod.ext (H.1 _) ((H.2 a b hab _).trans (congrArg Prod.snd (he b x)))
-  exact congrArg Prod.snd (U.injective ((he a x).trans h.symm))
+    Prod.ext (H.1 _) ((H.2 a b hab _).trans hb)
+  have ha := congrArg Prod.snd (U.injective ((he a x).trans h.symm))
+  exact ha
 
 theorem GapChart41.trans {U V : Point40 d ≃ₜ Point40 d}
     (H : GapChart41 U) (G : GapChart41 V) : GapChart41 (U.trans V) := by

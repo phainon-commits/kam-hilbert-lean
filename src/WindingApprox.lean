@@ -109,7 +109,7 @@ theorem winding_approx {x γ r : ℝ} (hx : x ∈ Set.Icc (1/2 : ℝ) 1)
   let w := (a : ℝ) - (b : ℝ)*Real.sqrt 2
   have hα : 4*q*α = x-1/2 := by
     dsimp [α]
-    field_simp [hq.ne'] <;> ring
+    field_simp [hq.ne']
   have ha₀ : (a₀ : ℝ) ≤ α := Int.floor_le _
   have ha₁ : α < (a₀ : ℝ)+1 := Int.lt_floor_add_one _
   have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.2 (by norm_num)

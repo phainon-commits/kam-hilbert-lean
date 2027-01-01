@@ -86,7 +86,8 @@ private theorem labelCost_div_le {h γ : ℝ} (hh : 0 < h) (hg : 0 < γ) (hg₁ 
   let b : ℝ := 8192 * (Real.exp (h/2) * (Nat.factorial 6 : ℝ) / (h/2)^6) / 3
   have hs (u : ℝ) (hu : 0 < u) : labelCost h (u/4096) = a + b/u := by
     simp only [labelCost, toll40, loss38, Nat.mul_one, pow_one, a, b]
-    field_simp [hu.ne', hh.ne', (show h/2 ≠ 0 by positivity)] <;> ring
+    field_simp [hu.ne', hh.ne', (show h/2 ≠ 0 by positivity)]
+    ring
   have ha : 0 ≤ a := by unfold a; positivity
   have haγ : a ≤ a/γ := (le_div_iff₀ hg).mpr (by
     simpa only [mul_one] using mul_le_mul_of_nonneg_left hg₁ ha)
@@ -152,7 +153,7 @@ theorem label_asymptotic {h B : ℝ} (hh : 0 < h) (hB : 0 ≤ B) :
         _ = D*s := by
           rw [hEeq]
           dsimp only [D, γ]
-          field_simp [hA.ne', hs.ne'] <;> ring
+          field_simp [hA.ne', hs.ne']
     refine ⟨γ, hγ, hγ₁, ?_, ?_⟩
     · change 1048576 * L^2 * E ≤ 1
       calc
@@ -161,7 +162,7 @@ theorem label_asymptotic {h B : ℝ} (hh : 0 < h) (hB : 0 ≤ B) :
         _ = P/A^2 := by
           rw [hEeq]
           dsimp only [P, γ]
-          field_simp [hA.ne', hs.ne'] <;> ring
+          field_simp [hA.ne', hs.ne']
         _ ≤ 1 := (div_le_iff₀ (pow_pos hA 2)).mpr (by simpa only [one_mul] using hP_A)
     · change 2*(512*(L*E)^2) + 600*(A*s) ≤ (1024*D^2 + 600*A)*s
       have hsq : (L*E)^2 ≤ (D*s)^2 := pow_le_pow_left₀ (mul_nonneg hL hE) hLE 2
