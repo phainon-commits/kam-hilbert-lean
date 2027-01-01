@@ -177,6 +177,7 @@ def audit():
     targets+=["KAMEndpoint.shiftedEigenvalue_gap","KAMEndpoint.shiftedEigenvalue_gap_secant","KAMEndpoint.melnikov_window_weight_bound","KAMEndpoint.melnikov_window_diameter","KAMEndpoint.melnikov_window_volume","KAMEndpoint.badRayMode_bound","KAMEndpoint.badRay_bound"]
     targets+=["KAMSharp.energy_neg_on_trapped_window","KAMSharp.action_pos_of_energy_neg","KAMSharp.cos_neg_of_same_energy","KAMSharp.volume_trapped_window","KAMSharp.volume_missed_ge_sqrt"]
     targets+=["KAMEndpoint.latticeBudget_sum","KAMEndpoint.rayExclusion_bound","KAMEndpoint.lattice_ray_bound","KAMBruno.truncated_newton_le","KAMBruno.truncated_newton_summable","KAMBruno.truncated_newton_correction_summable"]
+    targets+=["KAMFeedback.connection_jet","KAMFeedback.connection_diagonal_gap","KAMFeedback.connection_in_moving_coordinates","KAMFeedback.connection_in_propagator","KAMFeedback.le_of_prefix_lt","KAMFeedback.feedback_time_of_prefix","KAMFeedback.feedback_time_of_integral","KAMFeedback.feedback_time_window"]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))
