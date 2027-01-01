@@ -1,4 +1,8 @@
 import Return41
+import CompensatedSlice
+import EffectiveDrift
+import EffectiveRadius
+import EffectiveWindow
 import FullSecant
 import FullFrequencies
 import FullSymplectic

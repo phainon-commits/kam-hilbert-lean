@@ -180,6 +180,7 @@ def audit():
     targets+=["KAMFeedback.connection_jet","KAMFeedback.connection_diagonal_gap","KAMFeedback.connection_in_moving_coordinates","KAMFeedback.connection_in_propagator","KAMFeedback.le_of_prefix_lt","KAMFeedback.feedback_time_of_prefix","KAMFeedback.feedback_time_of_integral","KAMFeedback.feedback_time_window"]
     targets+=["KAMEntropy.finset_card_of_separated","KAMEntropy.mode_card_of_gap","KAMEntropy.mode_card_of_inverse_bound"]
     targets+=["KAMFull.reference_secant","KAMFull.reference_window_volume","KAMFull.reference_windows_volume","KAMFull.frequency_window_slope","KAMFull.frequency_window_volume","KAMFull.combined_frequency_bad_volume","KAMFeedback.liouville_common_phase","KAMFeedback.groupAction_eq_norm","KAMFeedback.liouville_frame","KAMFeedback.hasDerivAt_groupAction","KAMFeedback.hasDerivAt_commonPhase","KAMFeedback.hasDerivAt_frame_pairing","KAMFeedback.full_symplectic_curve"]
+    targets+=["KAMFull.measurePreserving_compensatedCoordinates","KAMFull.measurePreserving_compensatedPoint","KAMFull.compensated_slice_volume","KAMFull.compensated_rectangle_volume","KAMFull.compensated_window_volume","KAMFull.compensated_window_volume_of_error","KAMEffective.drift_budget","KAMEffective.drift_prefix_displacement","KAMEffective.radius_sq_le","KAMEffective.radius_tsum_le","KAMEffective.effective_radius_window"]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))
