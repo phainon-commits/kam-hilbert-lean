@@ -3,9 +3,10 @@
 沿用[连通链定理](chain-theorem.md)和[线性谱与局部切片](chain-spectrum.md)的指标。为辨明积分阈值，本章的计数对固定 $p\ge0$ 证明，构造整图时取 $p>2$。记
 
 $$
-L_j=\log(ej),\qquad \ell_j=\log(eL_j),\qquad
-\sigma_j=L_j\ell_j^p,\qquad b_j=L_j\sigma_j,\qquad
-w_j=\exp(8(\sigma_j-1)),\qquad a_j=w_j^{-1}.
+\begin{gathered}
+L_j=\log(ej),\qquad \ell_j=\log(eL_j),\qquad \sigma_j=L_j\ell_j^p,\\
+b_j=L_j\sigma_j,\qquad w_j=\exp(8(\sigma_j-1)),\qquad a_j=w_j^{-1}.
+\end{gathered}
 $$
 
 对有限支撑整数列 $k$，将支撑分成非空的有限组，允许组在位置上交错。定义
