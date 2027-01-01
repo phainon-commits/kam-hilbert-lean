@@ -41,6 +41,15 @@ parts = [
     ("17", "角模计数与裸逆下界", ["entropy", "rank-windows"]),
     ("18", "慢相位和谱测度的维数", [
         "slow-phases", "digit-spectrum", "digit-dimension", "digit-local"]),
+    ("19", "两列无界谱的反馈流", [
+        "unbounded-tangent", "rotating-flow", "energy-solutions"]),
+    ("20", "双无界谱的稳定性", [
+        "rotating-chart", "energy-stability", "energy-example"]),
+    ("21", "两列同时非零的全维环面", [
+        "full-theorem", "full-symplectic", "full-embedding", "full-sampling",
+        "full-frequencies", "full-fixed", "full-example"]),
+    ("22", "全维环面附近的长时间稳定", [
+        "jet-theorem", "jet-chart", "jet-normal", "jet-stability", "jet-flow"]),
 ]
 names = [n for _,_,group in parts for n in group]
 targets = {n+".md":f"chap{i:02d}" for i,n in enumerate(names,1)}
@@ -157,14 +166,14 @@ intro=(here/"summary.tex").read_text().replace("@@FOLD@@",chart())
 emit((here/"opening.tex").read_text().replace("@@COVER@@",cover()).replace("@@MASS@@",intro))
 emit(r"\clearpage\thispagestyle{fancy}\ContentsPage")
 for pnum,ptitle,group in parts:
-    if pnum in ("04","08","10","13","17"):
+    if pnum in ("04","08","10","13","17","21"):
         emit(r"\clearpage\BigTitle{READING GUIDE\quad / \quad 41}{证明目录\quad 续}")
     emit(r"\ContentsGroup{"+pnum+"}{"+ptitle+"}")
     for n in group:
         f=source/(n+".md")
         title=f.read_text().splitlines()[0][2:]
         slug=targets[n+".md"]
-        emit(r"\ContentsLine{"+slug+"}{"+slug[-2:]+"}{"+inline(title)+"}")
+        emit(r"\ContentsLine{"+slug+"}{"+slug[4:]+"}{"+inline(title)+"}")
 for pnum,ptitle,group in parts:
     for n in group:
         print("Assembling",n)
@@ -172,7 +181,7 @@ for pnum,ptitle,group in parts:
         lines=(source/(n+".md")).read_text().splitlines()
         assert lines[0].startswith("# ")
         title=inline(lines[0][2:])
-        emit(r"\ProofChapter{"+slug+"}{"+slug[-2:]+"}{"+pnum+"}{"+ptitle+"}{"+title+"}")
+        emit(r"\ProofChapter{"+slug+"}{"+slug[4:]+"}{"+pnum+"}{"+ptitle+"}{"+title+"}")
         body(lines[1:])
 if (here/"closing.tex").exists():
     emit((here/"closing.tex").read_text())
