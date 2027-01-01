@@ -73,10 +73,10 @@ function present(){
   let html=left?entry(left,"原点支",false):"";
   let title,note;
   if(kind==="single"){
-    title="一个质量壳";
+    title="曲线上有一个交点";
     note="虚线只与原点支相交。折返支的扰动强度有正下界，约为 0.29032。";
   } else if(kind==="double"){
-    title="两个质量壳";
+    title="曲线上有两个交点";
     html+=entry(right,"折返支",true);
     const low=gap>0n?fmt(gap,12):"0";
     note=low!=="0" && Number(low)>0 ? `两壳质量至少相差 <b>${low}</b>。两支各有一个解，质量较小的是折返支。` :
@@ -84,7 +84,7 @@ function present(){
   } else if(kind==="above"){
     title="这段曲线上没有交点";
     html="<p>给定强度已超过折点的严格上界。试把数值调回 0.30，查看两支如何分开。</p>";
-    note="结论限于这条曲线的已证参数段。它无法排除其他参数段或更远处的解。";
+    note="这不排除其他绕行质量。结论限于这条曲线的已证参数段。它无法排除其他参数段或更远处的解。";
   } else if(kind==="peak"){
     title="落在折点外包内";
     html=entry(e.peak,"折点本身的质量",false);
@@ -127,3 +127,18 @@ $("close").addEventListener("click",()=>{if(result.x>=28n*e.one/100n){zoom=true;
 window.addEventListener("resize",draw);
 choose("0.30",true);
 
+
+const repoURL="https://github.com/phainon-commits/kam-hilbert-lean/blob/"+sha+"/notes/";
+$("windProof").href=repoURL+"winding.md";
+$("denseProof").href=repoURL+"global-mass.md";
+function showWinding(){
+  const n=Number($("winding").value),{a,b,base,value,same}=e.winding(n);
+  const mark=s=>"0."+s.slice(0,same)+"<b>"+s.slice(same,same+1)+"</b>"+s.slice(same+1);
+  $("windN").value=n;
+  $("shared").textContent=same?"前 "+same+" 位小数相同":"小数首位已不同";
+  $("limitMass").innerHTML=mark(base);
+  $("newMass").innerHTML=mark(value);
+  $("windPair").textContent="k = ("+a+", −"+b+")";
+}
+$("winding").addEventListener("input",showWinding);
+showWinding();

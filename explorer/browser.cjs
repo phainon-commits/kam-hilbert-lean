@@ -22,6 +22,17 @@ async function main(){
     await state("double",2);
     assert.match(await page.locator("#resultNote").innerText(),/0\.01640/);
     for(const width of [1280,970,932,850,551,550,390,360,320]) await layout(width);
+    await page.locator("#winding").press("Home");
+    assert.equal(await page.locator("#windPair").innerText(),"k = (17, −12)");
+    for(let n=0;n<=23;n++){
+      if(n) await page.locator("#winding").press("ArrowRight");
+      assert.equal(await page.inputValue("#winding"),String(n));
+      const m=await page.locator("#newMass").innerText();
+      assert.match(m,/^0\.[0-9]{42}$/);
+      assert.notEqual(m,await page.locator("#limitMass").innerText());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+    }
+    await state("double",2);
     await page.click("[data-x='0.04']");
     await state("single",1);
     assert.equal(await page.locator("#full").getAttribute("aria-pressed"),"true");
@@ -34,10 +45,20 @@ async function main(){
     await page.fill("#x","0.29032085");
     await page.click("#enter");
     await state("edge",1);
+    const pasted="0.30000000000000000000001";
+    await page.fill("#x",pasted);
+    await page.press("#x","Enter");
+    assert.equal(await page.inputValue("#x"),pasted);
+    assert(await page.locator("#feedback").isVisible());
+    assert.equal(await page.locator("#chosen").innerText(),"|ε| = 0.29032085");
     await page.fill("#x","-0.5");
     await page.click("#enter");
     assert(await page.locator("#feedback").isVisible());
     assert.equal(await page.locator("#chosen").innerText(),"|ε| = 0.29032085");
+    await page.fill("#x","0.3000000000000000000000");
+    await page.click("#enter");
+    await state("double",2);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
     await page.click("[data-x='0.30']");
     await page.click("#full");
     await page.click("#close");
@@ -51,7 +72,7 @@ async function main(){
     await state("above",0);
     assert.deepEqual(errors,[]);
     assert.deepEqual(network,[]);
-    console.log("Chrome verified nine viewport widths, five outcomes, invalid input, keyboard, zoom. No network requests.");
+    console.log("Chrome verified nine viewport widths, five outcomes, 24 windings, rejected long paste, 22 decimals, invalid input, keyboard, zoom. No network requests.");
   }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

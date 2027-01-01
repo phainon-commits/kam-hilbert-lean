@@ -82,7 +82,32 @@ function massEnclosure(data) {
     const right=solve(x,r0,R,false);
     return {kind:"double",x,left,right,gap:left.m[0]-right.m[1]};
   }
-  return {one,fmt,read,value,mass,evaluate,endpoint,peak,R,L,H,s,r0,r1};
+  // Independent example at zero perturbation. Compare the first 42 certified
+  // decimals without subtracting nearby irrational numbers in floating point.
+  const scale=10n**100n, sq=2n*scale*scale;
+  let radical=2n*scale, next=(radical+sq/radical)/2n;
+  while(next<radical){radical=next;next=(radical+sq/radical)/2n}
+  if(radical*radical>sq || (radical+1n)**2n<=sq) throw Error("根号 2 的整数界未闭合");
+  function winding(n){
+    if(!Number.isInteger(n) || n<0 || n>23) throw RangeError("序号超出演示范围");
+    let a=1n,b=0n;
+    for(let i=0;i<=n;i++) [a,b]=[17n*a+24n*b,12n*a+17n*b];
+    if(a*a-2n*b*b!==1n) throw Error("绕行恒等式异常");
+    const ref=[scale*scale/(2n*(radical+1n)),up(scale*scale,2n*radical)];
+    const sep=[scale*radical/(a*scale+b*radical),
+      up(scale*(radical+1n),a*scale+b*(radical+1n))];
+    const mass=ref.map((v,i)=>v+sep[i]);
+    const prefix=pair=>{
+      const lo=pair[0]/10n**58n,hi=pair[1]/10n**58n;
+      if(lo!==hi) throw Error("小数前缀待定");
+      return lo.toString().padStart(42,"0");
+    };
+    const base=prefix(ref),value=prefix(mass);
+    let same=0;
+    while(same<42 && value[same]===base[same]) ++same;
+    return {a,b,base,value,same,mass,sep,scale,radical};
+  }
+  return {winding,one,fmt,read,value,mass,evaluate,endpoint,peak,R,L,H,s,r0,r1};
 }
 if(typeof module!=="undefined") module.exports=massEnclosure;
 

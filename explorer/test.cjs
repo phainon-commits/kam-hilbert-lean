@@ -72,3 +72,24 @@ for(let i=0n;i<=31000n;i++){
 }
 assert.deepEqual(count,{single:29033,edge:0,double:1286,peak:0,above:682});
 console.log("All 31,001 slider positions checked",count);
+
+let previous=null;
+for(let n=0;n<=23;n++){
+  const result=e.winding(n);
+  const {a,b,same,value,base,mass,sep,radical:r,scale:S}=result;
+  assert(a*a-2n*b*b===1n);
+  assert(sep[0]>0n && sep[1]>=sep[0] && mass[0]<=mass[1]);
+  assert.equal(value.length,42);
+  assert(same<42 && base.slice(0,same)===value.slice(0,same) && base[same]<value[same]);
+  // Independent expression (a+1/4)*sqrt(2) - 2b. Use extra digits for cancellation.
+  const left=(4n*a+1n)*r-8n*b*S,right=(4n*a+1n)*(r+1n)-8n*b*S;
+  assert(left<4n*mass[1] && right>4n*mass[0]);
+  assert.equal(left/(4n*10n**58n),BigInt(value));
+  assert.equal(right/(4n*10n**58n),BigInt(value));
+  if(previous) assert(previous.mass[0]>mass[1] && previous.sep[0]>sep[1]);
+  previous=result;
+}
+assert.equal(e.winding(0).a,17n);
+assert.equal(e.winding(0).b,12n);
+for(const n of [-1,0.5,24,Infinity,NaN,"0"]) assert.throws(()=>e.winding(n));
+console.log("24 winding labels, Pell identities and 42-digit decimal prefixes independently checked.");

@@ -2,12 +2,12 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>同一频隙的两种质量 · KAM 41</title>
+<title>同一频隙，两个质量壳 · KAM 41</title>
 <style>@@style@@</style></head>
 <body><main>
 <header><strong>KAM<span> / </span>41</strong><span>双频平衡壳</span><a id="source" target="_blank" rel="noopener noreferrer">查阅证明 ↗</a></header>
 <div class="intro"><div>
-<h1>同一频隙的两种质量</h1>
+<h1>同一频隙，两个质量壳</h1>
 <p>把扰动强度固定在虚线上。每个交点代表一个能保持相对频隙 <b>δ = 1/2</b> 的质量壳。</p>
 </div><div class="cap"><span>临界扰动强度</span><b>0.30318937292729…</b></div></div>
 <div class="layout">
@@ -19,7 +19,7 @@
 <div class="legend"><span class="teal">原点支</span><span class="amber">折返支</span><span class="marker">折点</span></div>
 <div class="controls">
 <div class="strip"><label for="x">扰动强度 |ε|</label>
-<div class="form"><input id="x" aria-describedby="feedback" value="0.30" type="text" maxlength="24" inputmode="decimal" spellcheck="false"><button class="go" id="enter">计算</button></div></div>
+<div class="form"><input id="x" aria-describedby="feedback" value="0.30" type="text" inputmode="decimal" spellcheck="false"><button class="go" id="enter">计算</button></div></div>
 <p id="feedback" role="alert" hidden></p>
 <input type="range" min="0" max="31000" value="30000" id="slider" step="1" aria-label="选择扰动强度">
 <div class="preset"><span>试一试</span><button data-x="0.04">0.04</button><button data-x="0.20">0.20</button><button data-x="0.30">0.30</button><button data-x="0.30318">0.30318</button><button data-x="0.305">0.305</button></div>
@@ -32,9 +32,31 @@
 <div id="resultNote"></div>
 </section></div>
 <div class="explain">
-<details open><summary>这些交点说明什么</summary><p>两个向量等范且正交时，总质量 <i>m</i> 标记一个平衡壳。固定 Ω = (1, √2) 和波形 cos θ₁ cos θ₂，把漂移写成 κ = 11u²/14。真实扰动强度 X(u) 先增后减，质量 m = (1/2 − κ)/√2 一直下降。两种质量有相同的相对频隙，各自的整体相位速度仍可不同。计数只覆盖已证参数段。</p></details>
+<details open><summary>这些交点说明什么</summary><p>两个向量等范且正交时，总质量 <i>m</i> 标记一个平衡壳。固定 Ω = (1, √2) 和波形 cos θ₁ cos θ₂，把漂移写成 κ = 11u²/14。真实扰动强度 X(u) 先增后减，质量 m = (1/2 − κ)/√2 一直下降。两种质量有相同的相对频隙，各自的整体相位速度仍可不同。上方计数只覆盖已证参数段。下方另给出绕行例子。</p></details>
 <details><summary>区间怎样算出</summary><p>用 160 阶近似的公共分母和 79 个整数分子求值，再加上按半径核验的无穷尾界。每次二分仅用确定的严格符号更新端点。质量下界向下取整，上界向上取整，使用 24 位定点整数。图形和近似值用于阅读。当前证书无法判定时，页面保留不确定区间。</p><p>严格的折点外包为 (0.3031893729272944, 0.3031893729272950)。在原点支上，这也是漂移对 ε 的 Taylor 收敛半径。证明见正文第 28 至 33 章。</p></details>
 </div>
+<section class="wind" aria-labelledby="windTitle">
+<div class="strip"><h2 id="windTitle">曲线之外，为什么还有无穷多个质量？</h2>
+<a id="windProof" target="_blank" rel="noopener noreferrer">第 34 章 ↗</a></div>
+<p>只数上图的交点，会漏掉允许整数绕行的换框。在 |ε| = 0.30 的两个交点附近，精确命中 1/2 的质量都可数且稠密。这个结论还适用于折点附近一小段超过峰值的扰动，没有给出这段区间的数值宽度。</p>
+<div class="windbox">
+<div class="windctl">
+<strong>独立算例 · 固定 |ε| = 0</strong>
+<p>让两个通道沿外角反向绕行。每提高一级，整数圈数变大，两种质量更加接近。</p>
+<div class="strip"><label for="winding">绕行序号 n</label><output for="winding" id="windN"></output></div>
+<input type="range" id="winding" min="0" max="23" step="1" value="3">
+</div>
+<div class="compare" aria-live="polite">
+<div class="strip"><b id="shared"></b><span>小数前 42 位</span></div>
+<div class="fig"><span>m∞</span><span id="limitMass"></span></div>
+<div class="fig"><span>mₙ</span><span id="newMass"></span></div>
+<div id="windPair"></div>
+</div>
+</div>
+<details><summary>质量怎样与整数圈数联系起来</summary>
+<p>令 a + b√2 = (17 + 12√2)ⁿ⁺¹，则 a² − 2b² = 1。取 k = (a, −b)，频隙 λₙ = 1/2 + 2/(a + b√2) 恰比目标多出 2k·Ω。在这个无扰动算例中，mₙ = λₙ/√2，m∞ = 1/(2√2)，质量差等于 √2/(a + b√2)。由整数根号界向两侧取整，只有上下界的前 42 位相同时才显示。</p>
+<p>每一个 n 都给出另一个质量。逐步改变换框可把它们各自的频隙标回 1/2。这里的明式只用于无扰动算例，含扰动的可数稠密性见 <a id="denseProof" target="_blank" rel="noopener noreferrer">第 48 章</a>。</p></details>
+</section>
 <footer><span>离线计算 · 不上传输入</span><span id="version"></span></footer>
 </main><script>
 @@engine@@
