@@ -44,7 +44,7 @@
  \par\nobreak\begin{center}\setlength{\mathwidth}{\linewidth}
  \if\relax\detokenize{#1}\relax\else\addtolength{\mathwidth}{-25mm}\fi
  \sbox{\displayBox}{$\displaystyle #2$}%
- \ifdim\wd\displayBox>1.16\mathwidth
+ \ifdim\wd\displayBox>\mathwidth
    \typeout{SCALED FORMULA \the\inputlineno\space width \the\wd\displayBox\space max \the\mathwidth}%
  \fi
  \makebox[0pt][l]{\makebox[\linewidth][r]{\sffamily\small\color{muted}#1}}%

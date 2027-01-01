@@ -50,8 +50,15 @@ parts = [
         "full-frequencies", "full-fixed", "full-example"]),
     ("22", "全维环面附近的长时间稳定", [
         "jet-theorem", "jet-chart", "jet-normal", "jet-stability", "jet-flow"]),
+    ("23", "可计算的稳定时间尺度", [
+        "effective-time", "effective-series", "effective-transport", "effective-smooth",
+        "effective-stability"]),
 ]
 names = [n for _,_,group in parts for n in group]
+assert len(names)==len(set(names))
+included = {n+".md" for n in names}
+available = {f.name for f in source.glob("*.md")}
+assert included == available, (sorted(included-available),sorted(available-included))
 targets = {n+".md":f"chap{i:02d}" for i,n in enumerate(names,1)}
 tex = []
 emit = tex.append
