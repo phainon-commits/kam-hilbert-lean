@@ -1,4 +1,13 @@
 import Return41
+import RotorAction
+import RotorClass
+import RotorConjugacy
+import RotorGenerate
+import RotorHamiltonian
+import RotorKernel
+import RotorPendulum
+import RotorTheorem
+import RotorTorus
 import RotorCorrection
 import RotorData
 import RotorGraph

@@ -66,7 +66,8 @@ theorem Solution.orbit {ω ν : Frequency d} {u p F : Fn d}
   have hfirst : traceR (dir (lift ω) u) y = traceR p y := congrArg Complex.re (h.first hy)
   have hsecond : traceR (dir (lift ω) p) y = traceR F (angle ν u y) := by
     unfold traceR
-    rw [h.second hy, lift_angle h.upr.real] <;> rfl
+    rw [h.second hy, lift_angle h.upr.real]
+    rfl
   have hbase : HasDerivAt (fun s : ℝ => x + s • ω) ω t := by
     simpa only [one_smul] using (((hasDerivAt_id' t).smul_const ω).const_add x)
   have hu : HasDerivAt (fun s => traceR u (x + s • ω)) (traceR p y) t := by

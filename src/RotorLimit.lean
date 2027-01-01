@@ -84,7 +84,6 @@ theorem rotor_limit {d : ℕ} {f : ℕ → Fn d} (hf : ∀ n, RF (width n) (f n)
   · intro z hz
     exact le_of_tendsto (hval.tendsto_at hz).norm (Eventually.of_forall fun n => hb n z (hsub n hz))
   · intro z hz
-    change ‖fderiv ℂ g z‖ ≤ (1/64 : ℝ)
     rw [(hderiv z hz).fderiv]
     exact le_of_tendsto (hgrad.tendsto_at hz).norm (Eventually.of_forall fun n => hd n z (hsub n hz))
   · intro z hz

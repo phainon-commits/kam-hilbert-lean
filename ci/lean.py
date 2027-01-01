@@ -188,6 +188,7 @@ def audit():
     targets+=["KAMPure.abel_reciprocal_sum_succ","KAMPure.tendsto_abel_reciprocal_mean","KAMPure.tendsto_abel_reciprocal_log","KAMPure.linear_all_edges_zero_iff","KAMPure.linear_exists_nonzero_time_iff","KAMPure.linear_edge_abs_sin_int_mul_pi","KAMLinear.linear_shear_change","KAMLinear.linear_shear_unique","KAMLinear.linear_shear_solution_growth"]
     targets+=["KAMRotor.dir_mean_zero","KAMRotor.dir_pull","KAMRotor.dir_commute","KAMRotor.rotor_schedule","KAMRotor.rotor_double_solve"]
     targets+=["KAMRotor.rotor_correction","KAMRotor.angle_homeo","KAMRotor.Approx.identities","KAMRotor.rotor_limit","KAMRotor.Solution.orbit","KAMRotor.rotor_taylor","KAMRotor.rotor_quadratic","KAMRotor.rotor_step","KAMRotor.rotor_sequence"]
+    targets+=["KAMRotor.rotor_kernel","KAMRotor.Solution.generate","KAMRotor.Solution.component_deriv","KAMRotor.Solution.choose_class","KAMRotor.rotor_kam","KAMRotor.invariant_graph_kam","KAMRotor.directional_kam","KAMRotor.hamiltonian_kam","KAMRotor.Torus.action_orbit","KAMRotor.pendulum_data","KAMRotor.pendulumV_two_angles"]
     tables=[]
     for job in ('Audit','Replay'):
         script=(Path('ci')/(job+'.txt')).read_text().replace('__MODULES__',', '.join(chr(96)+m for m in order))

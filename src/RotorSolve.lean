@@ -92,7 +92,8 @@ private theorem center_product {r Q : ℝ} {f G : Fn d} (hr : 0 < r)
   refine ⟨α, hf.add hconst, (bf.add hbc).mono (by linarith), ?_⟩
   have hsplit : (f + (fun _ => α)) * G = f * G + fun z => α * G z :=
     funext fun z => add_mul (f z) α (G z)
-  rw [hsplit, mode_zero_add hr (hf.mul hG).reg (hconst.mul hG).reg, mode_zero_const_mul]
+  have hreg : Regular r (fun z => α * G z) := (hconst.mul hG).reg
+  rw [hsplit, mode_zero_add hr (hf.mul hG).reg hreg, mode_zero_const_mul]
   dsimp only [α]
   rw [div_mul_cancel₀ _ hne, add_neg_cancel]
 
@@ -128,14 +129,14 @@ theorem rotor_double_solve {r σ W γ τ η : ℝ} {ω : Frequency d} {B E : Fn 
   obtain ⟨hh, bh, eh⟩ :=
     solve_with_fee hω hγ hτ hσ hs hr0 hfee (mul_nonneg (by norm_num) hη)
       (hB.mul hE) (bB.mul he) hz
-  have bh' : Bnd (r - 3 * σ) h (2 * W * η) := bh.mono (by ring_nf)
+  have bh' : Bnd (r - 3 * σ) h (2 * W * η) := bh.mono (by ring_nf; exact le_rfl)
   obtain ⟨α, hH, bH, hmean⟩ :=
     center_product hr1 hh bh' (hG.shrink hs1) (bG.shrink hs1) (bnear.shrink hs1)
   let H : Fn d := h + fun _ => α
-  have bH' : Bnd (r - 3 * σ) H (18 * W * η) := bH.mono (by ring_nf)
+  have bH' : Bnd (r - 3 * σ) H (18 * W * η) := bH.mono (by ring_nf; exact le_rfl)
   have hHG : RF (r - 3 * σ) (H * G) := hH.mul (hG.shrink hs1)
   have bHG : Bnd (r - 3 * σ) (H * G) (72 * W * η) :=
-    (bH'.mul (bG.shrink hs1)).mono (by ring_nf)
+    (bH'.mul (bG.shrink hs1)).mono (by ring_nf; exact le_rfl)
   let v : Fn d := inverse ω (H * G)
   let a : Fn d := H * I
   obtain ⟨hv, bv, ev⟩ :=
@@ -145,14 +146,14 @@ theorem rotor_double_solve {r σ W γ τ η : ℝ} {ω : Frequency d} {B E : Fn 
   rw [hwidth] at hv bv ev
   have ha : RF (r - 3 * σ) a := hH.mul (hI.shrink hs1)
   have ba : Bnd (r - 3 * σ) a (36 * W * η) :=
-    (bH'.mul (bI.shrink hs1)).mono (by ring_nf)
+    (bH'.mul (bI.shrink hs1)).mono (by ring_nf; exact le_rfl)
   have hcancel (z : Point d) (hz' : z ∈ strip d (r - 3 * σ)) : B z * I z = 1 :=
     mul_inv_cancel₀ (hnear z (mem_larger hz' hs1)).1
   have hBa : Set.EqOn (B * a) H (strip d (r - 3 * σ)) := by
     intro z hz'
     change B z * (H z * I z) = H z
     rw [mul_left_comm, hcancel z hz', mul_one]
-  refine ⟨v, a, hv, ha.shrink hs2, bv.mono (by ring_nf), ba.shrink hs2, ?_, ?_⟩
+  refine ⟨v, a, hv, ha.shrink hs2, bv.mono (by ring_nf; exact le_rfl), ba.shrink hs2, ?_, ?_⟩
   · intro z hz'
     change B z * dir (lift ω) v z = H z * I z
     rw [ev hz']
